@@ -26,38 +26,38 @@
       "latest_report": "evaluation/F04/2026-11-28T191215Z-c6f37de.md"
     },
     "F05": {
-      "status": "pending",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F05-edicao-de-evento",
       "pr": null,
       "latest_report": null
     },
     "F06": {
-      "status": "pending",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F06-gateway-simulado-e-worker",
       "pr": null,
       "latest_report": null
     },
     "F07": {
-      "status": "pending",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F07-vitrine-e-meus-ingressos",
       "pr": null,
       "latest_report": null
     },
     "F08": {
-      "status": "pending",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F08-api-de-parceiros",
       "pr": null,
       "latest_report": null
     },
     "F09": {
-      "status": "pending",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F09-check-in",
       "pr": null,
       "latest_report": null
     },
     "F10": {
-      "status": "pending",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F10-painel-do-evento",
       "pr": null,
       "latest_report": null
     },
