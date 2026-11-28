@@ -31,5 +31,8 @@ Update at every transition and commit it. At delivery every feature is `merged` 
 ## Last: integration
 When all waves are merged, run `integration-gate` on `main` in a fresh context. A `blocked` verdict reopens the owner features.
 
+## Delivery
+Everything must be on `main` and the GitHub repository must be **public** at delivery (it is private during development). Making it public is outward-facing: do it only after the user confirms. Do not delete the PR history; branches may be deleted after merge.
+
 ## Never
 Merge a PR whose latest evaluation report is not approved at its head commit; edit committed reports; run the parallel wave's implementers one after another; let an implementer evaluate.

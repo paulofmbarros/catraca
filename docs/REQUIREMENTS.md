@@ -38,3 +38,10 @@ Deploy/ambiente além do local; gateway real, e-mail, notificações; mobile e q
 **Avaliação e estado**: cada feature com >=1 relatório (data, commit avaliado, ferramenta e modelo, veredito por item com evidência); relatório mais recente aprova todos os itens; nenhum relatório alterado depois do commit que o criou; arquivo de estado lista todas as features como concluídas com o caminho do relatório mais recente, e todos os caminhos existem.
 
 **Paralelismo e entrega**: wave de 2+ features em branches separadas ao mesmo tempo, PRs mergeados e listados no README, primeiro commit de cada PR anterior ao último dos outros; README com todas as seções do Entregável.
+
+## Entregável
+Repositório **público** no GitHub, tudo na branch `main`. Objetivo: produto subindo com um comando; PRD; spec, plano e contrato por feature; relatórios de avaliação por agente separado do implementador; arquivo de estado; harness (subir, derrubar, gates, seed, `AGENTS.md`); >=1 wave em paralelo integrada por PRs; README.
+
+README com: **Como rodar** (pré-requisitos; subir, derrubar, gates); **Endereços** (`$WEB`, `$API`); **Credenciais** (organizador A, B, participante, chave de parceiro); **Mapa dos artefatos** (PRD; pasta de cada feature com spec, plano, contrato e relatórios; arquivo de estado; `AGENTS.md`; links dos PRs da wave paralela); **Decisões** (a stack e por quê; como R07 foi garantida sob concorrência; como a resposta assíncrona do gateway foi implementada; como a avaliação foi isolada do implementador).
+
+Regras: um projeto por repositório; os PRs da wave paralela continuam visíveis no GitHub (branches podem ser apagadas depois do merge).
