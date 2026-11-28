@@ -62,6 +62,20 @@ Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `400
 | Skills do fluxo | `.claude/skills/` |
 | PRs da wave paralela (Wave 5: F05 a F10) | _a preencher pelo `run-wave`_ |
 
+## API de parceiros (F08)
+
+Três rotas sob `/api/partner/*`, todas com `X-Api-Key: catraca-partner-dev-key` (sem a chave: `401 {"error":"unauthorized"}`).
+
+```
+curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partner/events
+curl -s -X POST -H "X-Api-Key: catraca-partner-dev-key" -H 'Content-Type: application/json' \
+  -d '{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}' \
+  http://localhost:3001/api/partner/events/<eventId>/purchases      # 202 {"ticketId","code","status":"pending"}
+curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partner/tickets/<ticketId>
+```
+
+Erros da compra, nesta ordem: `401 unauthorized`, `422 invalid_request` (corpo ilegível ou inválido), `404 event_not_available` (inexistente, rascunho ou cancelado), `409 sold_out`; consulta inexistente: `404 ticket_not_found`.
+
 ## Decisões
 
 _Esta seção é preenchida conforme as features entram. Estado atual:_
@@ -72,4 +86,7 @@ _Esta seção é preenchida conforme as features entram. Estado atual:_
 - **Evento vendável e transições de status (F03):** "vendável" (INV-5) tem uma única definição em `src/events/vendavel.ts` (`eventoVendavel` e `listarEventosVendaveis`, ambos derivados de `STATUS_VENDAVEL = 'published'`); vitrine, API e reserva importam daí. Toda mudança de status é um `UPDATE` condicional de uma instrução (`WHERE status = <anterior>`), então de 10 publicações simultâneas exatamente uma vence. A migração `0003` ainda impõe no banco `CHECK`s de domínio e dois gatilhos: só `draft`→`published` e `published`→`cancelled` (cancelado é terminal; erro `transicao_de_status_invalida`) e `organizer_id` imutável (`dono_imutavel`). A página de gestão descobre seções `*.secao.tsx` por diretório; uma seção com defeito é isolada (`Seção indisponível`).
 - **Como R07 foi garantida sob concorrência (F04):** a reserva de `comprar` e a troca de lotação de `alterarLotacao` rodam em transação `BEGIN IMMEDIATE`, que toma o bloqueio de escrita do SQLite **antes** de qualquer leitura; dentro dela releem o evento (status, lotação, preço), contam as ocupadas com a única função `vagasOcupadas` (`pending` + `confirmed`) e só então gravam, então não há janela entre "ler vagas" e "gravar ingresso". O bloco é todo síncrono (sem `await`). Escritores de outros processos (outra conexão, o worker de F06) esperam o bloqueio por até `busy_timeout` (5 s) e enxergam o estado já confirmado. Rede de segurança no banco (migração `0004`): gatilhos `lotacao_excedida`, `lotacao_abaixo_das_ocupadas`, `ingresso_nasce_pendente`, `transicao_de_status_invalida`, `checkin_invalido` e `ingresso_imutavel`. Como F04 não tem rota, a prova é a **sonda** `npm run -s probe -- <subcomando>` (mesmo `DB_PATH` do servidor): `rajada <eventoId> 30` dispara 30 compras em 30 processos separados com largada sincronizada (lotação 5 resulta em 5 `criado` e 25 `sold_out`); `checkin-rajada` e `disputa-transicao` fazem o mesmo para check-in e transições. O contrato do módulo para F05 a F11 está no `AGENTS.md`; o contrato de verificação, em `docs/F04-nucleo-de-ingressos/contract.md`.
 - **Como a resposta assíncrona do gateway foi implementada (F06, INV-8):** a compra (F04) responde sem esperar e deixa o ingresso `pending` com uma linha em `payments`. Um worker em processo (`src/payments/gateway/`, ciclo a cada 250 ms, ciclo imediato ao subir) agenda por varredura cada pagamento sem vencimento gravando `due_at = created_at + atraso` e `outcome` no SQLite (atraso sorteado na banda do final do cartão: curta 2,0 a 4,5 s, longa 30,5 a 39,5 s, dentro das janelas de 2 a 5 s e 30 a 40 s do brief; o atraso conta desde a compra, nunca desde a varredura, e é imutável por gatilho, então reinício não re-sorteia). Ao vencer, `aplicarPagamento` roda numa transação `BEGIN IMMEDIATE` que chama `transicionarIngresso` (F04) e marca `applied_at` juntos: aprovado vira `confirmed`, recusado vira `declined` (a vaga volta porque `declined` não conta em `vagasOcupadas`). Se o ingresso já não está `pending` (cancelado ou estornado por F11), a transição condicional de F04 não tem efeito e a resposta é **descartada** (`applied_result = 'discarded'`), sem regra de status duplicada em F06. Uma resposta só é aplicada uma vez (gatilho de escrita única, também entre dois processos). O que venceu durante uma queda é aplicado no primeiro ciclo depois da subida. Falha ao aplicar desfaz tudo e é tentada no ciclo seguinte, sem bloquear os demais. `GATEWAY_DELAY_SCALE` só vale com `NODE_ENV=test`; o `up` nunca encurta os atrasos.
+
+- **Painel do evento (F10):** os seis números (INV-4) são calculados a cada carregamento da página de gestão por `calcularPainel` (`src/dashboard/painel.ts`), numa única transação de leitura; nenhum contador é armazenado e a Receita soma o preço gravado em cada ingresso confirmado. Falha no cálculo mostra `Seção indisponível`, nunca zeros.
+- **Como a resposta assíncrona do gateway foi implementada:** _a preencher pela F06 (respostas persistidas com horário de vencimento, worker que sobrevive a reinício)._
 - **Como a avaliação foi isolada do implementador:** _a preencher pelo `run-wave` / `evaluate-feature` (relatório imutável por avaliador de contexto separado)._
