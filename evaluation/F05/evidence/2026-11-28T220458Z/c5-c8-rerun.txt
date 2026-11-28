@@ -1,0 +1,45 @@
+NOTE: contract C5-C9 call 'ed' without LOCAL arg (literal run in c5-c9.txt returned 422 Campo obrigatório); rerun here with LOCAL='Local F05' inserted
+== C5
+tkt_lusfwcux,tkt_ooqepud7
+{"eventId":"evt_nfrn54v3","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+[{"name":"C5 183517486","starts_at":"2026-12-28T22:06:00.000Z","location":"Local F05","capacity":2,"price_cents":10000,"status":"published"}]
+422
+A lotação não pode ser menor que as vagas ocupadas (2)
+unchanged
+303
+[{"capacity":2}]
+== C6
+303
+{"eventId":"evt_nfrn54v3","capacity":3,"status":"published","ocupadas":2,"disponiveis":1}
+1
+{"resultado":"criado","ticketId":"tkt_fnr9rcqk","code":"6PSUJ9B0","status":"pending","ms":1}
+{"resultado":"sold_out","ms":0}
+3 ocupadas -> reduzir p/ 2:
+422
+(3)
+== C7
+422
+(2)
+{"ok":true}
+303
+{"eventId":"evt_dn0comga","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}
+{"ok":true}
+422
+(2)
+{"ok":true}
+303
+{"eventId":"evt_542b6y5b","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}
+{"ok":true}
+{"ok":true}
+{"ok":false,"motivo":"transicao_invalida"}
+{"eventId":"evt_et5xk6ld","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+== C8
+303
+[{"id":"tkt_gkdy8pxb","price_paid_cents":10000},{"id":"tkt_fw3owsmq","price_paid_cents":15000}]
+A=tkt_gkdy8pxb B=tkt_fw3owsmq
+10000
+{"ok":true}
+[{"id":"tkt_gkdy8pxb","price_paid_cents":10000,"status":"confirmed"},{"id":"tkt_fw3owsmq","price_paid_cents":15000,"status":"pending"}]
+303
+[{"id":"tkt_gkdy8pxb","price_paid_cents":10000},{"id":"tkt_fw3owsmq","price_paid_cents":15000}]
+== C9 other-org direct w/ local

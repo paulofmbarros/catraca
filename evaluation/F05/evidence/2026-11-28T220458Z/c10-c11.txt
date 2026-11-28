@@ -1,0 +1,40 @@
+NOTE: earlier c10-c11 attempts invalid: harness file /tmp/f05_a overwrote cookie jar /tmp/f05_A (case-insensitive macOS FS); evaluator error, not an app defect. Rerun with distinct names.
+== C10
+(a) 404
+  contains 'C10 881226783': 0
+  contains 'Lotação': 0
+  contains 'Preço': 0
+  contains 'Editar evento': 0
+  Evento não encontrado: 2
+(b) 404
+(c) 404
+Files /private/tmp/claude-501/out_b2 and /private/tmp/claude-501/e05_body differ
+(d) 403 2
+(e) 302 http://localhost:3205/login
+  unchanged
+(f) 303
+-- draft
+(a) 404
+  contains 'C10r 881226783': 0
+  contains 'Lotação': 0
+  contains 'Preço': 0
+  contains 'Editar evento': 0
+  Evento não encontrado: 2
+(b) 404
+(c) 404
+Files /private/tmp/claude-501/out_b2 and /private/tmp/claude-501/e05_body differ
+(d) 403 2
+(e) 302 http://localhost:3205/login
+  unchanged
+participante view: 403  visitante: 302 http://localhost:3205/login
+== C11
+303
+[{"status":"draft","organizer_id":"usr_orgA"}]
+{"resultado":"event_not_available","ms":0}
+partner api (F08 absent) 404
+303
+[{"status":"published"}]
+{"resultado":"criado","ticketId":"tkt_n1hhmqho","code":"ZL0UEEFZ","status":"pending","ms":1}
+303
+[{"id":"evt_ah69leke","status":"published","organizer_id":"usr_orgA","price_cents":1000}]
+expect id=evt_ah69leke

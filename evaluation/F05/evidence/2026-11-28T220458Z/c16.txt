@@ -1,0 +1,35 @@
+== C16
+-- evt_3pmfcba6
+Status:: 1
+Data:: 1
+Local:: 1
+Lotação:: 1
+Preço:: 1
+Publicar: 0
+Editar evento: 1
+Seção indisponível: 0
+order: Local: @ 1093 Editar evento @ 1177
+-- evt_mci1wxu6
+Status:: 1
+Data:: 1
+Local:: 1
+Lotação:: 1
+Preço:: 1
+Publicar: 1
+Editar evento: 1
+Seção indisponível: 0
+order: Local: @ 1092 Editar evento @ 1290
+422
+422 Status:: 1
+422 Local:: 1
+422 Lotação:: 1
+422 Publicar: 1
+422 Editar evento: 1
+422 Seção indisponível: 0
+303
+303 Status:: 1
+303 Local:: 1
+303 Publicar: 1
+303 Editar evento: 1
+303 Seção indisponível: 0
+publish 303

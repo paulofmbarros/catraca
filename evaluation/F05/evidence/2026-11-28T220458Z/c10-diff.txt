@@ -1,0 +1,9 @@
+404
+404
+404
+/Users/paulofmbarros/Documents/catraca-wt/evalrep-F05/evaluation/F05/evidence/2026-11-28T220458Z/c10-b.html /Users/paulofmbarros/Documents/catraca-wt/evalrep-F05/evaluation/F05/evidence/2026-11-28T220458Z/c10-c.html differ: char 845, line 11
+     998 /Users/paulofmbarros/Documents/catraca-wt/evalrep-F05/evaluation/F05/evidence/2026-11-28T220458Z/c10-b.html
+     998 /Users/paulofmbarros/Documents/catraca-wt/evalrep-F05/evaluation/F05/evidence/2026-11-28T220458Z/c10-c-asB.html
+     998 /Users/paulofmbarros/Documents/catraca-wt/evalrep-F05/evaluation/F05/evidence/2026-11-28T220458Z/c10-c.html
+    2994 total
+first diff at 841 " href=\"/organizer\">Área do organizador</a><span>Organizador B</span><form method=\"post\" action=\"/logout\"><button type=\"submit\">Sair</button>" ||| " href=\"/organizer\">Área do organizador</a><span>Organizador A</span><form method=\"post\" action=\"/logout\"><button type=\"submit\">Sair</button>"

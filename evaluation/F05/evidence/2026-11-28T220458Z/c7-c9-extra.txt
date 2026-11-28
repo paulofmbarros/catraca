@@ -1,0 +1,13 @@
+== C7 cancelled counts? (DB simulation)
+{"ok":true}
+ERRO: transicao_de_status_invalida
+[{"id":"tkt_qwrf8spm","status":"confirmed"},{"id":"tkt_uffrdjit","status":"pending"}]
+{"eventId":"evt_60l8vk73","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+== C9 B direct (with local)
+ok 1
+404
+403
+[{"name":"C9 1756518418","starts_at":"2026-12-28T22:06:00.000Z","location":"Local F05","capacity":3,"price_cents":10000,"status":"cancelled"}]
+{"ok":true}
+{"eventId":"evt_qd1vv03j","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+303

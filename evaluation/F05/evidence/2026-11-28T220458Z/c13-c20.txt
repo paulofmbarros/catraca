@@ -1,0 +1,31 @@
+== C13
+  10 303
+[{"name":"C13 v10","location":"L10","price_cents":10000}]
+  10 303
+[{"name":"C13 v9","location":"L9","price_cents":9000}]
+  10 303
+[{"name":"C13 v10","location":"L10","price_cents":10000}]
+0
+== C17
+422
+obrig:        5
+422
+422
+422
+unchanged
+== C18
+303
+script literal: 0 img literal: 0 escaped: 2
+value="&lt;script&gt;alert(1)&lt;/script&gt;"
+422
+422 body script literal: 0 escaped: 2
+== C19
+403
+unchanged
+303
+== C20
+ok 1
+422
+1
+unchanged
+303

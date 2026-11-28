@@ -1,0 +1,49 @@
+== C5
+tkt_zn24wop7,tkt_55ze2od9
+{"eventId":"evt_m9uqtfy9","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+[{"name":"C5 1527322812","starts_at":"2026-12-28T22:06:00.000Z","location":"Local F05","capacity":2,"price_cents":10000,"status":"published"}]
+422
+unchanged
+[{"name":"C5 1527322812","starts_at":"2026-12-28T22:06:00.000Z","location":"Local F05","capacity":2,"price_cents":10000,"status":"published"}]
+422
+[{"name":"C5 1527322812","starts_at":"2026-12-28T22:06:00.000Z","location":"Local F05","capacity":2,"price_cents":10000,"status":"published"}]
+== C6
+422
+{"eventId":"evt_m9uqtfy9","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+0
+{"resultado":"sold_out","ms":0}
+{"resultado":"sold_out","ms":0}
+3 ocupadas -> reduzir p/ 2:
+422
+== C7
+tkt_4knmcvd6,tkt_4htcunck
+422
+{"ok":true}
+422
+{"eventId":"evt_nytjupzd","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+{"ok":true}
+422
+cancelled nao conta:
+{"ok":true}
+422
+{"eventId":"evt_bdgfzj86","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+== C8
+422
+[{"id":"tkt_bnum1hdy","price_paid_cents":10000},{"id":"tkt_keb9i7rb","price_paid_cents":10000}]
+A=tkt_bnum1hdy B=tkt_keb9i7rb
+10000
+{"ok":true}
+[{"id":"tkt_bnum1hdy","price_paid_cents":10000,"status":"confirmed"},{"id":"tkt_keb9i7rb","price_paid_cents":10000,"status":"pending"}]
+422
+[{"id":"tkt_bnum1hdy","price_paid_cents":10000},{"id":"tkt_keb9i7rb","price_paid_cents":10000}]
+== C9
+tkt_b60je4kt
+ok 1
+Evento cancelado: não pode ser editado: 1
+Cancelado: 1
+Salvar alterações: 0
+/edit count: 0
+403
+1
+unchanged
+404
