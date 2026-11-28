@@ -54,6 +54,9 @@ INV-1 vagas/reserva atômica, INV-2 transições de status, INV-3 preço pago: F
 - `repository.ts`: `buscarIngressoPorId`, `buscarIngressoPorCodigo(db, eventoId, codigo)` (igualdade exata, dentro do evento), `listarIngressosDoParticipante` (mais recente primeiro, só vitrine), `listarIngressosDoEvento`, `contarIngressosPorStatus` (5 chaves), `buscarPagamentoDoIngresso` (`{ ticketId, cardLast4, createdAt }`; F06 estende `payments` na sua migração).
 - Sonda: `npm run -s probe -- <subcomando>` (comprar, vagas, lotacao, transicionar, checkin, ingresso, por-codigo, do-participante, contar, rajada, checkin-rajada, disputa-transicao); uma linha de JSON; mesmo `DB_PATH` do servidor. Não é montada pelo servidor.
 
+## Gateway simulado e worker (F06: chame, nunca reimplemente)
+`src/payments/gateway/` (F06 é dona de **INV-8**; só `apply.ts` escreve `payments.applied_at` e só `repository.ts` escreve `due_at`/`outcome`). Sem rota nem tela; `src/server.ts` inicia o worker (não o `createApp`). Importe de `index.ts`: `respostaDoGateway(final4)`, `agendarPagamentos(db)`, `aplicarPagamento(db, ticketId)` (`confirmado` | `recusado` | `descartado` | `ja_aplicado` | `nao_vencido`), `executarCiclo(db)`, `iniciarWorker(db, { config })`, `buscarPagamentoGateway(db, ticketId)`. Colunas de `payments` (migração `0005`): `due_at`, `outcome`, `applied_at`, `applied_result` (`confirmed`/`declined`/`discarded`). **F11:** para cancelar/estornar basta chamar `transicionarIngresso`; a resposta tardia do gateway para ingresso fora de `pending` é descartada sozinha (`discarded`), então F11 não precisa tocar em `payments`. F07/F08/F10 só leem o status.
+
 ## API de parceiros (F08)
 `src/partner/` (`routes.ts`, `dto.ts`) é só tradução HTTP das três rotas de `/api/partner/*`; as regras ficam em F02 (chave), F03 (INV-5) e F04 (`comprar`, `vagasDisponiveis`, INV-1). Não replique regra de venda ou de vagas ali.
 
