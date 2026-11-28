@@ -1,0 +1,20 @@
+   ✓ concorrência real (processos separados) > concorrencia_30_processos_lotacao_5 6126ms
+   ✓ concorrência real (processos separados) > concorrencia_ultima_vaga 1347ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_reducao_de_lotacao 13927ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_cancelamento_simulado 18091ms
+   ✓ concorrência real (processos separados) > concorrencia_checkin_unico 3802ms
+   ✓ concorrência real (processos separados) > concorrencia_disputa_de_transicao 18219ms
+   ✓ concorrência real (processos separados) > concorrencia_com_escritor_externo 3947ms
+
+ Test Files  23 passed (23)
+      Tests  189 passed (189)
+   Start at  23:07:44
+   Duration  67.30s (transform 1.18s, setup 0ms, collect 6.73s, tests 186.52s, environment 3ms, prepare 3.85s)
+
+
+[gates] todos os gates passaram.
+gates_exit=
+> catraca@0.1.0 typecheck
+> tsc --noEmit
+
+tc_exit=

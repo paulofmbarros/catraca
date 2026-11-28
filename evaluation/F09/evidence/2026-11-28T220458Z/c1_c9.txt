@@ -1,0 +1,36 @@
+== C1
+200Check-in: 1
+name="code": 1
+Validar: 1
+action="/organizer/events/evt_e9t3hhub/check-in": 1
+method="post": 1
+resultado: 0 ; checkin ids:        1
+1
+Ingresso inválido para este evento
+ok 1
+1
+== C2
+[{"status":"confirmed","checked_in":0}]
+Entrada liberada
+1
+0
+[{"status":"confirmed","checked_in":1}]
+Ingresso já utilizado
+[{"status":"confirmed","checked_in":1}]
+Ingresso já utilizado
+200== C4
+Ingresso não confirmado
+Ingresso não confirmado
+Ingresso não confirmado
+[{"status":"pending","checked_in":0}]
+{"ok":true}
+Entrada liberada
+[{"status":"confirmed","checked_in":1}]
+== C5
+{"ok":true}
+{"ok":true}
+{"ok":true}
+Ingresso não confirmado
+Ingresso não confirmado
+Ingresso não confirmado
+[{"n":0}]

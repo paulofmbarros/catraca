@@ -1,0 +1,33 @@
+== C15
+4042
+B leak C15: 0
+B leak Lotação: 0
+B leak R$ 10,00: 0
+B leak Local F09: 0
+B leak Check-in: 0
+B leak Validar: 0
+B leak resultado-checkin: 0
+[{"status":"confirmed","checked_in":0}]
+SAMEDIFF0
+404
+0
+4032
+0
+[{"status":"confirmed","checked_in":0}]
+302 http://localhost:3209/login
+[{"status":"confirmed","checked_in":0}]
+403
+302 http://localhost:3209/login
+Entrada liberada
+== C16
+Ingresso inválido para este evento
+nofield 200
+repeated: Ingresso inválido para este evento http=200 [{"status":"confirmed","checked_in":0}]
+json: Ingresso inválido para este evento http=200 [{"status":"confirmed","checked_in":0}]
+5000: Ingresso inválido para este evento http=200
+xss: Ingresso inválido para este evento http=200 literal=0 esc=1
+multipart: Entrada liberada http=200 [{"status":"confirmed","checked_in":1}]
+evil: HTTP/1.1 403 Forbidden [{"status":"confirmed","checked_in":0}]
+own origin: Entrada liberada http=200
+forged(C2 of E2 in E): Ingresso inválido para este evento [{"status":"confirmed","checked_in":0}]
+forged(own): Entrada liberada [{"status":"confirmed","checked_in":1}]
