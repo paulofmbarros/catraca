@@ -60,7 +60,7 @@ Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `400
 | Estado do projeto | `docs/STATE.json` |
 | Entrada dos agentes | [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` aponta para ele) |
 | Skills do fluxo | `.claude/skills/` |
-| PRs da wave paralela (Wave 5: F05 a F10) | [tabela de PRs da Wave 5](#prs-da-wave-5) |
+| PRs da wave paralela (F05, F06 e F09, dentro da Wave 5) | [tabela de PRs da Wave 5](#prs-da-wave-5) |
 | PR da Wave 6 (F11) | [tabela de PRs da Wave 6](#prs-da-wave-6) |
 | Limitações aceitas na entrega | [Limitações aceitas](#limitações-aceitas) |
 
@@ -77,7 +77,9 @@ Seis implementadores rodaram em paralelo, cada um em seu worktree e sua branch (
 | F09 | #12 | `feat/F09-check-in` | 22:48:07 (`fd42ce0`) | 22:51:15 (`064d6f3`) | #17 |
 | F10 | #11 | `feat/F10-painel-do-evento` | 22:48:22 (`680032f`) | 22:49:27 (`8ad9898`) | #18 |
 
-**Limite da prova de paralelismo:** os seis foram disparados na mesma mensagem e F05, F06 e F09 se sobrepõem a todos os outros. Mas o primeiro commit do F08 (22:50:12) veio depois do último commit do F07 (22:49:15) e do F10 (22:49:27), então pelos commits o F08 não se sobrepõe a esses dois. A sobreposição estrita de todos contra todos não está provada.
+**Wave paralela declarada para a entrega: F05, F06 e F09 (PRs #13, #14, #12).** Prova pelos commits de implementação da tabela acima: o primeiro commit de cada um (F05 22:48:09, F06 22:48:49, F09 22:48:07) é anterior ao último commit dos outros dois (F05 22:51:42, F06 22:53:27, F09 22:51:15). F07 (#10) e F10 (#11) também se sobrepõem entre si (22:48:05 e 22:48:22 contra 22:49:15 e 22:49:27) e a cada um dos três.
+
+**F08 não entra nessa alegação:** o primeiro commit do F08 (22:50:12) veio depois do último commit do F07 (22:49:15) e do F10 (22:49:27), então pelos commits o F08 não se sobrepõe a esses dois. Os seis foram disparados juntos, mas a sobreposição de todos contra todos não está provada.
 
 ## PRs da Wave 6
 
@@ -91,9 +93,9 @@ A Wave 6 tem uma só feature (F11), então não há paralelismo. Horários dos c
 
 Registradas pelo dono do projeto em 2026-11-29, depois da segunda rodada do `integration-gate` (`blocked` em `0df36a7`; relatório na branch `gate2/2026-11-28T233727Z`, em `evaluation/integration/2026-11-28T234924Z-0df36a7.md`). O veredito do gate não foi alterado: as duas pendências abaixo foram aceitas, não corrigidas.
 
-1. **Paralelismo estrito da Wave 5 não provado.** O primeiro commit do PR da F08 (#9, 21:50:12Z) veio depois do último commit dos PRs da F07 (#10, 21:49:15Z) e da F10 (#11, 21:49:27Z). As demais combinações se sobrepõem. A wave rodou com seis implementadores disparados juntos, em worktrees e branches próprios, mas a sobreposição de todos contra todos não está provada pelos commits.
+1. **Paralelismo estrito de F07, F08 e F10 entre si não provado (a wave paralela declarada é F05, F06 e F09).** O primeiro commit do PR da F08 (#9, 21:50:12Z) veio depois do último commit dos PRs da F07 (#10, 21:49:15Z) e da F10 (#11, 21:49:27Z). As demais combinações se sobrepõem. A wave rodou com seis implementadores disparados juntos, em worktrees e branches próprios, mas a sobreposição de todos contra todos não está provada pelos commits.
 2. **`ticketId` de ingresso da vitrine não é observável.** Nenhuma tela nem resposta pública expõe o `ticketId` de uma compra feita na vitrine (só o código em "Meus ingressos"), então a consulta `GET /api/partner/tickets/{ticketId}` de um ingresso da vitrine não pôde ser exercitada pelo avaliador (cenário X4 do gate, NOT VERIFIED nesse subitem). O brief só define essa consulta para ingressos da API; vagas, painel, check-in e cancelamento tratam os dois canais igual.
-3. **Perfil de navegador no histórico do git.** Os 131 arquivos de um perfil de Chrome usados como evidência da F02 foram removidos do índice e `.profile/` agora é ignorado, mas continuam alcançáveis no histórico, que não é reescrito para preservar o histórico dos PRs.
+3. **Perfil de navegador no histórico do git.** Os 131 arquivos de um perfil de Chrome descartável, gerado pelo avaliador da F02, foram removidos do índice (commit `4ae8af1`) e `.profile/` agora é ignorado; continuam alcançáveis no histórico, que não é reescrito para preservar os commits dos PRs. Conferido antes de tornar o repositório público: o perfil não tem URLs no histórico de navegação, logins salvos, cookies, autofill nem conta Google, só caches e preferências do navegador.
 
 ## API de parceiros (F08)
 
@@ -110,8 +112,6 @@ curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partne
 Erros da compra, nesta ordem: `401 unauthorized`, `422 invalid_request` (corpo ilegível ou inválido), `404 event_not_available` (inexistente, rascunho ou cancelado), `409 sold_out`; consulta inexistente: `404 ticket_not_found`.
 
 ## Decisões
-
-_Esta seção é preenchida conforme as features entram. Estado atual:_
 
 - **Stack e por quê:** Node + TypeScript, Hono com HTML renderizado no servidor, SQLite via `better-sqlite3` e Vitest/Playwright para testes. Escolhida para subir com um comando, só com Node, sem serviços externos; SQLite em modo WAL dá transações atômicas simples, que a reserva de vagas usa.
 - **Harness:** `up`/`down` são scripts Node puros (pid em `.run/`, logs em `.run/server.log`); `gates` roda `tsc --noEmit` e a suíte Vitest, que inclui um smoke do servidor contra banco temporário. As migrações são arquivos `src/db/migrations/NNNN_*.sql` aplicados em ordem na subida.
