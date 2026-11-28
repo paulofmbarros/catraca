@@ -1,0 +1,43 @@
+== C3 (parte sem dbx; E_CANC e a recusa (e) NAO executados)
+{"resultado":"criado","ticketId":"tkt_2ulgrsh1","code":"SYET1EFO","status":"pending","ms":1}
+[{"a":1,"b":0}]
+a
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+b
+{"resultado":"invalid_request","campos":["email"],"ms":0}
+c
+{"resultado":"event_not_available","ms":0}
+d
+{"resultado":"event_not_available","ms":0}
+f
+{"resultado":"sold_out","ms":0}
+g
+{"resultado":"invalid_request","campos":["email","cartao"],"ms":0}
+[{"a":1,"b":0}]
+== C4
+payments antes=[{"n":5}]
+cartao[123]
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+cartao[400000000000000]
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+cartao[40000000000000031]
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+cartao[4000 0000 0000 0003]
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+cartao[400000000000000a]
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+cartao[]
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+email[]
+{"resultado":"invalid_request","campos":["email"],"ms":0}
+email[abc]
+{"resultado":"invalid_request","campos":["email"],"ms":0}
+email[a@b]
+{"resultado":"invalid_request","campos":["email"],"ms":0}
+email[a b@c.com]
+{"resultado":"invalid_request","campos":["email"],"ms":0}
+[{"n":0}]
+payments depois=[{"n":5}]
+{"eventId":"evt_wd9k4ypq","capacity":3,"status":"published","ocupadas":0,"disponiveis":3}
+{"resultado":"criado","ticketId":"tkt_763z8gvl","code":"ZML1RM2X","status":"pending","ms":1}
+[{"buyer_email":"ana@example.com"}]

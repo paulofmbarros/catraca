@@ -1,0 +1,19 @@
+== C1
+E=evt_u4ga3rvy
+R={"resultado":"criado","ticketId":"tkt_bqzwgy8e","code":"GVM9U0CK","status":"pending","ms":1}
+resultado=criado status=pending code=GVM9U0CK tid=tkt_bqzwgy8e ms=1
+code-regex-ok
+id-regex-ok
+{"eventId":"evt_u4ga3rvy","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+[{"status":"pending","checked_in":0,"price_paid_cents":10000,"channel":"api","participant_id":null,"buyer_email":"ana@example.com"}]
+R2={"resultado":"criado","ticketId":"tkt_50kjwh2t","code":"EEUVTIAK","status":"pending","ms":1}
+{"eventId":"evt_u4ga3rvy","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+[{"channel":"vitrine","participant_id":"usr_part"}]
+== C2
+{"resultado":"criado","ticketId":"tkt_msefrwzw","code":"WF7NVVC1","status":"pending","ms":1}
+[{"n":1}]
+{"resultado":"sold_out","ms":0}
+{"resultado":"sold_out","ms":0}
+{"resultado":"sold_out","ms":0}
+[{"n":1}]
+{"eventId":"evt_nzhl06my","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}

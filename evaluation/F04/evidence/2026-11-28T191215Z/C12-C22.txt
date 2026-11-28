@@ -1,0 +1,129 @@
+== C12
+{"criado":8,"sold_out":11,"event_not_available":1,"invalid_request":0,"outros":0,"ocupadas":8,"lotacaoFinal":8,"lotacaoAceita":null,"cancelado":true,"codigosDistintos":8}
+outros=0 cancelado=true soma=20
+[{"n":0}]
+{"eventId":"evt_320nvl77","capacity":8,"status":"cancelled","ocupadas":8,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+{"criado":3,"sold_out":0,"event_not_available":17,"invalid_request":0,"outros":0,"ocupadas":3,"lotacaoFinal":8,"lotacaoAceita":null,"cancelado":true,"codigosDistintos":3}
+outros=0 cancelado=true soma=20
+[{"n":0}]
+{"eventId":"evt_001w0pcq","capacity":8,"status":"cancelled","ocupadas":3,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+{"criado":4,"sold_out":0,"event_not_available":16,"invalid_request":0,"outros":0,"ocupadas":4,"lotacaoFinal":8,"lotacaoAceita":null,"cancelado":true,"codigosDistintos":4}
+outros=0 cancelado=true soma=20
+[{"n":0}]
+{"eventId":"evt_z5vo61n5","capacity":8,"status":"cancelled","ocupadas":4,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+{"criado":8,"sold_out":8,"event_not_available":4,"invalid_request":0,"outros":0,"ocupadas":8,"lotacaoFinal":8,"lotacaoAceita":null,"cancelado":true,"codigosDistintos":8}
+outros=0 cancelado=true soma=20
+[{"n":0}]
+{"eventId":"evt_yioo5sub","capacity":8,"status":"cancelled","ocupadas":8,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+{"criado":8,"sold_out":6,"event_not_available":6,"invalid_request":0,"outros":0,"ocupadas":8,"lotacaoFinal":8,"lotacaoAceita":null,"cancelado":true,"codigosDistintos":8}
+outros=0 cancelado=true soma=20
+[{"n":0}]
+{"eventId":"evt_bjlyy9l2","capacity":8,"status":"cancelled","ocupadas":8,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+{"criado":0,"sold_out":0,"event_not_available":20,"invalid_request":0,"outros":0,"ocupadas":0,"lotacaoFinal":8,"lotacaoAceita":null,"cancelado":true,"codigosDistintos":0}
+outros=0 cancelado=true soma=20
+[{"n":0}]
+{"eventId":"evt_2m40pnhn","capacity":8,"status":"cancelled","ocupadas":0,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+== C15
+IDS=tkt_8k6gt8rs,tkt_87zcy1pa,tkt_dgr02v81,tkt_0rqkollm
+{"ok":true}
+confirmed
+{"ok":true}
+refunded
+{"ok":true}
+declined
+{"ok":true}
+cancelled
+pending
+{"pending":1,"confirmed":0,"declined":1,"cancelled":1,"refunded":1}
+== C16
+{"ok":true}
+CONF=tkt_97h6zmi2 confirmed
+REFU refunded->confirmed: {"ok":false,"motivo":"transicao_invalida"} | status depois=refunded
+REFU refunded->pending: {"ok":false,"motivo":"transicao_invalida"} | status depois=refunded
+REFU refunded->declined: {"ok":false,"motivo":"transicao_invalida"} | status depois=refunded
+REFU refunded->cancelled: {"ok":false,"motivo":"transicao_invalida"} | status depois=refunded
+REFU refunded->refunded: {"ok":false,"motivo":"transicao_invalida"} | status depois=refunded
+CANC cancelled->confirmed: {"ok":false,"motivo":"transicao_invalida"} | status depois=cancelled
+CANC cancelled->pending: {"ok":false,"motivo":"transicao_invalida"} | status depois=cancelled
+CANC cancelled->declined: {"ok":false,"motivo":"transicao_invalida"} | status depois=cancelled
+CANC cancelled->refunded: {"ok":false,"motivo":"transicao_invalida"} | status depois=cancelled
+CANC cancelled->cancelled: {"ok":false,"motivo":"transicao_invalida"} | status depois=cancelled
+DECL declined->confirmed: {"ok":false,"motivo":"transicao_invalida"} | status depois=declined
+DECL declined->pending: {"ok":false,"motivo":"transicao_invalida"} | status depois=declined
+DECL declined->declined: {"ok":false,"motivo":"transicao_invalida"} | status depois=declined
+DECL declined->cancelled: {"ok":false,"motivo":"transicao_invalida"} | status depois=declined
+DECL declined->refunded: {"ok":false,"motivo":"transicao_invalida"} | status depois=declined
+CONF confirmed->pending: {"ok":false,"motivo":"transicao_invalida"} | status depois=confirmed
+CONF confirmed->declined: {"ok":false,"motivo":"transicao_invalida"} | status depois=confirmed
+CONF confirmed->cancelled: {"ok":false,"motivo":"transicao_invalida"} | status depois=confirmed
+CONF confirmed->confirmed: {"ok":false,"motivo":"transicao_invalida"} | status depois=confirmed
+PEND pending->refunded: {"ok":false,"motivo":"transicao_invalida"} | status depois=pending
+PEND pending->pending: {"ok":false,"motivo":"transicao_invalida"} | status depois=pending
+== C17
+{"ok":false,"motivo":"status_divergente","statusAtual":"pending"}
+pending
+{"ok":false,"motivo":"nao_encontrado"}
+exit=0
+== C18
+{"resultados":[{"para":"confirmed","ok":false,"motivo":"status_divergente"},{"para":"declined","ok":true},{"para":"cancelled","ok":false,"motivo":"status_divergente"}],"statusFinal":"declined"}
+[{"status":"declined"}]
+{"resultados":[{"para":"confirmed","ok":true},{"para":"declined","ok":false,"motivo":"status_divergente"},{"para":"cancelled","ok":false,"motivo":"status_divergente"}],"statusFinal":"confirmed"}
+[{"status":"confirmed"}]
+{"resultados":[{"para":"confirmed","ok":false,"motivo":"status_divergente"},{"para":"declined","ok":true},{"para":"cancelled","ok":false,"motivo":"status_divergente"}],"statusFinal":"declined"}
+[{"status":"declined"}]
+{"resultados":[{"para":"confirmed","ok":false,"motivo":"status_divergente"},{"para":"declined","ok":true},{"para":"cancelled","ok":false,"motivo":"status_divergente"}],"statusFinal":"declined"}
+[{"status":"declined"}]
+{"resultados":[{"para":"confirmed","ok":false,"motivo":"status_divergente"},{"para":"declined","ok":true},{"para":"cancelled","ok":false,"motivo":"status_divergente"}],"statusFinal":"declined"}
+[{"status":"declined"}]
+{"resultados":[{"para":"confirmed","ok":true},{"para":"declined","ok":false,"motivo":"status_divergente"},{"para":"cancelled","ok":false,"motivo":"status_divergente"}],"statusFinal":"confirmed"}
+[{"status":"confirmed"}]
+{"resultados":[{"para":"confirmed","ok":true},{"para":"confirmed","ok":false,"motivo":"status_divergente"},{"para":"confirmed","ok":false,"motivo":"status_divergente"},{"para":"confirmed","ok":false,"motivo":"status_divergente"}],"statusFinal":"confirmed"}
+== C19
+{"ok":true}
+{"ok":false,"motivo":"status_divergente","statusAtual":"cancelled"}
+{"ok":false,"motivo":"status_divergente","statusAtual":"cancelled"}
+cancelled
+{"ok":true}
+{"ok":true}
+{"ok":false,"motivo":"status_divergente","statusAtual":"refunded"}
+{"ok":false,"motivo":"status_divergente","statusAtual":"refunded"}
+refunded
+== C20 (sem a rede dbx)
+{"marcado":false}
+{"ok":true}
+{"marcado":true}
+{"marcado":false}
+true
+confirmed
+{"ok":true}
+{"marcado":false}
+{"ok":true}
+{"id":"tkt_7bmcjc9u","eventId":"evt_ukesuyjj","code":"WR5RX7PH","status":"refunded","checkedIn":true,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:15:14.415Z","cardLast4":"0003"}
+== C21
+{"marcados":1,"naoMarcados":19}
+true
+{"marcados":1,"naoMarcados":19}
+true
+{"marcados":1,"naoMarcados":19}
+true
+{"marcados":1,"naoMarcados":19}
+true
+{"marcados":0,"naoMarcados":10}
+== C22
+PID=usr_8cu8v7cous
+V1=tkt_jco7ls9w V2=tkt_iz1466u2 V3=tkt_mb3cty80 A1=tkt_nzqm68f5
+[{"id":"tkt_mb3cty80","eventId":"evt_bsxhgr6l","code":"1YPGPE47","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"vitrine","participantId":"usr_8cu8v7cous","buyerEmail":"part21659@example.com","createdAt":"2026-11-28T19:15:25.872Z"},{"id":"tkt_iz1466u2","eventId":"evt_ik6luuh7","code":"KMP11HU4","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"vitrine","participantId":"usr_8cu8v7cous","buyerEmail":"part21659@example.com","createdAt":"2026-11-28T19:15:25.537Z"},{"id":"tkt_jco7ls9w","eventId":"evt_ik6luuh7","code":"MJLYGX7P","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"vitrine","participantId":"usr_8cu8v7cous","buyerEmail":"part21659@example.com","createdAt":"2026-11-28T19:15:25.200Z"}]
+{"id":"tkt_jco7ls9w","eventId":"evt_ik6luuh7","code":"MJLYGX7P","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"vitrine","participantId":"usr_8cu8v7cous","buyerEmail":"part21659@example.com","createdAt":"2026-11-28T19:15:25.200Z","cardLast4":"0003"}
+CODE=MJLYGX7P
+por-codigo E -> id: tkt_jco7ls9w
+{"erro":"nao_encontrado"}
+exit=1
+{"erro":"nao_encontrado"}
+exit=1
+{"pending":3,"confirmed":0,"declined":0,"cancelled":0,"refunded":0}

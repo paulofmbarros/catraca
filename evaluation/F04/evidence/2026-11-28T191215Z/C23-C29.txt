@@ -1,0 +1,45 @@
+== C24
+{"resultado":"criado","ticketId":"tkt_8guqonfu","code":"W5ICUIF6","status":"pending","ms":1}
+0
+[{"ticket_id":"tkt_8guqonfu","card_last4":"1113"}]
+hits=0
+[{"n":0}]
+server.log
+server.pid
+log grep 4111...: 0
+== C28
+  15 303
+{"criado":5,"sold_out":25,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":5,"lotacaoFinal":5,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":5}
+outros=0 criado=5 sold_out=25 ocupadas=5
+locked hits no log: 0 ; na saida: 0
+== C29
+com chave: 404
+sem chave: 401
+GET /tickets: 404
+== C27 (ambiente atual, worktree limpo)
+[{"name":"0001_users.sql"},{"name":"0002_sessions.sql"},{"name":"0003_events.sql"},{"name":"0004_tickets.sql"}]
+[{"name":"payments"},{"name":"tickets"}]
+[{"n":5}]
+[{"n":1}]
+{"resultado":"criado","ticketId":"tkt_91uii1ri","code":"LI65DTQZ","status":"pending","ms":1}
+== C23
+{"id":"tkt_p3473sga","eventId":"evt_a8xurvsp","code":"OY676CNQ","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:15:49.256Z","cardLast4":"0003"}
+N0=[{"n":195}]
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+apos seed: [{"n":195}]
+> node scripts/down.mjs
+
+[down] processo 88803 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] pronto (pid 94566).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+apos down/up: [{"n":195}]
+{"id":"tkt_p3473sga","eventId":"evt_a8xurvsp","code":"OY676CNQ","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:15:49.256Z","cardLast4":"0003"}
+mesmo ingresso (diff vazio)
+C27 apos down/up:
+{"id":"tkt_91uii1ri","eventId":"evt_a0433vmk","code":"LI65DTQZ","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:15:48.938Z","cardLast4":"0003"}

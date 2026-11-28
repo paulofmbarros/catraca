@@ -1,0 +1,71 @@
+== C5 (sem o INSERT dbx de rede de seguranca)
+{"criado":40,"sold_out":0,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":40,"lotacaoFinal":40,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":40}
+[{"n":40,"d":40,"mn":8,"mx":8}]
+[{"n":0}]
+[{"n":0}]
+[{"dup":0}]
+== C6 rodada 1
+{"criado":5,"sold_out":25,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":5,"lotacaoFinal":5,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":5}
+[{"n":5}]
+[{"n":5}]
+{"eventId":"evt_d76bazou","capacity":5,"status":"published","ocupadas":5,"disponiveis":0}
+== C6 rodada 2
+{"criado":5,"sold_out":25,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":5,"lotacaoFinal":5,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":5}
+[{"n":5}]
+[{"n":5}]
+{"eventId":"evt_c8x65b63","capacity":5,"status":"published","ocupadas":5,"disponiveis":0}
+== C6 rodada 3
+{"criado":5,"sold_out":25,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":5,"lotacaoFinal":5,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":5}
+[{"n":5}]
+[{"n":5}]
+{"eventId":"evt_6dewesl5","capacity":5,"status":"published","ocupadas":5,"disponiveis":0}
+== C6 rodada 4
+{"criado":5,"sold_out":25,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":5,"lotacaoFinal":5,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":5}
+[{"n":5}]
+[{"n":5}]
+{"eventId":"evt_1b7t8o0u","capacity":5,"status":"published","ocupadas":5,"disponiveis":0}
+== C7
+{"criado":1,"sold_out":19,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":1,"lotacaoFinal":1,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":1}
+{"criado":1,"sold_out":19,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":1,"lotacaoFinal":1,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":1}
+{"criado":1,"sold_out":19,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":1,"lotacaoFinal":1,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":1}
+{"criado":1,"sold_out":19,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":1,"lotacaoFinal":1,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":1}
+{"criado":7,"sold_out":43,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":7,"lotacaoFinal":7,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":7}
+{"criado":6,"sold_out":0,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":6,"lotacaoFinal":10,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":6}
+{"eventId":"evt_jcv0vh62","capacity":10,"status":"published","ocupadas":6,"disponiveis":4}
+== C8
+{"criado":4,"sold_out":16,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":4,"lotacaoFinal":4,"lotacaoAceita":true,"cancelado":null,"codigosDistintos":4}
+outros=0 aceita=true final=4
+[{"ok":1,"cap":4}]
+{"criado":10,"sold_out":10,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":10,"lotacaoFinal":10,"lotacaoAceita":false,"cancelado":null,"codigosDistintos":10}
+outros=0 aceita=false final=10
+[{"ok":1,"cap":10}]
+{"criado":10,"sold_out":10,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":10,"lotacaoFinal":10,"lotacaoAceita":false,"cancelado":null,"codigosDistintos":10}
+outros=0 aceita=false final=10
+[{"ok":1,"cap":10}]
+{"criado":4,"sold_out":16,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":4,"lotacaoFinal":4,"lotacaoAceita":true,"cancelado":null,"codigosDistintos":4}
+outros=0 aceita=true final=4
+[{"ok":1,"cap":4}]
+{"criado":4,"sold_out":16,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":4,"lotacaoFinal":4,"lotacaoAceita":true,"cancelado":null,"codigosDistintos":4}
+outros=0 aceita=true final=4
+[{"ok":1,"cap":4}]
+{"criado":10,"sold_out":10,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":10,"lotacaoFinal":10,"lotacaoAceita":false,"cancelado":null,"codigosDistintos":10}
+outros=0 aceita=false final=10
+[{"ok":1,"cap":10}]
+== C9 (sem dbx e sem o evento cancelado de C11)
+tkt_3a4fhzq0,tkt_s7t1jf8e
+{"ok":false,"motivo":"abaixo_das_ocupadas","ocupadas":2}
+[{"capacity":2}]
+{"ok":true,"lotacao":2}
+{"ok":true,"lotacao":3}
+{"eventId":"evt_269b1ty2","capacity":3,"status":"published","ocupadas":2,"disponiveis":1}
+{"ok":false,"motivo":"lotacao_invalida"}
+{"ok":false,"motivo":"nao_encontrado"}
+== C10
+IDS=tkt_c526xowl,tkt_96z773rh
+{"ok":false,"motivo":"abaixo_das_ocupadas","ocupadas":2}
+{"ok":true}
+{"eventId":"evt_83yrqlom","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+{"resultado":"criado","ticketId":"tkt_lfglydzc","code":"KPAE68U5","status":"pending","ms":1}
+{"eventId":"evt_83yrqlom","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+{"resultado":"sold_out","ms":0}
+{"ok":false,"motivo":"transicao_invalida"}

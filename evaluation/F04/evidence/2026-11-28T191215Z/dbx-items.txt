@@ -1,0 +1,81 @@
+== C3(e)
+{"resultado":"criado","ticketId":"tkt_bk7sw64t","code":"N6H3AX27","status":"pending","ms":1}
+{"resultado":"criado","ticketId":"tkt_0wfo0f4a","code":"Y13S14HA","status":"pending","ms":1}
+ok 1
+[{"a":1,"b":0,"c":1}]
+a
+{"resultado":"invalid_request","campos":["cartao"],"ms":0}
+b
+{"resultado":"invalid_request","campos":["email"],"ms":0}
+c
+{"resultado":"event_not_available","ms":0}
+d
+{"resultado":"event_not_available","ms":0}
+e
+{"resultado":"event_not_available","ms":0}
+f
+{"resultado":"sold_out","ms":0}
+g
+{"resultado":"invalid_request","campos":["email","cartao"],"ms":0}
+[{"a":1,"b":0,"c":1}]
+== C5 rede
+ERRO: UNIQUE constraint failed: tickets.code
+== C9 rede + cancelado
+tkt_mwnpu2zs,tkt_ffpto8tv
+{"ok":true,"lotacao":3}
+ERRO: lotacao_abaixo_das_ocupadas
+[{"capacity":3}]
+== C11
+tkt_0ivex17b
+{"eventId":"evt_i6lzfo8y","capacity":5,"status":"published","ocupadas":1,"disponiveis":4}
+ok 1
+{"eventId":"evt_i6lzfo8y","capacity":5,"status":"cancelled","ocupadas":1,"disponiveis":0}
+{"resultado":"event_not_available","ms":0}
+[{"n":1}]
+ERRO: transicao_de_status_invalida
+C9 evento cancelado:
+{"ok":false,"motivo":"evento_cancelado"}
+== C13
+ok 1
+[{"id":"tkt_oj7ylofa","price_paid_cents":10000},{"id":"tkt_2w7ske9s","price_paid_cents":15000}]
+{"ok":true}
+[{"price_paid_cents":10000}]
+ERRO: ingresso_imutavel
+== C14
+ERRO: ingresso_nasce_pendente
+ERRO: ingresso_nasce_pendente
+ERRO: CHECK constraint failed: ck_tickets_participant_channel
+ERRO: CHECK constraint failed: ck_tickets_participant_channel
+tkt_lcrxqs39
+ERRO: lotacao_excedida
+[{"n":0}]
+[{"n":1}]
+== C16 rede
+{"ok":true}
+{"ok":true}
+{"ok":true}
+ERRO: transicao_de_status_invalida
+ERRO: transicao_de_status_invalida
+ERRO: transicao_de_status_invalida
+== C20 rede
+{"marcado":true}
+ERRO: checkin_invalido
+ERRO: checkin_invalido
+== C25
+N0=[{"t":211,"p":211}]
+ok 0
+{"erro":"erro_interno","mensagem":"falha_simulada"}
+exit=1
+N1=[{"t":211,"p":211}]
+{"eventId":"evt_x8ysaho2","capacity":3,"status":"published","ocupadas":0,"disponiveis":3}
+ok 0
+{"resultado":"criado","ticketId":"tkt_gzz77uj8","code":"N4Q7ZL82","status":"pending","ms":1}
+{"eventId":"evt_x8ysaho2","capacity":3,"status":"published","ocupadas":1,"disponiveis":2}
+== C26
+{"resultado":"event_not_available","ms":0}
+{"eventId":"evt_j5zr8wz9","capacity":2,"status":"draft","ocupadas":0,"disponiveis":2}
+publish: 303
+{"resultado":"criado","ticketId":"tkt_kmstpc9m","code":"VFHSMT45","status":"pending","ms":1}
+ok 1
+{"resultado":"event_not_available","ms":0}
+[{"n":1}]
