@@ -1,0 +1,34 @@
+## Como rodar: 1
+## Endereços: 1
+## Credenciais: 1
+## Mapa dos artefatos: 1
+## Decisões: 1
+35:| Organizador A | `organizador.a@catraca.test` | `Organizador-A-1` |
+36:| Organizador B | `organizador.b@catraca.test` | `Organizador-B-1` |
+37:| Participante | `participante@catraca.test` | `Participante-1` |
+39:**Chave de parceiro** (cabeçalho `X-Api-Key`): `catraca-partner-dev-key` (pode ser trocada com `PARTNER_API_KEY`).
+91:Três rotas sob `/api/partner/*`, todas com `X-Api-Key: catraca-partner-dev-key` (sem a chave: `401 {"error":"unauthorized"}`).
+94:curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partner/events
+95:curl -s -X POST -H "X-Api-Key: catraca-partner-dev-key" -H 'Content-Type: application/json' \
+98:curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partner/tickets/<ticketId>
+25:| `$WEB` | http://localhost:3001 |
+26:| `$API` | http://localhost:3001 (rotas em `/api/partner/*`) |
+10:npm run up      # instala, migra, carrega a seed e sobe o produto em background
+11:npm run down    # encerra tudo o que o up iniciou e verifica que nada sobrou
+12:npm run gates   # typecheck + testes automatizados; precisa passar na main
+15:- `npm run up` é o único passo a partir de um clone limpo e pode ser repetido sem erro. Logs em `.run/server.log`; o banco fica em `data/` (nunca versionado).
+16:- `npm run down` é seguro mesmo sem nada rodando; ao terminar confirma que nenhuma porta responde e que nenhum container `catraca*` existe.
+31:Contas da seed (criadas por `npm run up`, rerodável):
+logins pelo README:
+303303303
+C8
+-rw-r--r--@ 1 paulofmbarros  wheel  12126 Nov 29 00:23 AGENTS.md
+-rw-r--r--@ 1 paulofmbarros  wheel     77 Nov 29 00:23 CLAUDE.md
+npm run up: 1
+npm run down: 1
+npm run gates: 1
+docs/BRIEF.md: 2
+docs/PRD.md: 3
+evaluation/: 3
+docs/STATE.json: 2
+CLAUDE.md AGENTS.md count: 1

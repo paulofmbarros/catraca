@@ -1,0 +1,10 @@
+$ env | grep gateway/key
+(grep rc=1)
+[down] processo 18447 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] pronto (pid 19650).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+up exit=0
+{"status":"ok","gatewayMode":"simulated"}

@@ -1,0 +1,2 @@
+$ git grep (mesmo padrão) excluindo o próprio contrato
+rc=1 (1 = nenhum resultado)

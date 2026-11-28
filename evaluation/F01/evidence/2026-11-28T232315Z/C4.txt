@@ -1,0 +1,21 @@
+antes:
+[{"n":3}]
+$ npm run seed (1)
+
+> catraca@0.1.0 seed
+> tsx src/db/seed.ts
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+exit=0
+$ npm run seed (2)
+
+> catraca@0.1.0 seed
+> tsx src/db/seed.ts
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+exit=0
+depois:
+[{"n":3}]
+[{"email":"organizador.a@catraca.test"},{"email":"organizador.b@catraca.test"},{"email":"participante@catraca.test"}]
+logins:
+303303303

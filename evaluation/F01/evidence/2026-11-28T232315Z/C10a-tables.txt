@@ -1,0 +1,2 @@
+$ db tables (recém-subido, antes de qualquer outra ação)
+[{"name":"events"},{"name":"payments"},{"name":"tickets"},{"name":"users"}]

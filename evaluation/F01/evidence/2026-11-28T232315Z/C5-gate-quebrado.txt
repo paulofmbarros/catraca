@@ -1,0 +1,11 @@
+$ (cópia descartável) echo "const x: number = \"a\";" >> src/config.ts; npm run gates; echo exit=$?
+
+> catraca@0.1.0 gates
+> node scripts/gates.mjs
+
+
+[gates] typecheck: npx tsc --noEmit
+src/config.ts(41,7): error TS2322: Type 'string' is not assignable to type 'number'.
+
+[gates] FALHOU em: typecheck
+exit=2

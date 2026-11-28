@@ -1,0 +1,8 @@
+login:
+303
+$ POST /organizer/events
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_bdmnc2v5
+$ GET /organizer/events
+   1 Evento C10
+   1 Evento C6
