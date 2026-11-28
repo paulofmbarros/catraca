@@ -2,10 +2,9 @@ import { Hono } from 'hono';
 import type { Config } from './config.js';
 import type { Db } from './db/index.js';
 import {
-  carregarSessao, checarOrigem, exigirChaveParceiro, exigirOrganizador, usuarioAtual, type AppEnv,
+  carregarSessao, checarOrigem, exigirChaveParceiro, exigirOrganizador, type AppEnv,
 } from './identity/guards.js';
 import { registrarRotas } from './routes/index.js';
-import { paginaInicial } from './web/layout.js';
 
 export interface AppDeps {
   config: Config;
@@ -29,8 +28,6 @@ export function createApp({ config, db }: AppDeps) {
     db.prepare('SELECT 1').get();
     return c.json({ status: 'ok', gatewayMode: 'simulated' });
   });
-
-  app.get('/', (c) => paginaInicial(usuarioAtual(c)));
 
   registrarRotas(app, { config, db });
 
