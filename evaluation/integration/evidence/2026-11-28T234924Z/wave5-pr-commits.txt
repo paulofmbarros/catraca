@@ -1,0 +1,30 @@
+== PR #13
+2026-11-28T21:48:09Z 8539bf8 feat(F05): stage 1 - gravacao atomica da edicao e estado por requisica
+2026-11-28T21:51:09Z 2cffa6b feat(F05): stage 2 - secao Editar evento e rota POST de edicao
+2026-11-28T21:51:42Z e3c86da docs(F05): handoff
+2026-11-28T22:20:10Z 3c49b9c merge: origin/main em F05 (rotas F07)
+== PR #14
+2026-11-28T21:48:49Z c67ff80 feat(F06): esquema, tabela de respostas e agendamento do gateway (sta…
+2026-11-28T21:50:59Z 503b70b feat(F06): aplicação atômica de respostas e worker do gateway (stage 2
+2026-11-28T21:52:07Z 91e7291 feat(F06): testes de concorrência e servidor, README e AGENTS (stage 3
+2026-11-28T21:53:27Z 1c12b85 docs(F06): handoff
+2026-11-28T22:23:18Z 19cd553 merge: origin/main em F06
+== PR #10
+2026-11-28T21:48:05Z 3790a83 feat(F07): stage 1 interface publica (vitrine, evento, compra, meus i…
+2026-11-28T21:48:57Z ebe4b88 test(F07): stage 2 testes HTTP e de apresentacao da vitrine
+2026-11-28T21:49:15Z 029b896 docs(F07): stage 3 handoff
+== PR #9
+2026-11-28T21:50:12Z 762ad64 feat(F08): stage 1+2 rotas da API de parceiros e testes
+2026-11-28T21:50:52Z 310f5e7 docs(F08): README, AGENTS e handoff
+2026-11-28T22:15:51Z c59420b docs(F08): corrige contrato (C1 espaço no fim da chave, C21 evento lo…
+2026-11-28T22:22:27Z d72be19 merge: origin/main em F08
+== PR #12
+2026-11-28T21:48:07Z fd42ce0 feat(F09): fase 1 decisao do check-in (INV-7)
+2026-11-28T21:49:00Z ff08880 feat(F09): fase 2 secao e rota de check-in na gestao
+2026-11-28T21:51:15Z 064d6f3 docs(F09): fase 3 modulo no AGENTS.md e handoff
+2026-11-28T22:21:29Z 1cc5fd9 merge: origin/main em F09 (rotas F05/F07, bloco F10)
+2026-11-28T22:21:35Z fe4ddc3 merge: origin/main em F09 (rotas F05/F07, bloco F10)
+== PR #11
+2026-11-28T21:48:22Z 680032f feat(F10): Stage 1 definicoes do painel (INV-4)
+2026-11-28T21:49:11Z 245aa15 feat(F10): Stage 2 secao Painel na pagina de gestao e documentacao
+2026-11-28T21:49:27Z 8ad9898 docs(F10): handoff para avaliacao
