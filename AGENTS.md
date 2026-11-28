@@ -54,6 +54,9 @@ INV-1 vagas/reserva atômica, INV-2 transições de status, INV-3 preço pago: F
 - `repository.ts`: `buscarIngressoPorId`, `buscarIngressoPorCodigo(db, eventoId, codigo)` (igualdade exata, dentro do evento), `listarIngressosDoParticipante` (mais recente primeiro, só vitrine), `listarIngressosDoEvento`, `contarIngressosPorStatus` (5 chaves), `buscarPagamentoDoIngresso` (`{ ticketId, cardLast4, createdAt }`; F06 estende `payments` na sua migração).
 - Sonda: `npm run -s probe -- <subcomando>` (comprar, vagas, lotacao, transicionar, checkin, ingresso, por-codigo, do-participante, contar, rajada, checkin-rajada, disputa-transicao); uma linha de JSON; mesmo `DB_PATH` do servidor. Não é montada pelo servidor.
 
+## API de parceiros (F08)
+`src/partner/` (`routes.ts`, `dto.ts`) é só tradução HTTP das três rotas de `/api/partner/*`; as regras ficam em F02 (chave), F03 (INV-5) e F04 (`comprar`, `vagasDisponiveis`, INV-1). Não replique regra de venda ou de vagas ali.
+
 ## Módulo de check-in (F09: importe, nunca reimplemente)
 `src/checkin/` (F09 é dona de **INV-7**: ordem das cinco mensagens de R10 e uso único do ingresso). Ninguém mais escreve esses textos nem reordena as situações.
 - `mensagens.ts`: `MENSAGENS_CHECKIN` (`invalido`, `cancelado`, `nao_confirmado`, `ja_utilizado`, `liberado`, `erro`; **fonte única do texto**, F11 e testes importam daqui), tipo `ResultadoCheckin`, `normalizarCodigo(bruto)` (remove todo espaço, maiúsculas; não texto vira `''`).

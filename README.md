@@ -62,6 +62,20 @@ Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `400
 | Skills do fluxo | `.claude/skills/` |
 | PRs da wave paralela (Wave 5: F05 a F10) | _a preencher pelo `run-wave`_ |
 
+## API de parceiros (F08)
+
+Três rotas sob `/api/partner/*`, todas com `X-Api-Key: catraca-partner-dev-key` (sem a chave: `401 {"error":"unauthorized"}`).
+
+```
+curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partner/events
+curl -s -X POST -H "X-Api-Key: catraca-partner-dev-key" -H 'Content-Type: application/json' \
+  -d '{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}' \
+  http://localhost:3001/api/partner/events/<eventId>/purchases      # 202 {"ticketId","code","status":"pending"}
+curl -s -H "X-Api-Key: catraca-partner-dev-key" http://localhost:3001/api/partner/tickets/<ticketId>
+```
+
+Erros da compra, nesta ordem: `401 unauthorized`, `422 invalid_request` (corpo ilegível ou inválido), `404 event_not_available` (inexistente, rascunho ou cancelado), `409 sold_out`; consulta inexistente: `404 ticket_not_found`.
+
 ## Decisões
 
 _Esta seção é preenchida conforme as features entram. Estado atual:_

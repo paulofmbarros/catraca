@@ -8,6 +8,7 @@ import { registrarCheckin } from '../checkin/routes.js';
 import { registrarEdicao } from '../events/edit/routes.js';
 import { registrarEventos } from '../events/routes.js';
 import { registrarIdentidade } from '../identity/routes.js';
+import { registrarParceiros } from '../partner/routes.js';
 import { registrarVitrine } from '../vitrine/routes.js';
 
 export interface RouteDeps {
@@ -18,6 +19,7 @@ export interface RouteDeps {
 export function registrarRotas(app: Hono<AppEnv>, _deps: RouteDeps): void {
   registrarIdentidade(app); // F02
   registrarEventos(app); // F03
+  registrarParceiros(app); // F08
   registrarCheckin(app); // F09
   registrarEdicao(app); // F05
   registrarVitrine(app); // F07
