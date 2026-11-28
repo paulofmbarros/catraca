@@ -65,6 +65,16 @@ export function htmlResponse(element: unknown, status = 200, headers: Record<str
   });
 }
 
+/** Página inicial provisória (a F07 a substitui pela vitrine). */
+export function paginaInicial(user: SessionUser | null): Response {
+  return htmlResponse(
+    <Layout title="Início" user={user}>
+      <h1>Catraca</h1>
+      <p>Ingressos para eventos pequenos.</p>
+    </Layout>,
+  );
+}
+
 /** Página de erro padrão (403, 404...). O corpo depende só do título, da mensagem e do usuário. */
 export function errorPage(user: SessionUser | null, status: number, title: string, message?: string): Response {
   return htmlResponse(
