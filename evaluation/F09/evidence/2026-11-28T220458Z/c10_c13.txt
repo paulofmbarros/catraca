@@ -1,0 +1,44 @@
+== C10
+round 1
+  20 Ingresso já utilizado
+       0
+  20 200
+[{"status":"confirmed","checked_in":1}]
+round 2
+  20 Ingresso já utilizado
+       0
+  20 200
+[{"status":"confirmed","checked_in":1}]
+round 3
+  20 Ingresso já utilizado
+       0
+  20 200
+[{"status":"confirmed","checked_in":1}]
+round 4
+  20 Ingresso já utilizado
+       0
+  20 200
+[{"status":"confirmed","checked_in":1}]
+-- 2 simult
+   1 Entrada liberada
+   1 Ingresso já utilizado
+== C11
+  10 Entrada liberada
+[{"n":10}]
+== C12
+r1 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r2 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r3 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r4 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r5 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r6 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r7 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+r8 [Entrada liberada] http=200 [{"c":1}] st=[{"status":"refunded","checked_in":1}] after=Evento cancelado
+== C13 isolada
+{"ok":true}
+Entrada liberada
+Entrada liberada
+true
+true
+confirmed
+confirmed

@@ -1,0 +1,52 @@
+== C6
+[ZZZZZZZZ] 200 Ingresso inválido para este evento
+[] 200 Ingresso inválido para este evento
+[   ] 200 Ingresso inválido para este evento
+[Z2DQ235T] 200 Ingresso inválido para este evento
+[WYWQDYKP] 200 Ingresso inválido para este evento
+[JXW6QOM] 200 Ingresso inválido para este evento
+[JXW6QOMFA] 200 Ingresso inválido para este evento
+[%] 200 Ingresso inválido para este evento
+[_] 200 Ingresso inválido para este evento
+[*] 200 Ingresso inválido para este evento
+[JXW6%] 200 Ingresso inválido para este evento
+[' OR '1'='1] 200 Ingresso inválido para este evento
+[K7Q2-M9XA] 200 Ingresso inválido para este evento
+[{"n":0}]
+Entrada liberada
+Entrada liberada
+Entrada liberada
+== C7
+lower: Entrada liberada [{"status":"confirmed","checked_in":1}]
+pad: Entrada liberada [{"status":"confirmed","checked_in":1}]
+mid: Entrada liberada [{"status":"confirmed","checked_in":1}]
+tab: Entrada liberada [{"status":"confirmed","checked_in":1}]
+nl: Entrada liberada [{"status":"confirmed","checked_in":1}]
+mix: Entrada liberada [{"status":"confirmed","checked_in":1}]
+again lower: Ingresso já utilizado
+== C8
+{"ok":true}
+{"ok":true}
+{"ok":true}
+ok 1
+1
+Evento cancelado
+1
+Evento cancelado
+1
+Evento cancelado
+Ingresso inválido para este evento
+Ingresso inválido para este evento
+Ingresso inválido para este evento
+[{"n":0}]
+0
+== C9b
+Entrada liberada
+ok 1
+{"ok":true}
+[{"status":"refunded","checked_in":1}]
+Evento cancelado
+== C9c
+{"marcado":true}
+{"ok":true}
+Ingresso não confirmado
