@@ -1,0 +1,22 @@
+Ambiente: worktree detached @8ad9898, APP_PORT=3210, DB_PATH=<worktree>/data/eval.db, estado "isolada" (F01-F04 apenas; sem worker/gateway F06). Saídas literais copiadas da execução.
+NOTA DE CONTRATO: o helper `preco()` do contrato passa os parametros ao SQL na ordem invertida ($2 $1: evento, centavos) enquanto os itens o chamam `preco CENTAVOS EVENTO`; a primeira tentativa de C2 imprimiu `ok 0` (preco nao mudou, Receita R$ 300,00). Rodei tudo com o helper corrigido (`dbx ... $1 $2`), equivalente ao que o contrato descreve. Nao e falha do F10.
+
+C1: GET gestao 200; indices dos rotulos na pagina: Painel@681 Confirmados:@688 Pendentes:@703 Check-ins:@716 Vagas disponiveis:@729 Receita:@750 Estornados:@767 (ordem correta; grep -c conta 1 pois o HTML e uma linha)
+  painel publicado: Confirmados: 0 | Pendentes: 0 | Check-ins: 0 | Vagas disponíveis: 3 | Receita: R$ 0,00 | Estornados: 0
+  painel rascunho : Confirmados: 0 | Pendentes: 0 | Check-ins: 0 | Vagas disponíveis: 4 | Receita: R$ 0,00 | Estornados: 0
+C2 (preco corrigido): ok 1 -> Confirmados: 3 | Pendentes: 0 | Check-ins: 0 | Vagas disponíveis: 0 | Receita: R$ 350,00 | Estornados: 0 ; db [{"n":3,"s":35000}] ; recarga igual. Screenshot C2-painel.jpg (evento com 1 check-in apos C3).
+C3: checkin T1 {"marcado":true} -> Confirmados: 3 | ... Check-ins: 1 | ... R$ 350,00 ; repetir {"marcado":false}, painel igual ; pendente: {"marcado":false} -> Confirmados: 0 | Pendentes: 1 | Check-ins: 0 | Vagas disponíveis: 1 | Receita: R$ 0,00 | Estornados: 0
+C4: [{"channel":"api","n":2},{"channel":"vitrine","n":2}] ; Confirmados: 4 | Pendentes: 0 | Check-ins: 0 | Vagas disponíveis: 0 | Receita: R$ 200,00 | Estornados: 0
+C5: 3 pendentes -> Confirmados: 0 | Pendentes: 3 | ... Vagas disponíveis: 0 ; confirma/recusa -> Confirmados: 1 | Pendentes: 1 | Check-ins: 0 | Vagas disponíveis: 1 | Receita: R$ 100,00 ; nova compra -> Pendentes: 2 | Vagas disponíveis: 0 ; declined->confirmed {"ok":false,"motivo":"transicao_invalida"}, painel igual
+C6: Receita R$ 250,00 (Confirmados 2) ; preco 99999 -> R$ 250,00 ; confirma C -> Confirmados: 3 | Receita: R$ 1.249,99 ; db [{"s":124999}]
+C7: Pendentes: 1 -> UPDATE por fora ok 1 -> Confirmados: 1 | Pendentes: 0 | Receita: R$ 10,00 ; tabelas agregadas: [] ; H1==H2 apos 5 leituras ; apos npm run down && up e novo login: painel identico.
+C8: antes Confirmados: 2 | Pendentes: 1 | Check-ins: 1 | Vagas disponíveis: 2 | Receita: R$ 200,00 | Estornados: 0 ; depois Confirmados: 0 | Pendentes: 0 | Check-ins: 0 | Vagas disponíveis: 0 | Receita: R$ 0,00 | Estornados: 2 ; ingresso T1 status refunded, checkedIn true ; pagina 200 com selo Cancelado.
+C9 (2 rodadas): rajada criado 5, sold_out 25, outros 0 ; painel Confirmados: 5 | Pendentes: 0 | Check-ins: 0 | Vagas disponíveis: 0 | Receita: R$ 50,00 | Estornados: 0 (ambas)
+C10 (4 rodadas): {"marcados":1,"naoMarcados":19} ; painel Confirmados: 1 | Pendentes: 0 | Check-ins: 1 | Vagas disponíveis: 2 | Receita: R$ 10,00 | Estornados: 0 (todas)
+C11: Pendentes: 1 ; cancelar_sim ; transicionar pending->confirmed {"ok":false,"motivo":"status_divergente","statusAtual":"cancelled"} ; painel todo zero ; status cancelled
+C12: A 200 (NOME 2x, Receita: R$ 1.050,00, Confirmados: 3). B 404, corpo com "Evento não encontrado", sem NOME/Confirmados/Receita/R$ 1.050,00/codigo (IWV50ADQ); ?organizerId=usr_orgA 404; corpo identico a evt_zzzzzzzz (cmp OK). Participante 403 "Acesso restrito a organizadores", sem numeros. Visitante 302 http://localhost:3210/login (porta ajustada), seguindo: 0 ocorrencias. Dono de volta: Confirmados: 3 ... Receita: R$ 1.050,00. /painel 404, /dashboard 404, API /dashboard 404.
+C13: rascunho/publicado/cancelado 200, todos com Painel + 6 rotulos + Lotação/Preço + selo (Rascunho/Publicado/Cancelado); URL estavel (nova sessao 200); git diff --name-only merge-base..HEAD: AGENTS.md README.md docs/F10-painel-do-evento/handoff.md src/dashboard/* tests/dashboard/* -> nenhum src/events/.
+C14: db c=3 p=3 k=1 r=3702 e=2 ; vagas disponiveis 8 ; painel Confirmados: 3 | Pendentes: 3 | Check-ins: 1 | Vagas disponíveis: 8 | Receita: R$ 37,02 | Estornados: 2
+C15: R$ 3.703,68 ; R$ 0,01 ; R$ 1.000.000,00 ; R$ 0,00
+C16: n/a: isolada (F06 ausente).
+C17: ver C17-gates.txt (21 arquivos, 185 testes, tests/dashboard/{painel,secao,consistencia} listados, "todos os gates passaram").
