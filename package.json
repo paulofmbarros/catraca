@@ -12,6 +12,7 @@
     "start": "tsx src/server.ts",
     "seed": "tsx src/db/seed.ts",
     "typecheck": "tsc --noEmit",
+    "probe": "tsx src/tickets/probe.ts",
     "test": "vitest run"
   },
   "dependencies": {
