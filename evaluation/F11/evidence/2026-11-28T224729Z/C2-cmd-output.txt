@@ -1,0 +1,31 @@
+E=evt_i73eyfl2
+== cancel1 (sem confirmar)
+HTTP 200
+   1 Confirmar cancelamento: esta ação não pode ser desfeita
+<button type="submit">Confirmar cancelamento: esta ação não pode ser desfeita</button>
+Voltar
+[{"status":"published","tem_data":0}]
+== variante: confirmar=nao
+HTTP 200
+[{"status":"published","tem_data":0}]
+== variante: confirmar=
+HTTP 200
+[{"status":"published","tem_data":0}]
+== variante: confirmar=SIM
+HTTP 200
+[{"status":"published","tem_data":0}]
+== variante: confirmar=1
+HTTP 200
+[{"status":"published","tem_data":0}]
+== variante: confirmar=sim&confirmar=nao
+HTTP 200
+[{"status":"published","tem_data":0}]
+== variante: confirmar=sim 
+HTTP 200
+[{"status":"published","tem_data":0}]
+== sem corpo (-d ''):
+HTTP 200
+[{"status":"published","tem_data":0}]
+== GET
+HTTP 404
+[{"status":"published","tem_data":0}]

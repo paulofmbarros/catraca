@@ -1,0 +1,11 @@
+== E=evt_ss8b5ay9 cartao=4000000000000003
+antes: [{"status":"pending","n":3}]
+(eval):6: no matches found: /private/tmp/claude-501/-Users-paulofmbarros--claude-spares-spare-5l5zLt/8496dcb8-f88c-426e-baeb-96c6fbac63b9/scratchpad/d/x*
+   1 409409303409409409409409409409
+depois: [{"status":"cancelled","n":3}]
+[{"status":"cancelled","tem_data":1}]
+== E=evt_8d60d4e7 cartao=4000000000000001
+antes: [{"status":"confirmed","n":3}]
+   1 303409409409409409409409409409
+depois: [{"status":"refunded","n":3}]
+[{"status":"cancelled","tem_data":1}]

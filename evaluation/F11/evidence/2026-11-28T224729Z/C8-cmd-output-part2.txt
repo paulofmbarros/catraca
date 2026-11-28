@@ -1,0 +1,24 @@
+elapsed desde compra: 48 s ; 22:50:00
+tst T=cancelled T4=cancelled
+[{"status":"cancelled"}]
+[{"status":"cancelled"}]
+[{"ticket_id":"tkt_o7ukiaay","due_at":"2026-11-28T22:49:49.489Z","applied_at":"2026-11-28T22:49:49.638Z","applied_result":"discarded"},{"ticket_id":"tkt_vxju2dqr","due_at":"2026-11-28T22:49:47.950Z","applied_at":"2026-11-28T22:49:48.132Z","applied_result":"discarded"}]
+Confirmados: <strong>0</strong>
+Pendentes: <strong>0</strong>
+ins: <strong>0</strong>
+Vagas disponíveis: <strong>0</strong>
+Receita: <strong>R$ 0,00</strong>
+Estornados: <strong>0</strong>
+erro na pagina: 1
+== check-in C como A
+<p id="resultado-checkin" role="status" data-resultado="cancelado" style="font-weight:bold;color:#991b1b">Evento cancelado</p>
+== check-in C4 (variante)
+<p id="resultado-checkin" role="status" data-resultado="cancelado" style="font-weight:bold;color:#991b1b">Evento cancelado</p>
+Confirmados: <strong>0</strong>
+Pendentes: <strong>0</strong>
+ins: <strong>0</strong>
+Vagas disponíveis: <strong>0</strong>
+Receita: <strong>R$ 0,00</strong>
+Estornados: <strong>0</strong>
+linhas que casam erro|falha na pagina C8 (visivel, fora de CSS):
+(fim)

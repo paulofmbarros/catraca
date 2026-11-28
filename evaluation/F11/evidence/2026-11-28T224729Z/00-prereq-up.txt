@@ -1,0 +1,13 @@
+
+> catraca@0.1.0 up
+> node scripts/up.mjs
+
+[up] instalando dependências...
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+
+added 91 packages in 14s
+[seed] migrações aplicadas: 5; contas criadas: 3
+[up] pronto (pid 1965).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.

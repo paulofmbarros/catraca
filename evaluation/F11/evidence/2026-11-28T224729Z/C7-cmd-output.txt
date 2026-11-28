@@ -1,0 +1,15 @@
+E=evt_gnl6af16
+A1=tkt_oykcbvp7 confirmed A2=tkt_6r2qitou confirmed DC=tkt_vu9mzd3s declined
+TP1=tkt_vd580918 TP2=tkt_c7amfqou pending pending
+antes: [{"status":"confirmed","n":2},{"status":"declined","n":1},{"status":"pending","n":2}]
+t0 22:48:53.946991000
+cancel2 -> 303 ; t1-t0 = 49 ms
+imediato tkst: [{"status":"cancelled","n":2},{"status":"declined","n":1},{"status":"refunded","n":2}]
+tkt_oykcbvp7 refunded
+tkt_6r2qitou refunded
+tkt_vu9mzd3s declined
+tkt_vd580918 cancelled
+tkt_c7amfqou cancelled
+API lista E: 0
+ocupadas: [{"n":0}]
+agora 22:48:54, compra pendente em 22:48:53

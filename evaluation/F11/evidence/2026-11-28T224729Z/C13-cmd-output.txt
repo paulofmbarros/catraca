@@ -1,0 +1,12 @@
+E=evt_ac5n5xsk E2=evt_h4t9ujct
+C=HD8SYQBV C2=5RXGQ99Q
+tkst E: [{"status":"confirmed","n":1}] E2: [{"status":"confirmed","n":1}]
+cancel E: 303
+tkst E: [{"status":"refunded","n":1}]
+C  em E:
+<p id="resultado-checkin" role="status" data-resultado="cancelado" style="font-weight:bold;color:#991b1b">Evento cancelado</p>
+C2 em E:
+<p id="resultado-checkin" role="status" data-resultado="invalido" style="font-weight:bold;color:#991b1b">Ingresso inválido para este evento</p>
+ZZZZZZZZ em E:
+<p id="resultado-checkin" role="status" data-resultado="invalido" style="font-weight:bold;color:#991b1b">Ingresso inválido para este evento</p>
+checked_in: [{"n":0}]

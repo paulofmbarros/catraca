@@ -1,0 +1,6 @@
+22:52:23 desde compra 48 s
+tst T: cancelled
+[{"status":"cancelled"}]
+[{"ticket_id":"tkt_zm4l7w4t","due_at":"2026-11-28T22:52:09.494Z","applied_at":"2026-11-28T22:52:09.739Z","applied_result":"discarded"}]
+evst [{"status":"cancelled","tem_data":1}]
+cancel2: 409

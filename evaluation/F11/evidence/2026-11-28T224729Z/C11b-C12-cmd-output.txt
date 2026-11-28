@@ -1,0 +1,24 @@
+== C11 evento sem ingressos cancelado (evt_rrirpqtj): tkst=[]
+Confirmados: <strong>0</strong>
+Pendentes: <strong>0</strong>
+ins: <strong>0</strong>
+Vagas disponíveis: <strong>0</strong>
+Receita: <strong>R$ 0,00</strong>
+Estornados: <strong>0</strong>
+== C12 rascunho
+DR=evt_k96ugifx
+HTTP 409
+texto: 1
+[{"status":"draft","tem_data":0}]
+cancel1 rascunho: 409
+[{"status":"draft","tem_data":0}]
+== C12 ja cancelado (E7 do C7)
+HTTP 409
+texto 'Evento já cancelado': 1
+cancel1 ja cancelado: 409
+cancelled_at antes: [{"cancelled_at":"2026-11-28T22:48:53.953Z"}]
+cancelled_at depois: [{"cancelled_at":"2026-11-28T22:48:53.953Z"}]
+evst: [{"status":"cancelled","tem_data":1}] | [{"status":"cancelled","tem_data":1}]
+tkst: [{"status":"cancelled","n":2},{"status":"declined","n":1},{"status":"refunded","n":2}] | [{"status":"cancelled","n":2},{"status":"declined","n":1},{"status":"refunded","n":2}]
+IGUAL
+== inexistente: cancel2 404 ; cancel1 404

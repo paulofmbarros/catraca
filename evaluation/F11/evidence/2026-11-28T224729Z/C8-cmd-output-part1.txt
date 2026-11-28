@@ -1,0 +1,5 @@
+E=evt_k9u3aly7 E4=evt_aci9mj74
+tc=22:49:11
+T=tkt_o7ukiaay C=DWBALGCB T4=tkt_vxju2dqr
+cancel E: 303 cancel E4: 303 em 53 ms desde compra
+tst T=cancelled T4=cancelled

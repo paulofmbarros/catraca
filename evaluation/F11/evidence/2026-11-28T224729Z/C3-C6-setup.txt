@@ -1,0 +1,9 @@
+NAME=C3E 1066026635
+CTRL=evt_x1f693qh C4 controle 1066026635
+{"ticketId":"tkt_czugknjr","code":"AJ1Q0DRB","status":"pending"}
+T1 status: confirmed
+{"ticketId":"tkt_0zv4o95g","code":"JS39I3OR","status":"pending"}
+BEFORE vitrine count: 1
+BEFORE evento page /events/evt_wm0tpc3w: 200
+BEFORE API lists E: 1
+BEFORE tkst: [{"status":"confirmed","n":1},{"status":"pending","n":1}]
