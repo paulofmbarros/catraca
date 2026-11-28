@@ -1,0 +1,13 @@
+START 22:05:49
+E=evt_ttt2ot5p
+tkt_gutibh51 {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.851,"appliedSec":3.918,"ageSec":13.118}
+tkt_m67noxgd {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.349,"appliedSec":2.405,"ageSec":11.651}
+tkt_zc5afa1y {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.61,"appliedSec":3.651,"ageSec":11.185}
+tkt_w01ocey8 {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.434,"appliedSec":3.519,"ageSec":10.847}
+tkt_fe8p3dlk {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.651,"appliedSec":2.838,"ageSec":10.465}
+tkt_e51s9trk {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.099,"appliedSec":4.172,"ageSec":10.089}
+tkt_foj31j9p {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.216,"appliedSec":4.275,"ageSec":9.734}
+tkt_vh3gircc {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.254,"appliedSec":3.266,"ageSec":9.275}
+tkt_z7indqt9 {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.053,"appliedSec":2.061,"ageSec":8.873}
+tkt_77vatvj3 {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.709,"appliedSec":2.893,"ageSec":8.498}
+END 22:06:04

@@ -1,0 +1,4 @@
+health: {"status":"ok","gatewayMode":"simulated"}
+0001: {"status":"confirmed","firstSeenSec":4.065} entre=OK {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.041,"appliedSec":4.05,"ageSec":4.221}
+0003 at20: {"status":"pending","outcome":"approved","result":null,"dueSec":35.414,"appliedSec":null,"ageSec":20.072}
+restored health {"status":"ok","gatewayMode":"simulated"}

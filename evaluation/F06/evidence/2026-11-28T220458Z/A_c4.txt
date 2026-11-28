@@ -1,0 +1,11 @@
+START 22:05:49
+E=evt_by51puhp T=tkt_8ntyohj2
+ingresso0 {"id":"tkt_8ntyohj2","eventId":"evt_by51puhp","code":"HDODRG9C","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"f062846910326@example.com","createdAt":"2026-11-28T22:05:50.913Z","cardLast4":"0003"}
+now: {"status":"pending","outcome":"approved","result":null,"dueSec":35.847,"appliedSec":null,"ageSec":1.495}
+vagas {"eventId":"evt_by51puhp","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}
+at30: {"status":"pending","outcome":"approved","result":null,"dueSec":35.847,"appliedSec":null,"ageSec":30.054}
+at45: {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":35.847,"appliedSec":35.964,"ageSec":45.046}
+vagas {"eventId":"evt_by51puhp","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}
+ingresso45 {"id":"tkt_8ntyohj2","eventId":"evt_by51puhp","code":"HDODRG9C","status":"confirmed","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"f062846910326@example.com","createdAt":"2026-11-28T22:05:50.913Z","cardLast4":"0003"}
+sold_out try {"resultado":"sold_out","ms":0}
+END 22:06:36

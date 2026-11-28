@@ -1,0 +1,5 @@
+C13 contar: {"pending":0,"confirmed":30,"declined":0,"cancelled":0,"refunded":0}
+[{"n":30,"ok":30,"mn":0.00035837944597005844}]
+applied n 30 min 30.964 max 39.489 allconfirmed true
+contar2: {"pending":0,"confirmed":30,"declined":0,"cancelled":0,"refunded":0}
+vagas: {"eventId":"evt_cc48an9b","capacity":30,"status":"published","ocupadas":30,"disponiveis":0}

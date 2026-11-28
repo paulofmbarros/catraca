@@ -1,0 +1,10 @@
+START 22:05:49
+E=evt_li6f73w1 T=tkt_iqntzk86
+immediate: {"status":"pending","outcome":"approved","result":null,"dueSec":2.715,"appliedSec":null,"ageSec":0.423}
+{"id":"tkt_iqntzk86","eventId":"evt_li6f73w1","code":"RREUPGP3","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"f0624417072@example.com","createdAt":"2026-11-28T22:05:50.961Z","cardLast4":"0001"}
+watch {"status":"confirmed","firstSeenSec":2.76}
+entre: OK
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.715,"appliedSec":2.757,"ageSec":3.984}
+vagas {"eventId":"evt_li6f73w1","capacity":5,"status":"published","ocupadas":1,"disponiveis":4}
+ingresso-after: {"id":"tkt_iqntzk86","eventId":"evt_li6f73w1","code":"RREUPGP3","status":"confirmed","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"f0624417072@example.com","createdAt":"2026-11-28T22:05:50.961Z","cardLast4":"0001"}
+END 22:05:55

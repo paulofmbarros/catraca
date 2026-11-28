@@ -1,0 +1,14 @@
+E=evt_llzze1pl
+ok 0
+T1=tkt_xzyntz4d T2=tkt_uby165dj
+T2 {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.985,"appliedSec":3.019,"ageSec":7.043}
+T1 {"status":"pending","outcome":"approved","result":null,"dueSec":4.441,"appliedSec":null,"ageSec":9.174}
+health 200
+log lines:
+[gateway] erro ao aplicar tkt_xzyntz4d: falha_simulada
+[gateway] erro ao aplicar tkt_xzyntz4d: falha_simulada
+[gateway] erro ao aplicar tkt_xzyntz4d: falha_simulada
+gateway lines: 19
+ok 0
+T1 after {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.441,"appliedSec":9.337,"ageSec":12.396}
+[{"n":1}]

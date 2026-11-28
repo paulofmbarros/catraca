@@ -1,0 +1,17 @@
+== C17
+{"status":"ok","gatewayMode":"simulated"}
+/gateway 404
+/api/gateway 404
+/payments 404
+/api/partner/gateway 404
+login 303
+== C18
+[{"name":"0001_users.sql"},{"name":"0002_sessions.sql"},{"name":"0003_events.sql"},{"name":"0004_tickets.sql"},{"name":"0005_gateway.sql"}]
+[{"name":"ticket_id"},{"name":"card_last4"},{"name":"created_at"},{"name":"due_at"},{"name":"outcome"},{"name":"applied_at"},{"name":"applied_result"}]
+[{"name":"trg_payments_agendamento_imutavel"},{"name":"trg_payments_aplicado_uma_vez"},{"name":"trg_payments_dominio"}]
+== C16 final
+.run/server.log:0
+/private/tmp/claude-501/f06/srv2.log:0
+/Users/paulofmbarros/Documents/catraca-wt/evalrun-F06/data/f06.db-wal:0
+/Users/paulofmbarros/Documents/catraca-wt/evalrun-F06/data/f06.db:0
+[{"n":4}]
