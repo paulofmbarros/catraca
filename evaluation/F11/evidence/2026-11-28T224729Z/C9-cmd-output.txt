@@ -1,0 +1,25 @@
+E=evt_rrirpqtj OTH=evt_cfmo249v
+nome=C9 1843529676
+tkst antes: []
+== B cancel2
+HTTP/1.1 404 Not Found
+contem 'Evento não encontrado': 2; contem nome: 0
+HTTP/1.1 404 Not Found
+diff B(real) vs B(evt_zzzzzzzz) corpo:
+IDENTICO
+CABECALHOS IDENTICOS (sem date)
+== B cancel1: 404
+[{"status":"published","tem_data":0}]
+== participante: 403
+nome do evento no corpo: 0
+== visitante:
+302 http://localhost:3001/login
+[{"status":"published","tem_data":0}]
+[]
+== origem cruzada:
+403
+[{"status":"published","tem_data":0}]
+== campos forjados:
+303
+E: [{"status":"cancelled","tem_data":1}]  OTH: [{"status":"published","tem_data":0}]
+== A cancel2 em E (ja cancelado pelo forjado): 409

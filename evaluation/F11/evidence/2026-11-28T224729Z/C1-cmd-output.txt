@@ -1,0 +1,17 @@
+E=evt_i73eyfl2
+HTTP 200
+button 'Cancelar evento' count:
+       1
+<button type="submit">Cancelar evento
+form:
+<form method="post" action="/organizer/events/evt_i73eyfl2/cancel">
+Cancelar evento occurrences:
+       2
+Confirmar cancelamento occurrences:
+0
+D=evt_f9odpqo5
+HTTP 200
+rascunho: Cancelar evento occurrences:
+       0
+rascunho: button count:
+0

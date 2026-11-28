@@ -1,0 +1,50 @@
+=== rodada 1 E=evt_9aeiadby cancel=303
+codigos de compra:
+  11 202 ticket
+   1 409 {"error":"sold_out"} 202
+   3 409 {"error":"sold_out"} 409
+n202=20
+ocupadas: [{"n":0}]
+criado apos cancelled_at: [{"n":0}]
+tkst: [{"status":"cancelled","n":20}]  cancelled=[{"n":20}]
+Vagas disponíveis: <strong>0</strong>
+=== rodada 2 E=evt_jo4sld4a cancel=303
+codigos de compra:
+  10 202 ticket
+   5 409 {"error":"sold_out"} 409
+n202=20
+ocupadas: [{"n":0}]
+criado apos cancelled_at: [{"n":0}]
+tkst: [{"status":"cancelled","n":20}]  cancelled=[{"n":20}]
+Vagas disponíveis: <strong>0</strong>
+=== rodada 3 E=evt_8ybls957 cancel=303
+codigos de compra:
+   9 202 ticket
+   3 409 {"error":"sold_out"} 202
+   3 409 {"error":"sold_out"} 409
+n202=20
+ocupadas: [{"n":0}]
+criado apos cancelled_at: [{"n":0}]
+tkst: [{"status":"cancelled","n":20}]  cancelled=[{"n":20}]
+Vagas disponíveis: <strong>0</strong>
+=== rodada 4 E=evt_4r1xuywo cancel=303
+codigos de compra:
+  11 202 ticket
+   1 409 {"error":"sold_out"} 202
+   1 409 {"error":"sold_out"} 404
+   2 409 {"error":"sold_out"} 409
+n202=20
+ocupadas: [{"n":0}]
+criado apos cancelled_at: [{"n":0}]
+tkst: [{"status":"cancelled","n":20}]  cancelled=[{"n":20}]
+Vagas disponíveis: <strong>0</strong>
+=== rodada 5 E=evt_2hg8ovpj cancel=303
+codigos de compra:
+   9 202 ticket
+   3 409 {"error":"sold_out"} 202
+   3 409 {"error":"sold_out"} 409
+n202=20
+ocupadas: [{"n":0}]
+criado apos cancelled_at: [{"n":0}]
+tkst: [{"status":"cancelled","n":20}]  cancelled=[{"n":20}]
+Vagas disponíveis: <strong>0</strong>

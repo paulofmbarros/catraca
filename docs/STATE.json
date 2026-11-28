@@ -62,10 +62,10 @@
       "latest_report": "evaluation/F10/2026-11-28T220458Z-8ad9898.md"
     },
     "F11": {
-      "status": "pending",
-      "branch": null,
+      "status": "approved",
+      "branch": "feat/F11-cancelamento-de-evento",
       "pr": null,
-      "latest_report": null
+      "latest_report": "evaluation/F11/2026-11-28T224729Z-875a5a8.md"
     }
   }
 }

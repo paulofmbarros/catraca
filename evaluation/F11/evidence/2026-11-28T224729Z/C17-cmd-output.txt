@@ -1,0 +1,8 @@
+E=evt_jjdt6ll7
+codes XW8H3XEG XD2QHGXA
+checkin C1:
+<p id="resultado-checkin" role="status" data-resultado="liberado" style="font-weight:bold;color:#166534">Entrada liberada</p>
+painel antes: Confirmados: <strong>2</strong> Pendentes: <strong>0</strong> ins: <strong>1</strong> Vagas disponíveis: <strong>18</strong> Receita: <strong>R$ 20,00</strong> Estornados: <strong>0</strong> 
+cancel: 303
+painel depois: Confirmados: <strong>0</strong> Pendentes: <strong>0</strong> ins: <strong>0</strong> Vagas disponíveis: <strong>0</strong> Receita: <strong>R$ 0,00</strong> Estornados: <strong>2</strong> 
+[{"status":"refunded","checked_in":0},{"status":"refunded","checked_in":1}]

@@ -1,0 +1,16 @@
+E=evt_j3f8ea0h
+T=tkt_zm4l7w4t compra 22:51:35
+cancel: 303
+> node scripts/down.mjs
+
+[down] processo 1965 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] pronto (pid 5148).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+down+up levou 0 s; desde compra 0 s
+{"status":"ok","gatewayMode":"simulated"}
+evst: [{"status":"cancelled","tem_data":1}]
+tst T: cancelled
+reiniciado cancel2: 409

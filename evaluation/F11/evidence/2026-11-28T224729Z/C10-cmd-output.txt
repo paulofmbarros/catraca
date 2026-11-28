@@ -1,0 +1,16 @@
+E=evt_wm0tpc3w (cancelado em C3)
+antes: [{"name":"C3E 1066026635","price_cents":1000,"capacity":20}]
+== edit nome/preco
+403
+== edit lotacao
+403
+depois: [{"name":"C3E 1066026635","price_cents":1000,"capacity":20}]
+== publish
+Evento cancelado: não pode ser publicado
+HTTP 409
+[{"status":"cancelled","tem_data":1}]
+== db direto
+ERRO: transicao_de_status_invalida
+[{"status":"cancelled","tem_data":1}]
+== formulario edicao ativo / Publicar na pagina:
+forms edit: 0 ; button Publicar: 0

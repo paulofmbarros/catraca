@@ -1,0 +1,19 @@
+E=evt_d9pubtrn
+22:50:43
+pendente tkt_56q7kol2
+antes: [{"status":"confirmed","n":2},{"status":"pending","n":1}]
+criar gatilho: ok 0
+HTTP 500
+texto: 1
+evst: [{"status":"published","tem_data":0}]
+tkst: [{"status":"confirmed","n":2},{"status":"pending","n":1}]
+tst pendente: pending
+vitrine: 1  API: 1
+{"ticketId":"tkt_mmxakolo","code":"L8BPB0QL","status":"pending"}
+buy HTTP 202
+remover gatilho: ok 0
+now 22:50:43
+cancel2 apos remover: 303
+tkst: [{"status":"cancelled","n":2},{"status":"refunded","n":2}]
+[{"status":"cancelled","tem_data":1}]
+gatilhos restantes: []

@@ -1,0 +1,6 @@
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] processo 5148 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.

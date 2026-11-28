@@ -1,0 +1,17 @@
+rodada 1:
+  20 202 ticketId
+  10 409 {"error":"sold_out"}
+rodada 2:
+  20 202 ticketId
+  10 409 {"error":"sold_out"}
+rodada 3:
+  20 202 ticketId
+  10 409 {"error":"sold_out"}
+rodada 4:
+  20 202 ticketId
+   1 404 {"error":"event_not_available"}
+   9 409 {"error":"sold_out"}
+rodada 5:
+  20 202 ticketId
+  10 409 {"error":"sold_out"}
+qualquer 500?: 0

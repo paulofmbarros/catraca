@@ -1,0 +1,44 @@
+now 22:48:38 (compra pendente em 22:48:30)
+== C3 cancel2
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_wm0tpc3w
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 22:48:39 GMT
+Connection: keep-alive
+evst: [{"status":"cancelled","tem_data":1}]
+== C3 segunda vez (409)
+>Vagas disponíveis: <strong>0</strong></p><p data-metrica="receita">Receita: <strong>R$ 0,00</strong></p><p data-metrica="estornados">Estornados: <strong>1</strong></p></section><section id="edicao"><p>Evento cancelado: não pode ser editado</p></section><section id="checkin"><h2>Check-in</h2><form method="post" action="/organizer/events/evt_wm0tpc3w/check-in"><label for="codigo-checkin">Código do ingresso</label> <input id="codigo-checkin" name="code" type="text" value="" autocomplete="off" autofocus=""/> <button type="submit">Validar</button></form></section></main></body></html>
+HTTP 409
+HTTP 200
+contains 'Status:': 1
+contains 'Cancelado': 1
+contains 'Evento cancelado: não pode ser editado': 1
+button Publicar: 0
+Cancelar evento anywhere: 0
+Confirmar cancelamento: 0
+== C4
+AFTER vitrine count evento: 0  controle: 1
+100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Evento indisponível</h1></main></body></html>
+HTTP 404
+contem 'Evento indisponível': 2
+== C5
+API lista E: 0  lista CTRL: 1
+tkst antes: [{"status":"cancelled","n":1},{"status":"refunded","n":1}]
+{"error":"event_not_available"}
+HTTP 404
+tkst depois: [{"status":"cancelled","n":1},{"status":"refunded","n":1}]
+controle:
+{"ticketId":"tkt_dg8g4u98","code":"VMTEJ71N","status":"pending"}
+HTTP 202
+== C6
+rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Participante Seed</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Evento indisponível</h1></main></body></html>
+HTTP 404
+tkst depois: [{"status":"cancelled","n":1},{"status":"refunded","n":1}]
+participante vitrine contem evento: 0
+tst T1=refunded T2=cancelled

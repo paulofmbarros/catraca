@@ -1,0 +1,52 @@
+HEAD=875a5a8cfb8f2d389d5a6dbcc356448b5d86f1aa  main=6266fe15e8f8475317a6897ce54037d67cca5d16 origin/main=2d3f8c4759a2ccec1a93c85ae4272f9dc2fe7342
+== name-only main...HEAD
+AGENTS.md
+docs/F11-cancelamento-de-evento/handoff.md
+docs/STATE.json
+src/cancelamento/cancelamento.secao.tsx
+src/cancelamento/cancelar.ts
+src/cancelamento/estado.ts
+src/cancelamento/routes.tsx
+src/cancelamento/views.tsx
+src/routes/index.ts
+tests/cancelamento/cancelar.test.ts
+tests/cancelamento/concorrencia.test.ts
+tests/cancelamento/http.test.ts
+== migracoes: 0
+== arquivos proibidos:
+(nenhum)
+== diff routes/index.ts
+diff --git a/src/routes/index.ts b/src/routes/index.ts
+index 3e0b2ee..c54e390 100644
+--- a/src/routes/index.ts
++++ b/src/routes/index.ts
+@@ -4,6 +4,7 @@ import type { Hono } from 'hono';
+ import type { Config } from '../config.js';
+ import type { Db } from '../db/index.js';
+ import type { AppEnv } from '../identity/guards.js';
++import { registrarCancelamento } from '../cancelamento/routes.js';
+ import { registrarCheckin } from '../checkin/routes.js';
+ import { registrarEdicao } from '../events/edit/routes.js';
+ import { registrarEventos } from '../events/routes.js';
+@@ -23,4 +24,5 @@ export function registrarRotas(app: Hono<AppEnv>, _deps: RouteDeps): void {
+   registrarCheckin(app); // F09
+   registrarEdicao(app); // F05
+   registrarVitrine(app); // F07
++  registrarCancelamento(app); // F11
+ }
+== grep UPDATE tickets src/cancelamento
+(vazio)
+== ordem na pagina de gestao (evento publicado, C1)
+Painel 1190
+Editar evento 1614
+Check-in 1354,2424
+Cancelar evento 2788,2900
+2:<h2>Painel</h2>
+7:<p data-metrica="checkins">Check-ins: <strong>0</strong>
+16:<section id="edicao">
+17:<h2>Editar evento</h2>
+44:<section id="checkin">
+45:<h2>Check-in</h2>
+50:<section id="cancelamento" data-secao="cancelamento" data-etapa="inicial">
+51:<h2>Cancelar evento</h2>
+54:<button type="submit">Cancelar evento</button>

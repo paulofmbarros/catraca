@@ -1,0 +1,4 @@
+(contagem por arquivo, rodada com aprovados, arquivos x1..x10)
+   1 303
+   9 409
+Nota: na rodada com pendentes a saida concatenada '409409303409409409409409409409' = 9x409 + 1x303

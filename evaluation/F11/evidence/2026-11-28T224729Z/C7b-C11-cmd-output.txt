@@ -1,0 +1,19 @@
+apos >=10s (22:49:04): [{"status":"cancelled","n":2},{"status":"declined","n":1},{"status":"refunded","n":2}]
+tkt_oykcbvp7 refunded
+tkt_6r2qitou refunded
+tkt_vu9mzd3s declined
+tkt_vd580918 cancelled
+tkt_c7amfqou cancelled
+-- C11 painel E7
+data-metrica="confirmados">Confirmados: <strong>0</strong>
+data-metrica="pendentes">Pendentes: <strong>0</strong>
+data-metrica="checkins">Check-ins: <strong>0</strong>
+data-metrica="vagas">Vagas disponíveis: <strong>0</strong>
+data-metrica="receita">Receita: <strong>R$ 0,00</strong>
+data-metrica="estornados">Estornados: <strong>2</strong>
+Confirmados: <strong>0</strong>
+Pendentes: <strong>0</strong>
+ins: <strong>0</strong>
+Vagas disponíveis: <strong>0</strong>
+Receita: <strong>R$ 0,00</strong>
+Estornados: <strong>2</strong>
