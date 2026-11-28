@@ -1,0 +1,68 @@
+## round 1 cap5 burst30
+5 202
+25 409
+[{"n":5}]
+[{"n":5,"d":5}]
+[{"ok":1}]
+avail 0
+## round 2 cap5 burst30
+5 202
+25 409
+[{"n":5}]
+[{"n":5,"d":5}]
+[{"ok":1}]
+avail 0
+## round3 cap1 burst20
+1 202
+19 409
+[{"n":1}]
+[{"n":1,"d":1}]
+[{"ok":1}]
+avail 0
+## round4 cap7 burst50
+7 202
+43 409
+[{"n":7}]
+[{"n":7,"d":7}]
+[{"ok":1}]
+avail 0
+## round5 cap10 burst6
+6 202
+[{"n":6}]
+[{"n":6,"d":6}]
+[{"ok":1}]
+avail 4
+## extra round 6 cap5 burst60
+5 202
+55 409
+[{"n":5}]
+[{"n":5,"d":5}]
+[{"ok":1}]
+avail 0
+## extra round 7 cap5 burst60
+5 202
+55 409
+[{"n":5}]
+[{"n":5,"d":5}]
+[{"ok":1}]
+avail 0
+## extra round 8 cap5 burst60
+5 202
+55 409
+[{"n":5}]
+[{"n":5,"d":5}]
+[{"ok":1}]
+avail 0
+## extra: 2 events interleaved
+3 202
+17 409
+3 202
+17 409
+[{"n":3}]
+[{"n":3,"d":3}]
+[{"ok":1}]
+avail 0
+[{"n":3}]
+[{"n":3,"d":3}]
+[{"ok":1}]
+avail 0

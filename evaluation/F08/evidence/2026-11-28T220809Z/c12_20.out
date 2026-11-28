@@ -1,0 +1,79 @@
+## mixed HTTP + probe processes
+5 202
+15 409
+{"criado":0,"sold_out":20,"event_not_available":0,"invalid_request":0,"outros":0,"ocupadas":5,"lotacaoFinal":5,"lotacaoAceita":null,"cancelado":null,"codigosDistintos":5}
+
+[{"n":5}]
+##### C12
+{"id":"evt_hxkj0pw2","name":"C12 576720812","startsAt":"2026-12-28T19:06:00-03:00","priceCents":1000,"availableSeats":0}
+409 {"error":"sold_out"}
+ok 1
+{"id":"evt_hxkj0pw2","name":"C12 576720812","startsAt":"2026-12-28T19:06:00-03:00","priceCents":1000,"availableSeats":1}
+202 {"ticketId":"tkt_qbt36jar","code":"2VN8A0XG","status":"pending"}
+{"id":"evt_hxkj0pw2","name":"C12 576720812","startsAt":"2026-12-28T19:06:00-03:00","priceCents":1000,"availableSeats":0}
+409 {"error":"sold_out"}
+200 {"ticketId":"tkt_8lxa09ln","code":"IZX54IZJ","eventId":"evt_hxkj0pw2","status":"declined","checkedIn":false}
+##### C13
+ok 1
+{"id":"evt_hqeacx3e","name":"C13 1661320038","startsAt":"2026-12-28T19:06:00-03:00","priceCents":15000,"availableSeats":2}
+202 {"ticketId":"tkt_p69w6vkz","code":"B56GE1OM","status":"pending"}
+[{"id":"tkt_lfdow6bk","price_paid_cents":10000},{"id":"tkt_p69w6vkz","price_paid_cents":15000}]
+##### C14
+ok 1
+round 1: 8 202;12 409;
+[{"n":0}]
+[{"n":8}]
+404 {"error":"event_not_available"}
+ABSENT
+ok 1
+round 2: 8 202;12 409;
+[{"n":0}]
+[{"n":8}]
+404 {"error":"event_not_available"}
+ABSENT
+ok 1
+round 3: 8 202;12 409;
+[{"n":0}]
+[{"n":8}]
+404 {"error":"event_not_available"}
+ABSENT
+ok 1
+round 4: 8 202;12 409;
+[{"n":0}]
+[{"n":8}]
+404 {"error":"event_not_available"}
+ABSENT
+##### C15/16
+202 {"ticketId":"tkt_1se4ppv5","code":"G1BDRSL5","status":"pending"}
+{"resultado":"criado","ticketId":"tkt_mst1c5k5","code":"SD9H39S9","status":"pending","ms":1}
+{"id":"evt_s8zp6nu8","name":"C15 743126281","startsAt":"2026-12-28T19:06:00-03:00","priceCents":1000,"availableSeats":0}
+409 {"error":"sold_out"}
+T_V={"resultado":"criado","ticketId":"tkt_mst1c5k5","code":"SD9H39S9","status":"pending","ms":1}
+404404404404404 {"error":"ticket_not_found"}
+200 {"ticketId":"tkt_1se4ppv5","code":"G1BDRSL5","eventId":"evt_s8zp6nu8","status":"pending","checkedIn":false}
+[{"channel":"api","participant_id":null}]
+[]
+##### C17 (isolated: db only)
+[{"code":"OFN56FAV"}]
+OFN56FAV
+##### C19
+202 {"ticketId":"tkt_mpe3dqh2","code":"TAO92WJZ","status":"pending"}
+[{"status":"pending","checked_in":0,"price_paid_cents":10000,"channel":"api","event_id":"evt_c666qbo1"}]
+E=evt_c666qbo1
+202 {"ticketId":"tkt_t9yucfgw","code":"4E91XB8D","status":"pending"}
+202 {"ticketId":"tkt_kzx938jx","code":"UIED6UU4","status":"pending"}
+422 {"error":"invalid_request"}
+##### C20
+valid  evt_x%27%20OR%201%3D1--: 404 {"error":"event_not_available"}
+invalid evt_x%27%20OR%201%3D1--: 422 {"error":"invalid_request"}
+valid  %00: 404 {"error":"event_not_available"}
+invalid %00: 422 {"error":"invalid_request"}
+valid  ..%2F: 404 {"error":"event_not_available"}
+invalid ..%2F: 422 {"error":"invalid_request"}
+valid  aaaaaaaaaaaaaaaaaaaaaaaaa: 404 {"error":"event_not_available"}
+invalid aaaaaaaaaaaaaaaaaaaaaaaaa: 422 {"error":"invalid_request"}
+422 {"error":"invalid_request"}
+200 [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"
+0
+##### C22
+{"status":"ok","gatewayMode":"simulated"} 200

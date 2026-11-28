@@ -1,0 +1,26 @@
+### C16 redo
+T_V=tkt_ui3ag2pg
+200 {"ticketId":"tkt_ui3ag2pg","code":"KBOHDKK4","eventId":"evt_d4xit4zn","status":"pending","checkedIn":false}
+200 {"ticketId":"tkt_2chbvmuy","code":"C4FF25TN","eventId":"evt_d4xit4zn","status":"pending","checkedIn":false}
+[{"channel":"vitrine","participant_id":"usr_part"}]
+### C14 mid-burst variant (cap 300, burst 150)
+ok 1
+round 1: 150 202;
+[{"n":0}]
+[{"n":150}]
+404 {"error":"event_not_available"}
+ok 1
+round 2: 150 202;
+[{"n":0}]
+[{"n":150}]
+404 {"error":"event_not_available"}
+ok 1
+round 3: 100 202;50 404;
+[{"n":0}]
+[{"n":100}]
+404 {"error":"event_not_available"}
+ok 1
+round 4: 150 202;
+[{"n":0}]
+[{"n":150}]
+404 {"error":"event_not_available"}

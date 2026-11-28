@@ -1,0 +1,46 @@
+##### C2
+HTTP/1.1 200 OK
+true 1 0
+{"id":"evt_i5l9xd59","name":"C2 pub 1598319673","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":2} availableSeats,id,name,priceCents,startsAt number 10000 number 2 true 2026-12-28T19:05:00-03:00
+all5 true 2
+FUT=2026-12-28T19:05
+content-type: application/json
+##### C3
+draft in list: 0
+{"id":"evt_htaap250","name":"C3 1913432297","startsAt":"2026-12-28T19:05:00-03:00","priceCents":8000,"availableSeats":3}
+202
+{"id":"evt_htaap250","name":"C3 1913432297","startsAt":"2026-12-28T19:05:00-03:00","priceCents":8000,"availableSeats":2}
+202
+{"id":"evt_htaap250","name":"C3 1913432297","startsAt":"2026-12-28T19:05:00-03:00","priceCents":8000,"availableSeats":1}
+202
+{"id":"evt_htaap250","name":"C3 1913432297","startsAt":"2026-12-28T19:05:00-03:00","priceCents":8000,"availableSeats":0}
+ok 1
+ABSENT
+##### C4
+{"ticketId":"tkt_wbh4m0sj","code":"87XNS9VM","status":"pending"} 202 0.000893
+{"ticketId":"tkt_20giq3i7","code":"O2KUQAQH","status":"pending"} 202 0.000835
+{"ticketId":"tkt_4mzblzpx","code":"GUB59IZW","status":"pending"} 202 0.000919
+content-type: application/json
+T=tkt_wbh4m0sj CODE=87XNS9VM
+code,status,ticketId
+true true pending
+[{"status":"pending","checked_in":0,"price_paid_cents":10000,"channel":"api","participant_id":null,"buyer_email":"ana@example.com","code":"87XNS9VM"}]
+[{"card_last4":"0003"}]
+[{"n":0}]
+[{"n":3,"d":3}]
+[{"ticket_id":"tkt_wbh4m0sj","card_last4":"0003","created_at":"2026-11-28T22:05:56.636Z"}]
+##### C5
+200 {"ticketId":"tkt_wbh4m0sj","code":"87XNS9VM","eventId":"evt_anrykb73","status":"pending","checkedIn":false}
+checkedIn,code,eventId,status,ticketId
+boolean
+content-type: application/json
+##### C7
+tkt_zzzzzzzz => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+abc => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+tkt_ => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+0 => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+%20 => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+tkt_zzzzzzzz%27%20OR%201%3D1-- => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+..%2F..%2Fhealth => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+TKT_WBH4M0SJ => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 
+87XNS9VM => HTTP/1.1 404 Not Found content-type: application/json {"error":"ticket_not_found"} 

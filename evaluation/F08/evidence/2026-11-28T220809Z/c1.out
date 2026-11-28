@@ -1,0 +1,36 @@
+E=evt_3kbpjldl
+202 {"ticketId":"tkt_0qgl16w5","code":"G4F9X2EB","status":"pending"}
+T=tkt_0qgl16w5
+variant[0] GET /api/partner/events => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[0] POST /api/partner/events/evt_3kbpjldl/purchases => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[0] GET /api/partner/tickets/tkt_0qgl16w5 => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[1] GET /api/partner/events => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[1] POST /api/partner/events/evt_3kbpjldl/purchases => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[1] GET /api/partner/tickets/tkt_0qgl16w5 => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[2] GET /api/partner/events => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[2] POST /api/partner/events/evt_3kbpjldl/purchases => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[2] GET /api/partner/tickets/tkt_0qgl16w5 => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[3] GET /api/partner/events => HTTP/1.1 200 OK | content-type: application/json | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":2}]
+variant[3] POST /api/partner/events/evt_3kbpjldl/purchases => HTTP/1.1 202 Accepted | content-type: application/json | {"ticketId":"tkt_0g4uvxvo","code":"KW9F13XG","status":"pending"}
+variant[3] GET /api/partner/tickets/tkt_0qgl16w5 => HTTP/1.1 200 OK | content-type: application/json | {"ticketId":"tkt_0qgl16w5","code":"G4F9X2EB","eventId":"evt_3kbpjldl","status":"pending","checkedIn":false}
+variant[4] GET /api/partner/events => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[4] POST /api/partner/events/evt_3kbpjldl/purchases => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+variant[4] GET /api/partner/tickets/tkt_0qgl16w5 => HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+--- valid key
+GET /api/partner/events => 200
+POST /api/partner/events/evt_3kbpjldl/purchases => 202
+GET /api/partner/tickets/tkt_0qgl16w5 => 200
+--- precedence
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+--- raw socket trailing space / variants
+trailing space         HTTP/1.1 200 OK | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":0}]
+leading extra space    HTTP/1.1 200 OK | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":0}]
+trailing tab           HTTP/1.1 200 OK | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":0}]
+exact                  HTTP/1.1 200 OK | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":0}]
+no space after colon   HTTP/1.1 200 OK | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":0}]
+lowercase header name  HTTP/1.1 200 OK | [{"id":"evt_3kbpjldl","name":"C1 210439159","startsAt":"2026-12-28T19:05:00-03:00","priceCents":10000,"availableSeats":0}]
+dup header good+bad    HTTP/1.1 401 Unauthorized | {"error":"unauthorized"}
+dup good+bad           HTTP/1.1 401 Unauthorized | {"error":"unauthorized"}
+trailing NUL-ish %     HTTP/1.1 401 Unauthorized | {"error":"unauthorized"}
+prefix                 HTTP/1.1 401 Unauthorized | {"error":"unauthorized"}

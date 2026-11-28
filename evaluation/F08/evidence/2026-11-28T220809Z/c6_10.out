@@ -1,0 +1,76 @@
+##### C6
+ok 1
+ok 1
+ok 1
+ok 1
+ok 1
+ok 1
+ok 1
+200 {"ticketId":"tkt_jn2yl9qa","code":"6LCS5CUK","eventId":"evt_sec3uhrd","status":"confirmed","checkedIn":false}
+200 {"ticketId":"tkt_kgrhoxqv","code":"9RA2Y9CN","eventId":"evt_sec3uhrd","status":"declined","checkedIn":false}
+200 {"ticketId":"tkt_m84herbk","code":"2XCHTP2S","eventId":"evt_sec3uhrd","status":"cancelled","checkedIn":false}
+200 {"ticketId":"tkt_tsp41qws","code":"13CR5VGV","eventId":"evt_sec3uhrd","status":"refunded","checkedIn":false}
+200 {"ticketId":"tkt_a4fk6ixj","code":"5AWX6U09","eventId":"evt_sec3uhrd","status":"confirmed","checkedIn":true}
+ok 1
+after event cancel:
+200 {"ticketId":"tkt_jn2yl9qa","code":"6LCS5CUK","eventId":"evt_sec3uhrd","status":"confirmed","checkedIn":false}
+##### C8
+[{"n":0}]
+{"buyerEmail":"a@example.com","cardNumber":"123"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":"400000000000000"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":"40000000000000031"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":"4000 0000 0000 0003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":"4000-0000-0000-0003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":"400000000000000a"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":""} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":4000000000000003} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":null} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"","cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"abc","cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@b","cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":"a b@c.com","cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":123,"cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{"buyerEmail":["a@b.com"],"cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{"cardNumber":"4000000000000003"} => 422 {"error":"invalid_request"}
+{} => 422 {"error":"invalid_request"}
+ => 422 {"error":"invalid_request"}
+{ => 422 {"error":"invalid_request"}
+null => 422 {"error":"invalid_request"}
+[] => 422 {"error":"invalid_request"}
+"texto" => 422 {"error":"invalid_request"}
+42 => 422 {"error":"invalid_request"}
+{"buyerEmail":"a@example.com","cardNumber":"4000000000000003","x":"yyy => 422 {"error":"invalid_request"}
+[{"n":0}]
+{"id":"evt_x1ffjjaf","name":"C8 1269810904","startsAt":"2026-12-28T19:06:00-03:00","priceCents":1000,"availableSeats":3}
+##### C9
+202 {"ticketId":"tkt_v001v55o","code":"L3DFXGSR","status":"pending"}
+202 {"ticketId":"tkt_e51i5e0t","code":"C753V6GU","status":"pending"}
+ok 1
+a
+422 {"error":"invalid_request"}
+b
+422 {"error":"invalid_request"}
+422 {"error":"invalid_request"}
+422 {"error":"invalid_request"}
+c
+404 {"error":"event_not_available"}
+404 {"error":"event_not_available"}
+404 {"error":"event_not_available"}
+404 {"error":"event_not_available"}
+d
+404 {"error":"event_not_available"}
+e
+404 {"error":"event_not_available"}
+f
+409 {"error":"sold_out"}
+[{"n":1}]
+[{"n":0}]
+[{"n":1}]
+##### C10
+202 {"ticketId":"tkt_nrt3fiwm","code":"II8LSHPM","status":"pending"}
+409 {"error":"sold_out"}
+409 {"error":"sold_out"}
+409 {"error":"sold_out"}
+[{"n":1}]
+{"id":"evt_hwf1omdo","name":"C10 848432469","startsAt":"2026-12-28T19:06:00-03:00","priceCents":5000,"availableSeats":0}
