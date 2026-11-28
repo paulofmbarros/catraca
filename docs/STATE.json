@@ -1,11 +1,11 @@
 {
   "features": {
     "F01": {
-      "status": "merged",
+      "status": "approved",
       "branch": "feat/F01-harness",
       "pr": null,
-      "latest_report": null,
-      "note": "integrada na main sem avaliação independente ainda"
+      "latest_report": "evaluation/F01/2026-11-28T232315Z-57825d5.md",
+      "note": "integrada na main antes de spec/plano/contrato; avaliada de forma independente depois, com contrato retroativo, no sha 57825d5"
     },
     "F02": {
       "status": "merged",
