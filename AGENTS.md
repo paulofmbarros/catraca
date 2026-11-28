@@ -18,7 +18,7 @@ Ingressos para eventos pequenos. Fonte de verdade do produto: `docs/BRIEF.md` (r
 
 Quem implementa uma feature nunca a avalia. Uma feature rejeitada volta ao implementador; a reavaliação roda todos os critérios de novo.
 
-## Stack (decisão do time, ver design em docs/superpowers/specs/)
+## Stack (decisão do time)
 - Node + TypeScript, servidor com HTML renderizado no servidor, SQLite (better-sqlite3), Vitest para testes do implementador, Playwright para a interface.
 - Vagas: uma única função dona da regra (R05/R07), reserva atômica em transação; nunca recalcular vagas em outro lugar.
 - Gateway: simulado, respostas persistidas com horário de vencimento e processadas por um worker (sobrevive a reinício); resposta tardia nunca altera ingresso estornado/cancelado.
