@@ -1,0 +1,73 @@
+# Catraca
+
+Ingressos para eventos pequenos: vitrine pública, compra por participantes, API de parceiros, check-in, painel e cancelamento de eventos. Fonte de verdade do produto: [`docs/BRIEF.md`](docs/BRIEF.md).
+
+## Como rodar
+
+**Pré-requisitos:** Node.js LTS (>= 20), npm e Git. Docker é opcional (o produto não precisa dele). O banco é SQLite embutido; nenhuma chave real é necessária (gateway simulado).
+
+```bash
+npm run up      # instala, migra, carrega a seed e sobe o produto em background
+npm run down    # encerra tudo o que o up iniciou e verifica que nada sobrou
+npm run gates   # typecheck + testes automatizados; precisa passar na main
+```
+
+- `npm run up` é o único passo a partir de um clone limpo e pode ser repetido sem erro. Logs em `.run/server.log`; o banco fica em `data/` (nunca versionado).
+- `npm run down` é seguro mesmo sem nada rodando; ao terminar confirma que nenhuma porta responde e que nenhum container `catraca*` existe.
+- Porta ocupada: a subida falha com `Porta <n> em uso; defina APP_PORT`.
+
+Variáveis de ambiente (todas opcionais): `APP_PORT` (padrão `3001`), `WEB_PORT` e `API_PORT` (padrão: `APP_PORT`), `DB_PATH` (padrão `data/catraca.db`), `PARTNER_API_KEY`. `RESET=1 npm run seed` recria o banco do zero; sem `RESET`, a seed nunca apaga dados de venda.
+
+## Endereços
+
+| Variável | Endereço padrão |
+|----------|-----------------|
+| `$WEB` | http://localhost:3001 |
+| `$API` | http://localhost:3001 (rotas em `/api/partner/*`) |
+| Healthcheck | http://localhost:3001/health |
+
+## Credenciais
+
+Contas da seed (criadas por `npm run up`, rerodável):
+
+| Papel | E-mail | Senha |
+|-------|--------|-------|
+| Organizador A | `organizador.a@catraca.test` | `Organizador-A-1` |
+| Organizador B | `organizador.b@catraca.test` | `Organizador-B-1` |
+| Participante | `participante@catraca.test` | `Participante-1` |
+
+**Chave de parceiro** (cabeçalho `X-Api-Key`): `catraca-partner-dev-key` (pode ser trocada com `PARTNER_API_KEY`).
+
+Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `4000000000000001`):
+
+| Final | Resultado | Resposta |
+|-------|-----------|----------|
+| `0001` | aprovado | 2 a 5 s |
+| `0002` | recusado | 2 a 5 s |
+| `0003` | aprovado | 30 a 40 s |
+| `0004` | recusado | 30 a 40 s |
+| qualquer outro | recusado | 2 a 5 s |
+
+## Mapa dos artefatos
+
+| Artefato | Onde |
+|----------|------|
+| Brief (fonte de verdade) | [`docs/BRIEF.md`](docs/BRIEF.md) |
+| Requisitos da entrega / fluxo do avaliador | [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md), [`docs/EVALUATOR-FLOW.md`](docs/EVALUATOR-FLOW.md) |
+| PRD | [`docs/PRD.md`](docs/PRD.md) |
+| Por feature: spec, plano e contrato | `docs/<Fnn-nome>/{spec,plan,contract}.md` |
+| Relatórios de avaliação (imutáveis) | `evaluation/<Fnn>/<data>-<sha>.md` |
+| Estado do projeto | `docs/STATE.json` |
+| Entrada dos agentes | [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` aponta para ele) |
+| Skills do fluxo | `.claude/skills/` |
+| PRs da wave paralela (Wave 5: F05 a F10) | _a preencher pelo `run-wave`_ |
+
+## Decisões
+
+_Esta seção é preenchida conforme as features entram. Estado atual:_
+
+- **Stack e por quê:** Node + TypeScript, Hono com HTML renderizado no servidor, SQLite via `better-sqlite3` e Vitest/Playwright para testes. Escolhida para subir com um comando, só com Node, sem serviços externos; SQLite em modo WAL dá transações atômicas simples, que a reserva de vagas usa.
+- **Harness:** `up`/`down` são scripts Node puros (pid em `.run/`, logs em `.run/server.log`); `gates` roda `tsc --noEmit` e a suíte Vitest, que inclui um smoke do servidor contra banco temporário. As migrações são arquivos `src/db/migrations/NNNN_*.sql` aplicados em ordem na subida.
+- **Como R07 foi garantida sob concorrência:** _a preencher pela F04 (reserva atômica em transação `BEGIN IMMEDIATE`)._
+- **Como a resposta assíncrona do gateway foi implementada:** _a preencher pela F06 (respostas persistidas com horário de vencimento, worker que sobrevive a reinício)._
+- **Como a avaliação foi isolada do implementador:** _a preencher pelo `run-wave` / `evaluate-feature` (relatório imutável por avaliador de contexto separado)._
