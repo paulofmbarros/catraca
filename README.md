@@ -62,6 +62,7 @@ Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `400
 | Skills do fluxo | `.claude/skills/` |
 | PRs da wave paralela (Wave 5: F05 a F10) | [tabela de PRs da Wave 5](#prs-da-wave-5) |
 | PR da Wave 6 (F11) | [tabela de PRs da Wave 6](#prs-da-wave-6) |
+| Limitações aceitas na entrega | [Limitações aceitas](#limitações-aceitas) |
 
 ## PRs da Wave 5
 
@@ -85,6 +86,14 @@ A Wave 6 tem uma só feature (F11), então não há paralelismo. Horários dos c
 | Feature | PR | Branch | Primeiro commit | Último commit | PR de avaliação aprovada |
 |---------|----|--------|-----------------|---------------|--------------------------|
 | F11 | #22 | `feat/F11-cancelamento-de-evento` | 23:44:08 (`94b1493`) | 23:46:01 (`875a5a8`) | #23 |
+
+## Limitações aceitas
+
+Registradas pelo dono do projeto em 2026-11-29, depois da segunda rodada do `integration-gate` (`blocked` em `0df36a7`; relatório na branch `gate2/2026-11-28T233727Z`, em `evaluation/integration/2026-11-28T234924Z-0df36a7.md`). O veredito do gate não foi alterado: as duas pendências abaixo foram aceitas, não corrigidas.
+
+1. **Paralelismo estrito da Wave 5 não provado.** O primeiro commit do PR da F08 (#9, 21:50:12Z) veio depois do último commit dos PRs da F07 (#10, 21:49:15Z) e da F10 (#11, 21:49:27Z). As demais combinações se sobrepõem. A wave rodou com seis implementadores disparados juntos, em worktrees e branches próprios, mas a sobreposição de todos contra todos não está provada pelos commits.
+2. **`ticketId` de ingresso da vitrine não é observável.** Nenhuma tela nem resposta pública expõe o `ticketId` de uma compra feita na vitrine (só o código em "Meus ingressos"), então a consulta `GET /api/partner/tickets/{ticketId}` de um ingresso da vitrine não pôde ser exercitada pelo avaliador (cenário X4 do gate, NOT VERIFIED nesse subitem). O brief só define essa consulta para ingressos da API; vagas, painel, check-in e cancelamento tratam os dois canais igual.
+3. **Perfil de navegador no histórico do git.** Os 131 arquivos de um perfil de Chrome usados como evidência da F02 foram removidos do índice e `.profile/` agora é ignorado, mas continuam alcançáveis no histórico, que não é reescrito para preservar o histórico dos PRs.
 
 ## API de parceiros (F08)
 
