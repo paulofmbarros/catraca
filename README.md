@@ -61,6 +61,7 @@ Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `400
 | Entrada dos agentes | [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` aponta para ele) |
 | Skills do fluxo | `.claude/skills/` |
 | PRs da wave paralela (Wave 5: F05 a F10) | [tabela de PRs da Wave 5](#prs-da-wave-5) |
+| PR da Wave 6 (F11) | [tabela de PRs da Wave 6](#prs-da-wave-6) |
 
 ## PRs da Wave 5
 
@@ -76,6 +77,14 @@ Seis implementadores rodaram em paralelo, cada um em seu worktree e sua branch (
 | F10 | #11 | `feat/F10-painel-do-evento` | 22:48:22 (`680032f`) | 22:49:27 (`8ad9898`) | #18 |
 
 **Limite da prova de paralelismo:** os seis foram disparados na mesma mensagem e F05, F06 e F09 se sobrepõem a todos os outros. Mas o primeiro commit do F08 (22:50:12) veio depois do último commit do F07 (22:49:15) e do F10 (22:49:27), então pelos commits o F08 não se sobrepõe a esses dois. A sobreposição estrita de todos contra todos não está provada.
+
+## PRs da Wave 6
+
+A Wave 6 tem uma só feature (F11), então não há paralelismo. Horários dos commits de implementação (fuso +01:00, em 2026-11-28):
+
+| Feature | PR | Branch | Primeiro commit | Último commit | PR de avaliação aprovada |
+|---------|----|--------|-----------------|---------------|--------------------------|
+| F11 | #22 | `feat/F11-cancelamento-de-evento` | 23:44:08 (`94b1493`) | 23:46:01 (`875a5a8`) | #23 |
 
 ## API de parceiros (F08)
 
