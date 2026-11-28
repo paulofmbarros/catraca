@@ -1,0 +1,37 @@
+23:03:35.350 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:36.382 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:37.412 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:38.443 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:39.473 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:40.504 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:41.537 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:42.567 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:43.598 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:44.627 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:45.657 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:46.687 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:47.710 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:48.742 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:49.774 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:50.800 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:51.829 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:52.859 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:53.884 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:54.913 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:55.946 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:56.978 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:58.011 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:03:59.042 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:04:00.076 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:04:03.330 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:04:04.354 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:04:05.385 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"pending","checkedIn":false}
+23:04:06.408 {"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"declined","checkedIn":false}
+23:04:09
+{"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"declined","checkedIn":false}
+[{"id":"evt_5gsajek6","name":"E1 Jazz","startsAt":"2026-12-28T20:00:00-03:00","priceCents":10000,"availableSeats":1}]
+T3 buy 23:04:09.580
+{"ticketId":"tkt_czx7b5q9","code":"RKUSWQ5P","status":"pending"}
+HTTP 202
+23:04:13.776 {"ticketId":"tkt_czx7b5q9","code":"RKUSWQ5P","eventId":"evt_5gsajek6","status":"confirmed","checkedIn":false}
+{"ticketId":"tkt_icqazp6k","code":"V3XQCX7N","eventId":"evt_5gsajek6","status":"declined","checkedIn":false}

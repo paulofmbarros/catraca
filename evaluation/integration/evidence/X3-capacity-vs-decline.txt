@@ -1,0 +1,5 @@
+E3race event evt_whvmw8y1
+duration 38.1 responses {202: 39, 409: 5297}
+samples 352 min avail 0 max avail 3 violations []
+202 tickets by final status {'declined': 37, 'confirmed': 2} total202 39
+Painel Confirmados: 2 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 3 Receita: R$ 20,00 Estornados: 0 Editar

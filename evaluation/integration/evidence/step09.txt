@@ -1,0 +1,10 @@
+== reduce to 1
+ E1 Jazz Status: Publicado Data: 28/12/2026 20:00 Local: Porao Lotação: 2 Preço: R$ 100,00 Painel Confirmados: 2 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 200,00 Estornados: 0 Editar evento Nome Data e hora de início Local Lotação A lotação não pode ser menor que as vagas ocupadas (2) Preço (R$) Salvar alterações Check-in Código do ingresso Validar Cancelar evento Cancelar evento 
+== price 150 cap 3
+HTTP 303 http://localhost:3001/organizer/events/evt_5gsajek6?edicao=ok
+[{"id":"evt_5gsajek6","name":"E1 Jazz","startsAt":"2026-12-28T20:00:00-03:00","priceCents":15000,"availableSeats":1}]
+T4 buy 23:04:21.367
+{"ticketId":"tkt_2do1kovi","code":"9QVE2XR0","status":"pending"}
+HTTP 202
+23:04:25.010 {"ticketId":"tkt_2do1kovi","code":"9QVE2XR0","eventId":"evt_5gsajek6","status":"confirmed","checkedIn":false}
+Painel Confirmados: 3 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 350,00 Estornados: 0 Editar

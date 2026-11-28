@@ -1,0 +1,26 @@
+(x2.sh output, 2026-11-28 ~23:09Z; copied verbatim from the terminal)
+XC=evt_2vi60plw XD=evt_wm7ridqi
+XC tickets: u(confirm->used)=ZDMT3B8H d(declined)=BS1MQDHB p(pending 0003)=YUDW5QVS v(confirmed unused)=YZKRQC6H ; XD: w(confirm->used)=C43W5S8B x(pending)=YZW7J4T6
+states: u=confirmed False d=declined False p=pending False v=confirmed False w=confirmed False x=pending False
+[setup] check-in u in XC: liberado :: Entrada liberada
+[setup] check-in w in XD: liberado :: Entrada liberada
+== pre-cancel XC (event published) ==
+invalid&used  (w of XD used, checked in XC): invalido :: Ingresso inválido para este evento   expect invalido
+invalid&pending (x of XD pending in XC):    invalido :: Ingresso inválido para este evento   expect invalido
+notconfirmed(pending p):  nao_confirmado :: Ingresso não confirmado   expect nao_confirmado
+notconfirmed(declined d): nao_confirmado :: Ingresso não confirmado   expect nao_confirmado
+used (u again):           ja_utilizado :: Ingresso já utilizado   expect ja_utilizado
+normalised lower+spaces v ('y z k r q c 6 h '): liberado :: Entrada liberada   expect liberado
+used again v:             ja_utilizado :: Ingresso já utilizado   expect ja_utilizado
+empty code:               invalido :: Ingresso inválido para este evento   expect invalido
+== cancel XC ==
+cancel confirm 303
+states: u=refunded True d=declined False p=cancelled False v=refunded True
+== post-cancel XC ==
+cancelled&used&refunded (u): cancelado :: Evento cancelado   expect cancelado
+cancelled&used (v):          cancelado :: Evento cancelado   expect cancelado
+cancelled&cancelled-ticket (p): cancelado :: Evento cancelado   expect cancelado
+cancelled&declined (d):      cancelado :: Evento cancelado   expect cancelado
+invalid&cancelled (w of XD): invalido :: Ingresso inválido para este evento   expect invalido
+invalid&cancelled (garbage): invalido :: Ingresso inválido para este evento   expect invalido
+XD untouched: w again in XD: ja_utilizado :: Ingresso já utilizado  expect ja_utilizado ; x now pending False

@@ -1,0 +1,7 @@
+23:03:28
+[{"id":"evt_5gsajek6","name":"E1 Jazz","startsAt":"2026-12-28T20:00:00-03:00","priceCents":10000,"availableSeats":0}]
+{"error":"sold_out"}
+HTTP 409
+ E1 Jazz 28/12/2026 20:00 Local: Porao Preço: R$ 100,00 Ingressos esgotados 
+23:03:29
+browser 23:03:31Z vitrine E1 (participant logged in): 'Ingressos esgotados' (screenshot step07-vitrine-esgotado.jpg)

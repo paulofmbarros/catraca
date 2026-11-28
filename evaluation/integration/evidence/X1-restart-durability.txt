@@ -1,0 +1,27 @@
+events X1A=evt_af7auqp4 X1B=evt_stgnjpx3
+t0 23:08:13.840
+X1A: a(0001)=tkt_rlgryd62 b(0002)=tkt_t7egipzs c(0003)=tkt_fjek986z d(0004)=tkt_m8oe1tks ; X1B: e(0003)=tkt_z9wqtcm6 f(0001)=tkt_81dg973i
+status right after buy: a=pending b=pending c=pending d=pending e=pending f=pending; seatsA=2 seatsB=1
+down#1 23:08:14.158
+[down] processo 12444 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+up#1 23:08:21.599 (t0+8s)
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+23:08:22.282 a=confirmed b=declined f=confirmed e=pending c=pending d=pending
+-- cancel X1B (e still pending?) e=pending at 23:08:22.364 (t0+9)
+cancel step1 200
+cancel confirm 303
+after cancel: e=cancelled f=refunded 23:08:24.456
+down#2 23:08:24.458
+[down] processo 12708 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+up#2 23:09:00.203 (t0+47s) -- c,d,(e discarded) answers are overdue
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+23:09:00.932 c=confirmed d=declined e=cancelled f=refunded
+final 23:09:03.980: a=confirmed b=declined c=confirmed d=declined e=cancelled f=refunded; seatsA=4 (esperado 4) ; X1B in API list? 0
+Painel Confirmados: 2 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 4 Receita: R$ 20,00 Estornados: 0 Editar
+Painel Confirmados: 0 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 0,00 Estornados: 1 Evento cancelado: não pode ser editado Check

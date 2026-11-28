@@ -1,0 +1,23 @@
+X5Draft=evt_ctchxruh X5Pub=evt_c1amcj0j ticket=tkt_095z155r code=RL0JD1S5 status={"ticketId":"tkt_095z155r","code":"RL0JD1S5","eventId":"evt_c1amcj0j","status":"confirmed","checkedIn":false}
+== organizer B (other owner) on A's events
+B GET  mgmt published: 404  draft: 404
+B POST publish A's draft: 404
+B POST edit A's pub (name=HACK cap=99): 404
+B POST edit A's draft: 404
+B POST check-in real code on A's event: 404
+B POST cancel step1: 404  confirm: 404
+B bodies leak check (check-in response):
+ Catraca Área do organizador Organizador B Sair Evento não encontrado 
+== state after B's attempts (A view)
+ticket: {"ticketId":"tkt_095z155r","code":"RL0JD1S5","eventId":"evt_c1amcj0j","status":"confirmed","checkedIn":false}
+X5Pub Status: Publicado Data: 30/12/2026 20:00 Local: X5 Lotação: 3 Preço: R$ 10,00 Painel Confirmados: 1 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 2 Receita: R$ 10,00 Estornados: 0 Editar
+X5Draft Status: Rascunho
+API lists X5Pub: 1  X5Draft: 0
+== participant (P1) and anonymous on every sub-action
+GET: participant=403 anonymous=302
+POST:/publish participant=403 anonymous=302
+POST:/edit participant=403 anonymous=302
+POST:/check-in participant=403 anonymous=302
+POST:/cancel participant=403 anonymous=302
+participant GET /organizer: 403  anonymous: 302
+ticket after: {"ticketId":"tkt_095z155r","code":"RL0JD1S5","eventId":"evt_c1amcj0j","status":"confirmed","checkedIn":false}
