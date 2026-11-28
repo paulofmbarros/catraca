@@ -1,0 +1,28 @@
+# C17
+before down, A cookie: 200
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] processo 53528 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+3001 free after down
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+[up] pronto (pid 53920).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+after restart, same A cookie /organizer: 200
+> tsx src/db/seed.ts
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+seed exit 
+> tsx src/db/seed.ts
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+seed exit 
+logins after seeds:
+participante@catraca.test -> 303 http://localhost:3001/
+organizador.a@catraca.test -> 303 http://localhost:3001/organizer
+organizador.b@catraca.test -> 303 http://localhost:3001/organizer

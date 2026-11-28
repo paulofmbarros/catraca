@@ -1,0 +1,26 @@
+$ curl -c j_A -X POST http://localhost:3001/login -d email=organizador.a@catraca.test&password=Organizador-A-1
+HTTP/1.1 303 See Other
+location: /organizer
+set-cookie: catraca_session=2cknKBGwLXWuhfXxsuT2lsZyoM_X1vkIBfPtXC9tNyQ; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---
+$ curl -c j_B -X POST http://localhost:3001/login -d email=organizador.b@catraca.test&password=Organizador-B-1
+HTTP/1.1 303 See Other
+location: /organizer
+set-cookie: catraca_session=yQDGjGGCZdHKQTMCkf1UIIgrCeUyehE1qctjFQlig50; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---
+A: Área do organizador status 200
+B: Área do organizador status 200

@@ -1,0 +1,10 @@
+$ curl -X POST -H Content-Type: application/json -d {"cardNumber":"123"} http://localhost:3001/api/partner/events/evt_x/purchases
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---

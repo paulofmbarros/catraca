@@ -1,0 +1,92 @@
+XSS header:
+<span>&lt;script&gt;alert(1)&lt;/script&gt;</span>
+$ curl http://localhost:3001/organizer/
+HTTP/1.1 302 Found
+location: /login
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl http://localhost:3001/organizer/events/
+HTTP/1.1 302 Found
+location: /login
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl http://localhost:3001/organizer/events/evt_x/
+HTTP/1.1 302 Found
+location: /login
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -b j_ana http://localhost:3001/organizer/
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -b j_ana http://localhost:3001/organizer/events/
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -b j_ana http://localhost:3001/organizer/events/evt_x/
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -b j_ana http://localhost:3001/organizer/events/evt_x/edit
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl http://localhost:3001/organizer/anything/deep
+HTTP/1.1 302 Found
+location: /login
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -H X-Api-Key: CATRACA-PARTNER-DEV-KEY http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+s1 after logout: 302; s2 still: 200
+tampered(last char changed): 302
+dup cookie names: 302
+weird bytes: 302
+5000 char: 302
+$ curl -X POST http://localhost:3001/register -d name=Mix&email=MiXeD@Example.COM&password=senha-12345
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=kL7hJwuuwj5EGjU8QvCcfjSBx0UySm1Brxr36Hj2sRk; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+
+
+---
+login lowercase: 303
+register seed email in caps: 409
+register email 255: 422
+name 100 ok: 303
+pwd 200 ok: 303

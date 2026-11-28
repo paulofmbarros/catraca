@@ -1,0 +1,24 @@
+$ curl -c j_p -X POST http://localhost:3001/login -d email=participante@catraca.test&password=Participante-1
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=KTsRu3ysne57c7CYQUDlCJR9Xqex4egS4-YsKI33Lrc; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---
+$ curl -X POST http://localhost:3001/login -d email=PARTICIPANTE@CATRACA.TEST&password=Participante-1
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=1NEkWycOvs7tgEZaJUTGq4jCx3oahLofwrOpKQ2MdD0; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---

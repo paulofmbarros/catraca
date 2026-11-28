@@ -1,0 +1,80 @@
+$ curl -X POST http://localhost:3001/register -d name=Z&email=c5a@example.com&password=1234567
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1359
+Date: Sat, 28 Nov 2026 17:37:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value="Z"/></div><div><label for="email">E-mail</label><input id="email" name="email" type="email" value="c5a@example.com"/></div><div><label for="password">Senha</label><input id="password" name="password" type="password" value=""/><p class="field-error">A senha deve ter pelo menos 8 caracteres</p></div><p><button type="submit">Cadastrar</button></p></form></main></body></html>
+---
+$ curl -X POST http://localhost:3001/register -d name=Z&email=abc&password=senha-12345
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1323
+Date: Sat, 28 Nov 2026 17:37:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value="Z"/></div><div><label for="email">E-mail</label><input id="email" name="email" type="email" value="abc"/><p class="field-error">E-mail inválido</p></div><div><label for="password">Senha</label><input id="password" name="password" type="password" value=""/></div><p><button type="submit">Cadastrar</button></p></form></main></body></html>
+---
+$ curl -X POST http://localhost:3001/register --data-urlencode name= -d email=c5c@example.com&password=senha-12345
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1336
+Date: Sat, 28 Nov 2026 17:37:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value=""/><p class="field-error">Campo obrigatório</p></div><div><label for="email">E-mail</label><input id="email" name="email" type="email" value="c5c@example.com"/></div><div><label for="password">Senha</label><input id="password" name="password" type="password" value=""/></div><p><button type="submit">Cadastrar</button></p></form></main></body></html>
+---
+$ curl -X POST http://localhost:3001/register -d name=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&email=c5d@example.com&password=senha-12345
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1460
+Date: Sat, 28 Nov 2026 17:37:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"/><p class="field-error">O nome deve ter no máximo 100 caracteres</p></div><div><label for="email">E-mail</label><input id="email" name="email" type="email" value="c5d@example.com"/></div><div><label for="password">Senha</label><input id="password" name="password" type="password" value=""/></div><p><button type="submit">Cadastrar</button></p></form></main></body></html>
+---

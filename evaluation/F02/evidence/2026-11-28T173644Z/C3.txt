@@ -1,0 +1,24 @@
+## logged
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Início · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Catraca</h1><p>Ingressos para eventos pequenos.</p></main></body></html>
+## visitor
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Início · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Catraca</h1><p>Ingressos para eventos pequenos.</p></main></body></html>

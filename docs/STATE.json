@@ -8,10 +8,10 @@
       "note": "integrada na main sem avaliação independente ainda"
     },
     "F02": {
-      "status": "ready_for_evaluation",
+      "status": "approved",
       "branch": "feat/F02-identidade-e-acesso",
       "pr": 1,
-      "latest_report": null
+      "latest_report": "evaluation/F02/2026-11-28T173644Z-4d77998.md"
     },
     "F03": {
       "status": "approved",

@@ -1,0 +1,120 @@
+$ curl http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -H X-Api-Key: errada http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -H X-Api-Key: http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -X POST -H Content-Type: application/json -d {} http://localhost:3001/api/partner/events/evt_x/purchases
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -X POST -H X-Api-Key: errada -H Content-Type: application/json -d {} http://localhost:3001/api/partner/events/evt_x/purchases
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -X POST -H X-Api-Key: -H Content-Type: application/json -d {} http://localhost:3001/api/partner/events/evt_x/purchases
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl http://localhost:3001/api/partner/tickets/tkt_x
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -H X-Api-Key: errada http://localhost:3001/api/partner/tickets/tkt_x
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -H X-Api-Key: http://localhost:3001/api/partner/tickets/tkt_x
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl http://localhost:3001/api/partner/qualquer
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -H X-Api-Key: errada http://localhost:3001/api/partner/qualquer
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---
+$ curl -H X-Api-Key: http://localhost:3001/api/partner/qualquer
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"unauthorized"}
+---

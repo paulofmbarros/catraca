@@ -1,0 +1,12 @@
+$ curl -c j_ana -X POST http://localhost:3001/register -d name=Ana Teste&email=Ana1@Example.com&password=senha-12345
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=-6C602GN3cs5FuVkIv2AyigRmEL_ijrnl-3C0KQFDfI; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---

@@ -1,0 +1,330 @@
+$ curl -H X-Api-Key; http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl -H X-Api-Key: catraca-partner-dev-key http://localhost:3001/api/partner/events
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -H X-Api-Key:   catraca-partner-dev-key   http://localhost:3001/api/partner/events
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -H X-Api-Key: catraca-partner-dev-key x http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl -H x-api-key: catraca-partner-dev-key http://localhost:3001/api/partner/events
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -H X-Api-Key: catraca-partner-dev-key http://localhost:3001/api/partner/
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -H X-Api-Key: catraca-partner-dev-key http://localhost:3001/api/partner
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl http://localhost:3001/api/partner
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl http://localhost:3001/api/partner/
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl http://localhost:3001/API/partner/events
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl http://localhost:3001/api/partner/events/
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl -b j_A http://localhost:3001/organizer/
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -b j_A http://localhost:3001/organizer/events/
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -b j_A http://localhost:3001/Organizer
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl http://localhost:3001/Organizer
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl http://localhost:3001/organizer//events
+HTTP/1.1 302 Found
+location: /login
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -b j_ana http://localhost:3001/Organizer
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+Content-Length: 13
+
+404 Not Found
+
+---
+$ curl -b j_ana http://localhost:3001/organizer/%65vents
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -b j_ana http://localhost:3001/organizer/events/..%2f
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -b j_ana http://localhost:3001/organizer?x=1
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -b j_A http://localhost:3001/login
+HTTP/1.1 302 Found
+location: /organizer
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -b j_A http://localhost:3001/register
+HTTP/1.1 302 Found
+location: /
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -X POST -b j_A http://localhost:3001/login -d email=participante@catraca.test&password=Participante-1
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=Ak1tCLKdHdWAKhPhdlsICDTlsnp25SV5pFGXHlWUZQs; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -X POST http://localhost:3001/login -d email=  PARTICIPANTE@catraca.test  &password=Participante-1
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=QbrgOmiWkiYKAVYxYSK0PUYu9pcHvx2jk1kOsqtk6qY; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -X POST http://localhost:3001/login -d email=participante@catraca.test&password=participante-1
+HTTP/1.1 401 Unauthorized
+content-type: text/html; charset=UTF-8
+Content-Length: 1248
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Entrar · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Entrar</h1><form method="post" action="/login"><p class="field-error">E-mail ou senha incorretos</p><div><label for="email">E-mail</label><input id="email"
+
+---
+$ curl -X POST http://localhost:3001/register -d name=<script>alert(1)</script>&email=xss@example.com&password=senha-12345
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=dL42hrvcSeLQtUbADW45nIDz0yDRtnjcXqYSB-_8qDc; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -X POST http://localhost:3001/register -d name=  &email=ws@example.com&password=senha-12345
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1335
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value=""/><p class="fiel
+
+---
+$ curl -X POST http://localhost:3001/register -d name=Pwd&email=pw8@example.com&password=12345678
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=zDhgGmfomhV2CGxNFxVdWHvD-Ehq22fDFIv6cyl-KzA; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -X POST http://localhost:3001/register -d name=Pwd&email=pw8b@example.com&password=        
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=ewlBjCpGn93Z5XW185kGedojplAszJ4k_6c9JtQRrGM; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+
+
+---
+$ curl -X POST http://localhost:3001/register -d name=Long&email=long@example.com&password=ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1365
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value="Long"/></div><div
+
+---
+$ curl -X POST http://localhost:3001/register -H Content-Type: application/json -d {"name":"J","email":"j@example.com","password":"senha-12345"}
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1411
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value=""/><p class="fiel
+
+---
+$ curl -X POST http://localhost:3001/register
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1411
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cadastrar · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Criar conta</h1><form method="post" action="/register"><div><label for="name">Nome</label><input id="name" name="name" type="text" value=""/><p class="fiel
+
+---
+$ curl -X POST http://localhost:3001/login
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1260
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Entrar · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Entrar</h1><form method="post" action="/login"><div><label for="email">E-mail</label><input id="email" name="email" type="email" value=""/><p class="field-
+
+---
+$ curl -X POST http://localhost:3001/login -H Origin: null -d email=participante@catraca.test&password=Participante-1
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 906
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Origem não permitida · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Origem não permitida</h1></main></body></html>
+
+---
+$ curl -X POST http://localhost:3001/login -H Origin: http://localhost:3001.evil.com -d email=participante@catraca.test&password=Participante-1
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 906
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Origem não permitida · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Origem não permitida</h1></main></body></html>
+
+---
+$ curl -X POST http://localhost:3001/logout -H Origin: http://evil.example
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 906
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Origem não permitida · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Origem não permitida</h1></main></body></html>
+
+---
+$ curl -X PUT http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl -X DELETE http://localhost:3001/organizer/events/x -b j_ana
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 1004
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Acesso restrito a organizadores · Catraca</title><style>
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/tickets">Meus ingressos</a><span>Ana Teste</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Acesso restrito a organizadores</h1></main></body></html>
+
+---
+$ curl -X OPTIONS http://localhost:3001/api/partner/events
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Content-Length: 24
+
+{"error":"unauthorized"}
+
+---
+$ curl http://localhost:3001/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 41
+
+{"status":"ok","gatewayMode":"simulated"}
+
+---
