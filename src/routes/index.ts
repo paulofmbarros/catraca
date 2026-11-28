@@ -7,6 +7,7 @@ import type { AppEnv } from '../identity/guards.js';
 import { registrarEdicao } from '../events/edit/routes.js';
 import { registrarEventos } from '../events/routes.js';
 import { registrarIdentidade } from '../identity/routes.js';
+import { registrarVitrine } from '../vitrine/routes.js';
 
 export interface RouteDeps {
   config: Config;
@@ -17,4 +18,5 @@ export function registrarRotas(app: Hono<AppEnv>, _deps: RouteDeps): void {
   registrarIdentidade(app); // F02
   registrarEventos(app); // F03
   registrarEdicao(app); // F05
+  registrarVitrine(app); // F07
 }
