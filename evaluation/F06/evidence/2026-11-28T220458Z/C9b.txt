@@ -1,0 +1,6 @@
+C9b proper redo (prior combined run's C9b part was misordered; T9 earlier resolves normally)
+C9b earlier T9: {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.279,"appliedSec":3.456,"ageSec":11.351}
+E=evt_1ns4qi30 T9=tkt_nn3nnfv5
+[{"due_at":null,"applied_at":null}]
+down at8: {"status":"pending","outcome":null,"result":null,"dueSec":null,"appliedSec":null,"ageSec":8.074}
+after up+2s: {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.387,"appliedSec":8.469,"ageSec":10.703}

@@ -1,0 +1,10 @@
+[down] processo 66025 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+E=evt_biv1s06k T=tkt_frxrj5ay E9b=evt_uj3b05f1 health=000
+down at45: {"status":"pending","outcome":"approved","result":null,"dueSec":35.873,"appliedSec":null,"ageSec":45.072}
+vagas {"eventId":"evt_biv1s06k","capacity":3,"status":"published","ocupadas":1,"disponiveis":2}
+C9b T9=tkt_alxy7hgx
+[{"due_at":null,"applied_at":null}]
+C9 after up: {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":35.873,"appliedSec":46.033,"ageSec":47.756}
+[{"n":1}]
+C9b (up later than 8s? age) {"status":"pending","outcome":"approved","result":null,"dueSec":3.279,"appliedSec":null,"ageSec":2.253}

@@ -1,0 +1,36 @@
+cdbd07f32612a9d006adeaf52927d2c19d4aef1d
+ls: src/payments: No such file or directory
+[up] WEB http://localhost:3216
+[up] API http://localhost:3216
+[up] seed carregada; credenciais no README.
+{"resultado":"criado","ticketId":"tkt_cnr5n1b7","code":"GUOX1SP6","status":"pending","ms":1}
+{"resultado":"criado","ticketId":"tkt_2rm14mmi","code":"8J2R3P7R","status":"pending","ms":1}
+before: [{"n":2},{"n":2},["0001_users.sql","0002_sessions.sql","0003_events.sql","0004_tickets.sql"]]
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] processo 67990 existe mas não responde; rode "npm run down" e tente de novo
+after [{"n":2},{"n":2},["0001_users.sql","0002_sessions.sql","0003_events.sql","0004_tickets.sql"]]
+/Users/paulofmbarros/Documents/catraca-wt/evalrun-F06/node_modules/better-sqlite3/lib/methods/wrappers.js:5
+	return this[cppdb].prepare(sql, this, false);
+	                   ^
+
+SqliteError: no such column: p.due_at
+    at Database.prepare (/Users/paulofmbarros/Documents/catraca-wt/evalrun-F06/node_modules/better-sqlite3/lib/methods/wrappers.js:5:21)
+    at [eval]:1:322
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  code: 'SQLITE_ERROR'
+}
+
+Node.js v25.2.1
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+--- rerun after down (first attempt hit a still-running 3206 server)
+[up] API http://localhost:3216
+[up] seed carregada; credenciais no README.
+after [{"n":2},{"n":2},["0001_users.sql","0002_sessions.sql","0003_events.sql","0004_tickets.sql","0005_gateway.sql"]]
+[{"status":"confirmed","due_at":"2026-11-28T22:13:08.140Z","outcome":"approved","applied_result":"confirmed"},{"status":"confirmed","due_at":"2026-11-28T22:13:40.661Z","outcome":"approved","applied_result":"confirmed"}]
+[down] ok: nenhuma porta responde e nenhum container do projeto.

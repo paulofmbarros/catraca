@@ -1,0 +1,6 @@
+C16 mid-run (before restarts):
+/private/tmp/claude-501/f06/srv2.log:0
+.run/server.log:0
+/Users/paulofmbarros/Documents/catraca-wt/evalrun-F06/data/f06.db:0
+/Users/paulofmbarros/Documents/catraca-wt/evalrun-F06/data/f06.db-wal:0
+[{"n":4}]

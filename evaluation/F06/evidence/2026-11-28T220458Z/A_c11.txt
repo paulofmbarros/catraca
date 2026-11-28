@@ -1,0 +1,17 @@
+START 22:05:49
+E=evt_l1bcuyyo Ta=tkt_17du2wb4 Tb=tkt_ycem9t96
+ok 1
+ok 1
+ok 1
+E2=evt_2zksexa9 Tc=tkt_e4frjbnr
+trans1 {"ok":true}
+trans2 {"ok":true}
+at29 Ta {"status":"cancelled","outcome":"approved","result":null,"dueSec":36.294,"appliedSec":null,"ageSec":29.055}
+at29 Tb {"status":"cancelled","outcome":"declined","result":null,"dueSec":38.726,"appliedSec":null,"ageSec":27.569}
+at45 Ta {"status":"cancelled","outcome":"approved","result":"discarded","dueSec":36.294,"appliedSec":36.31,"ageSec":45.048}
+at45 Tb {"status":"cancelled","outcome":"declined","result":"discarded","dueSec":38.726,"appliedSec":38.782,"ageSec":43.551}
+Tc {"status":"refunded","outcome":"approved","result":"discarded","dueSec":38.768,"appliedSec":38.823,"ageSec":42.891}
+ingTc {"id":"tkt_e4frjbnr","eventId":"evt_2zksexa9","code":"FUY690ES","status":"refunded","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"f061116721391@example.com","createdAt":"2026-11-28T22:05:53.072Z","cardLast4":"0003"}
+vagas {"eventId":"evt_l1bcuyyo","capacity":4,"status":"cancelled","ocupadas":0,"disponiveis":0}
+grep Ta: 0  errTa: 0  errTb: 0
+END 22:06:36

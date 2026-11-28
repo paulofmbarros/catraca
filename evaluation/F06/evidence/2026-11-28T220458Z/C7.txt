@@ -1,0 +1,6 @@
+E=evt_glio2lm7 T=tkt_yljrsiyb D0=[{"due_at":"2026-11-28T22:09:52.546Z"}] age={"status":"pending","outcome":"approved","result":null,"dueSec":37.697,"appliedSec":null,"ageSec":3.246}
+after up: {"status":"pending","outcome":"approved","result":null,"dueSec":37.697,"appliedSec":null,"ageSec":4.664}
+D1=[{"due_at":"2026-11-28T22:09:52.546Z"}]
+at30: {"status":"pending","outcome":"approved","result":null,"dueSec":37.697,"appliedSec":null,"ageSec":30.07}
+at45: {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":37.697,"appliedSec":37.82,"ageSec":45.073}
+[{"n":1}]

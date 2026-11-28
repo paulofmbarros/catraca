@@ -1,0 +1,18 @@
+baseline erro lines in server.log (all from C12 failure injection): 19
+{"status":"ok","gatewayMode":"simulated"}
+E=evt_qku4blzo ids=12
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.541,"appliedSec":2.7,"ageSec":30.934}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.9,"appliedSec":4.047,"ageSec":29.234}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.464,"appliedSec":3.489,"ageSec":27.355}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.351,"appliedSec":2.354,"ageSec":25.928}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.432,"appliedSec":4.566,"ageSec":25.201}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.279,"appliedSec":4.347,"ageSec":23.182}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.218,"appliedSec":4.218,"ageSec":21.367}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.135,"appliedSec":3.147,"ageSec":19.638}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.406,"appliedSec":2.481,"ageSec":18.197}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.283,"appliedSec":4.341,"ageSec":16.848}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":4.473,"appliedSec":4.495,"ageSec":13.476}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":3.647,"appliedSec":3.783,"ageSec":11.227}
+contar {"pending":0,"confirmed":12,"declined":0,"cancelled":0,"refunded":0}
+erro lines server.log now: 19 (baseline 19); srv2.log: 0
+port3216: 000

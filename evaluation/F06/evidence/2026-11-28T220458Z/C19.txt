@@ -1,0 +1,16 @@
+[down] nada em execução.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+ports after down: 3206=000
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_cancelamento_simulado 7422ms
+   ✓ concorrência real (processos separados) > concorrencia_checkin_unico 723ms
+   ✓ concorrência real (processos separados) > concorrencia_disputa_de_transicao 2469ms
+   ✓ concorrência real (processos separados) > concorrencia_com_escritor_externo 1044ms
+
+ Test Files  25 passed (25)
+      Tests  199 passed (199)
+   Start at  23:13:17
+   Duration  22.66s (transform 424ms, setup 0ms, collect 3.04s, tests 82.57s, environment 3ms, prepare 1.73s)
+
+
+[gates] todos os gates passaram.
+re-up health 200

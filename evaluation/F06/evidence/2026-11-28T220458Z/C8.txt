@@ -1,0 +1,9 @@
+E=evt_lde69x0s T=tkt_sspwqgyl T4=tkt_tld93iae D0=[{"due_at":"2026-11-28T22:10:37.010Z"}]
+[up] API http://localhost:3206
+[up] seed carregada; credenciais no README.
+after up: {"status":"pending","outcome":"approved","result":null,"dueSec":33.106,"appliedSec":null,"ageSec":4.719}
+D1=[{"due_at":"2026-11-28T22:10:37.010Z"}] D4same=yes
+T at45: {"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":33.106,"appliedSec":33.154,"ageSec":45.097}
+T4: {"status":"declined","outcome":"declined","result":"declined","dueSec":31.396,"appliedSec":31.623,"ageSec":44.902}
+[{"n":1}]
+vagas {"eventId":"evt_lde69x0s","capacity":3,"status":"published","ocupadas":1,"disponiveis":2}

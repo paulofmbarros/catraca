@@ -1,0 +1,10 @@
+START 22:05:49
+E=evt_njl6j1ik T=tkt_hxtjq7xa
+now: {"status":"pending","outcome":"declined","result":null,"dueSec":39.499,"appliedSec":null,"ageSec":0.15}
+vagas {"eventId":"evt_njl6j1ik","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}
+sold_out try: {"resultado":"sold_out","ms":0}
+at30: {"status":"pending","outcome":"declined","result":null,"dueSec":39.499,"appliedSec":null,"ageSec":30.053}
+at45: {"status":"declined","outcome":"declined","result":"declined","dueSec":39.499,"appliedSec":39.581,"ageSec":45.056}
+vagas {"eventId":"evt_njl6j1ik","capacity":1,"status":"published","ocupadas":0,"disponiveis":1}
+recompra {"resultado":"criado","ticketId":"tkt_ayh96ky4","code":"C4LWNCAM","status":"pending","ms":1}
+END 22:06:36

@@ -1,0 +1,31 @@
+== tkt_iqntzk86
+confirmed confirmed 2.757
+confirmed confirmed 2.757
+confirmed confirmed 2.757
+confirmed confirmed 2.757
+confirmed confirmed 2.757
+confirmed confirmed 2.757
+[{"n":1}]
+ERRO: pagamento_ja_aplicado
+ERRO: pagamento_ja_aplicado
+ERRO: pagamento_agendamento_imutavel
+ERRO: pagamento_agendamento_imutavel
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.715,"appliedSec":2.757,"ageSec":73.636}
+{"status":"confirmed","outcome":"approved","result":"confirmed","dueSec":2.715,"appliedSec":2.757,"ageSec":77.292}
+== tkt_hxtjq7xa
+declined declined 39.581
+declined declined 39.581
+declined declined 39.581
+declined declined 39.581
+declined declined 39.581
+declined declined 39.581
+[{"n":1}]
+ERRO: pagamento_ja_aplicado
+ERRO: pagamento_ja_aplicado
+ERRO: pagamento_agendamento_imutavel
+ok 1
+{"status":"declined","outcome":"declined","result":"declined","dueSec":39.499,"appliedSec":39.581,"ageSec":87.943}
+{"status":"declined","outcome":"declined","result":"declined","dueSec":39.499,"appliedSec":39.581,"ageSec":91.103}
+extra: outcome change to approved on declined ticket
+ERRO: pagamento_agendamento_imutavel
+{"status":"declined","outcome":"declined","result":"declined","dueSec":39.499,"appliedSec":39.581,"ageSec":98.627}

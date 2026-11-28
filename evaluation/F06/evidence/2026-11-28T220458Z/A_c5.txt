@@ -1,0 +1,12 @@
+START 22:05:49
+E=evt_c57fyffl T1=tkt_jcu8ob0u T2=tkt_qz5rj2v7
+vagas {"eventId":"evt_c57fyffl","capacity":2,"status":"published","ocupadas":2,"disponiveis":0}
+x: {"resultado":"sold_out","ms":1}
+lotacao1: {"ok":false,"motivo":"abaixo_das_ocupadas","ocupadas":2}
+age T1 {"status":"pending","outcome":"declined","result":null,"dueSec":35.62,"appliedSec":null,"ageSec":2.895}
+T1 {"status":"declined","outcome":"declined","result":"declined","dueSec":35.62,"appliedSec":35.842,"ageSec":46.577}
+T2 {"status":"declined","outcome":"declined","result":"declined","dueSec":35.99,"appliedSec":36.065,"ageSec":45.091}
+vagas {"eventId":"evt_c57fyffl","capacity":2,"status":"published","ocupadas":0,"disponiveis":2}
+lotacao1: {"ok":true,"lotacao":1}
+y: {"resultado":"criado","ticketId":"tkt_sjlwzw62","code":"BR5HPJ6N","status":"pending","ms":1}
+END 22:06:38
