@@ -1,0 +1,32 @@
+== C8
+1
+criado
+Ingressos esgotados 
+Ingressos esgotados 
+1
+0
+0
+Ingressos esgotados
+409
+[{"n":1}]
+{"eventId":"evt_t3mzqai8","capacity":1,"status":"published","ocupadas":1,"disponiveis":0}
+== C9
+[123] 422 inv=1 echo_value=0
+[400000000000000] 422 inv=1 echo_value=0
+[40000000000000011] 422 inv=1 echo_value=0
+[abcdefghijklmnop] 422 inv=1 echo_value=0
+[4000 0000 0000 0001] 422 inv=1 echo_value=0
+[] 422 inv=1 echo_value=
+[nofield] 422 inv=1
+[{"n":0}]
+{"eventId":"evt_p096g0hb","capacity":3,"status":"published","ocupadas":0,"disponiveis":3}
+303 http://localhost:3207/tickets
+== C10
+303 http://localhost:3207/tickets
+Ingressos esgotados Vagas disponíveis: 2 
+{"ok":true}
+Status: recusado Código: NDVAUEV5
+Vagas disponíveis: 1 Vagas disponíveis: 2 
+{"eventId":"evt_6wkhsnfr","capacity":1,"status":"published","ocupadas":0,"disponiveis":1}
+303 http://localhost:3207/tickets
+Ingressos esgotados Vagas disponíveis: 2 

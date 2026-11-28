@@ -1,0 +1,17 @@
+ok 1
+ids evt_smx56lfn evt_yucdkkev evt_hx12fhb4 FUT=2026-12-28T19:05
+200
+has: C1 pub 240810298
+has: Local F07
+has: R$ 100,00
+has: Vagas disponíveis: 2
+date text:
+28/12/2026 19:05
+28/12/2026 19:05
+FUT=2026-12-28T19:05
+1
+absent ok
+absent ok
+       2
+[{"n":2}]
+0
