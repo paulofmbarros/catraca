@@ -1,0 +1,25 @@
+## C20
+B list has 'Jazz no Porão 18311': 0
+B list has 'Rascunho E2': 0
+B list has 'Rascunho E3': 0
+B list has 'Rascunho E4': 0
+B list has 'evt_5mrp2fae': 0
+B list has 'evt_3p7ntoo9': 0
+B list has 'evt_enw3a9r4': 0
+B list has 'evt_9gsjf7ti': 0
+EB=evt_9p3nety5
+1
+0
+organizerId=usr_orgA: A-event mentions: 0
+organizer=usr_orgA: A-event mentions: 0
+1
+## C21
+404
+Evento não encontrado
+0
+DIFF EMPTY (identical to nonexistent)
+abc: 404 event-data-hits=0 body=<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewp
+evt_: 404 event-data-hits=0 body=<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewp
+%2e%2e: 404 event-data-hits=0 body=404 Not Found
+404
+[{"status":"draft"}]

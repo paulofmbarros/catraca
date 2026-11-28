@@ -1,0 +1,15 @@
+## C29
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] seed carregada; credenciais no README.
+200
+name: 2 indisponivel: 1 leak: 0
+server.log hits:
+1
+[secoes] seção "quebrada-contrato" falhou: Error: falha de proposito do contrato
+?? evaluation/
+?? src/events/zz-quebrada.secao.tsx
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] seed carregada; credenciais no README.
+200
+indisponivel after rm: 0
+?? evaluation/

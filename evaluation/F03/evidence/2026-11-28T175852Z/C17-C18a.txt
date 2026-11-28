@@ -1,0 +1,14 @@
+## C17 (E4=evt_9gsjf7ti)
+ok 1
+422
+A data de início precisa estar no futuro
+[{"status":"draft"}]
+Rascunho
+## C18 (E3=evt_g4512fzz published; E1 will be published first via UI later? -> publish E1 via UI is C13; here use API fallback ordering note)
+ok 1
+Cancelado
+Publicar count: 0
+409
+Evento cancelado: não pode ser publicado
+[{"status":"cancelled"}]
+ERRO: transicao_de_status_invalida
