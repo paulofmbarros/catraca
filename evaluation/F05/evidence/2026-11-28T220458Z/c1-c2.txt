@@ -1,0 +1,45 @@
+== C1
+E=evt_snqcipyy FUT=2026-12-28T19:05
+Editar evento: 1
+>Nome: 1
+Data e hora de início: 1
+Local<: 1
+Lotação: 1
+Preço (R$): 0
+Salvar alterações: 1
+action="/organizer/events/evt_snqcipyy/edit": 1
+method="post": 1
+value="2026-12-28T19:05": 1
+value="Local F05": 1
+value="2": 1
+value="100,00": 1
+value="C1 : 1
+Evento atualizado: 0
+draft Editar evento: 1
+draft value="50,50": 1
+draft value="3": 1
+draft Rascunho: 1
+draft Publicar: 1
+draft Evento atualizado: 0
+== C2
+E=evt_u18tr2zw
+303
+location: /organizer/events/evt_u18tr2zw?edicao=ok
+[{"name":"C2 editado","starts_at":"2027-01-12T22:05:00.000Z","location":"Praça Nova, 7","capacity":5,"price_cents":15050,"status":"published"}]
+expected starts_at 2027-01-12T22:05:00.000Z
+Evento atualizado: 1
+C2 editado: 2
+Local: Praça Nova, 7: 1
+Lotação: 5: 1
+Preço: R$ 150,50: 0
+-03:00": 1
+Publicado: 1
+noparam atualizado: 0 novos: 2
+303
+1
+303
+[{"price_cents":9990}]
+303
+recheck with grep -F
+1
+1

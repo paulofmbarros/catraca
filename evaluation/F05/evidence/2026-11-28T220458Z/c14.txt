@@ -1,0 +1,16 @@
+== C14
+
+[down] processo 37260 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] pronto (pid 66270).
+[up] WEB http://localhost:3205
+[up] API http://localhost:3205
+[up] seed carregada; credenciais no README.
+[{"name":"C2 editado","capacity":5,"price_cents":15050}]
+Lotação: 5: 1
+Preço: R$ 150,50: 1
+Editar evento: 1
+value="C2 editado": 1
+value="150,50": 1
+[seed] migrações aplicadas: 0; contas criadas: 0
+[{"name":"C2 editado","capacity":5,"price_cents":15050}]

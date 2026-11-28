@@ -1,0 +1,29 @@
+== C3
+[{"name":"C3 86026140","starts_at":"2026-12-28T22:05:00.000Z","location":"Local F05","capacity":2,"price_cents":10000,"status":"published"}]
+422
+A data de início precisa estar no futuro: 1
+value="C3 novo nome": 1
+value="2026-11-26T19:05": 1
+value="Outro": 1
+value="4": 1
+value="200,00": 1
+[{"name":"C3 86026140","starts_at":"2026-12-28T22:05:00.000Z","location":"Local F05","capacity":2,"price_cents":10000,"status":"published"}]
+303
+[{"name":"C3 novo nome","starts_at":"2027-01-12T22:05:00.000Z","location":"Outro","capacity":4,"price_cents":20000,"status":"published"}]
+422
+1
+unchanged
+== C4
+422
+obrig:        2
+A lotação deve ser um número inteiro maior ou igual a 1: 1
+O preço deve ser maior que zero: 1
+lot 1,5: 422 1
+lot -1: 422 1
+lot abc: 422 1
+preco 0: 422 1
+preco -5: 422 1
+preco abc: 422 1
+10,999: 422 1
+nome121: 422 1
+unchanged
