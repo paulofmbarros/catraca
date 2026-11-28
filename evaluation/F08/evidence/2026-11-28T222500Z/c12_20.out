@@ -1,0 +1,76 @@
+== C12
+avail=0 price=1000
+409 {"error":"sold_out"}
+ok 1
+avail=1 price=1000
+202 {"ticketId":"tkt_ntrfdu7n","code":"WUKS4HBF","status":"pending"}
+avail=0 price=1000
+409 {"error":"sold_out"}
+200 {"ticketId":"tkt_m9glry9w","code":"2OOGU8Q5","eventId":"evt_xlks82h1","status":"declined","checkedIn":false}
+== C13
+ok 1
+avail=2 price=15000
+[{"id":"tkt_v8xi1o6p","price_paid_cents":10000},{"id":"tkt_78qtffp8","price_paid_cents":15000}]
+== C14
+ok 1
+round 1: 8 202;12 409; sum=20
+[{"n":0}]
+404 {"error":"event_not_available"}
+ABSENT
+ok 1
+round 2: 8 202;12 409; sum=20
+[{"n":0}]
+404 {"error":"event_not_available"}
+ABSENT
+ok 1
+round 3: 8 202;12 409; sum=20
+[{"n":0}]
+404 {"error":"event_not_available"}
+ABSENT
+ok 1
+round 4: 8 202;12 409; sum=20
+[{"n":0}]
+404 {"error":"event_not_available"}
+ABSENT
+== C14 adversarial (lot 300, rajada 150, cancel 0.15s)
+ok 1
+round 1: 150 202;
+[{"late":0}]
+404 {"error":"event_not_available"}
+ok 1
+round 2: 150 202;
+[{"late":0}]
+404 {"error":"event_not_available"}
+ok 1
+round 3: 150 202;
+[{"late":0}]
+404 {"error":"event_not_available"}
+== C15
+202
+{"resultado":"criado","ticketId":"tkt_082i9xus","code":"8EVJH4Z9","status":"pending","ms":1}
+avail=0 price=1000
+409 {"error":"sold_out"}
+== C16
+T_V=tkt_082i9xus
+200 {"ticketId":"tkt_082i9xus","code":"8EVJH4Z9","eventId":"evt_0cgri2zi","status":"pending","checkedIn":false}
+200 {"ticketId":"tkt_289453yq","code":"41E3VU5Y","eventId":"evt_0cgri2zi","status":"pending","checkedIn":false}
+[{"channel":"api","participant_id":null}]
+[{"channel":"vitrine","participant_id":"usr_part"}]
+== C17
+resp code=LP8WFNK1
+[{"code":"LP8WFNK1"}]
+== C19
+202 {"ticketId":"tkt_c7pu9am5","code":"2YAOFMCK","status":"pending"}
+[{"status":"pending","checked_in":0,"price_paid_cents":10000,"channel":"api","event_id":"evt_505p47nx"}]
+expected event evt_505p47nx
+202 {"ticketId":"tkt_0eb1ukiq","code":"ZRAPKWM0","status":"pending"}
+202 {"ticketId":"tkt_9i70d08y","code":"1CQNOXEH","status":"pending"}
+422 {"error":"invalid_request"}
+== C20
+[evt_x%27%20OR%201%3D1--] ok: 404 {"error":"event_not_available"} | bad: 422 {"error":"invalid_request"}
+[%00] ok: 404 {"error":"event_not_available"} | bad: 422 {"error":"invalid_request"}
+[..%2F] ok: 404 {"error":"event_not_available"} | bad: 422 {"error":"invalid_request"}
+[eeeeeeeeeeeeeeeeeeeeeeeeeeeeee] ok: 404 {"error":"event_not_available"} | bad: 422 {"error":"invalid_request"}
+422 {"error":"invalid_request"}
+200 [{"id":"evt_4b588axs","name":"C1 549
+leak grep count: 0

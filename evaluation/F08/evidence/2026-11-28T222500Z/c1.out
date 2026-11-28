@@ -1,0 +1,30 @@
+E=evt_4b588axs T=tkt_cibz9l3i
+[GET events | NONE] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET events | X-Api-Key:] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET events | X-Api-Key: errada] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET events | X-Api-Key: CATRACA-PARTNER-DEV-KEY] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET events | X-Api-Key: catraca-partner-dev-keyX] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET events | X-Api-Key: Xcatraca-partner-dev-key] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET | 'X-Api-Key: catraca-partner-dev-key'] -> 200
+[GET | 'X-Api-Key: catraca-partner-dev-key '] -> 200
+[POST purchases | NONE] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[POST purchases | X-Api-Key:] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[POST purchases | X-Api-Key: errada] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[POST purchases | X-Api-Key: CATRACA-PARTNER-DEV-KEY] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[POST purchases | X-Api-Key: catraca-partner-dev-keyX] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[POST purchases | X-Api-Key: Xcatraca-partner-dev-key] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[POST | 'X-Api-Key: catraca-partner-dev-key'] -> 202
+[POST | 'X-Api-Key: catraca-partner-dev-key '] -> 202
+[GET tkt_cibz9l3i | NONE] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET tkt_cibz9l3i | X-Api-Key:] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET tkt_cibz9l3i | X-Api-Key: errada] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET tkt_cibz9l3i | X-Api-Key: CATRACA-PARTNER-DEV-KEY] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET tkt_cibz9l3i | X-Api-Key: catraca-partner-dev-keyX] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET tkt_cibz9l3i | X-Api-Key: Xcatraca-partner-dev-key] HTTP/1.1 401 Unauthorized | Content-Type: application/json | {"error":"unauthorized"}
+[GET | 'X-Api-Key: catraca-partner-dev-key'] -> 200
+[GET | 'X-Api-Key: catraca-partner-dev-key '] -> 200
+precedencia:
+{"error":"unauthorized"} 401
+401
+[{"n":3}]
+(n esperado: 1 + 1 da chave valida POST + 1 da chave com espaco no fim POST (aceita pelo RFC) = 3)

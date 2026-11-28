@@ -1,0 +1,28 @@
+== C4
+HTTP/1.1 202 Accepted
+cache-control: no-store
+content-type: application/json
+Content-Length: 64
+Date: Sat, 28 Nov 2026 22:17:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ticketId":"tkt_eeo4p7p4","code":"EFDX7FES","status":"pending"}
+202 0.000771
+keys: code,status,ticketId status=pending
+regex-ok
+{"ticketId":"tkt_bddjv828","code":"OA5DSB3Z","status":"pending"} 202 0.000974
+{"ticketId":"tkt_88tt0nj9","code":"XALNIOXS","status":"pending"} 202 0.000714
+[{"status":"pending","checked_in":0,"price_paid_cents":10000,"channel":"api","participant_id":null,"buyer_email":"ana@example.com","code":"EFDX7FES"}]
+code resposta=EFDX7FES
+[{"card_last4":"0003"}]
+[{"n":0}]
+[{"n":3,"d":3}]
+== C5
+HTTP/1.1 200 OK
+content-type: application/json
+{"ticketId":"tkt_eeo4p7p4","code":"EFDX7FES","eventId":"evt_hum3ileh","status":"pending","checkedIn":false}checkedIn,code,eventId,status,ticketId
+boolean
+== C7 (restante)
+[TKT_EEO4P7P4] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[EFDX7FES] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}

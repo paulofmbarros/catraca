@@ -1,0 +1,15 @@
+   ✓ concorrência real (processos separados) > concorrencia_30_processos_lotacao_5 2574ms
+   ✓ concorrência real (processos separados) > concorrencia_ultima_vaga 972ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_reducao_de_lotacao 7270ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_cancelamento_simulado 7255ms
+   ✓ concorrência real (processos separados) > concorrencia_checkin_unico 844ms
+   ✓ concorrência real (processos separados) > concorrencia_disputa_de_transicao 2451ms
+   ✓ concorrência real (processos separados) > concorrencia_com_escritor_externo 1034ms
+
+ Test Files  21 passed (21)
+      Tests  180 passed (180)
+   Start at  23:17:49
+   Duration  22.82s (transform 491ms, setup 0ms, collect 2.02s, tests 70.46s, environment 2ms, prepare 1.48s)
+
+
+[gates] todos os gates passaram.

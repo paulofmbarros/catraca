@@ -1,0 +1,164 @@
+== C2
+HTTP/1.1 200 OK
+content-type: application/json
+true 1 0
+{"id":"evt_7vmocw4g","name":"C2 pub 2405029307","startsAt":"2026-12-28T19:16:00-03:00","priceCents":10000,"availableSeats":2} availableSeats,id,name,priceCents,startsAt number number true true true
+== C3
+ABSENT
+{"id":"evt_s8xn1mxk","name":"C3 1902429788","startsAt":"2026-12-28T19:16:00-03:00","priceCents":8000,"availableSeats":3}
+202
+{"id":"evt_s8xn1mxk","name":"C3 1902429788","startsAt":"2026-12-28T19:16:00-03:00","priceCents":8000,"availableSeats":2}
+202
+{"id":"evt_s8xn1mxk","name":"C3 1902429788","startsAt":"2026-12-28T19:16:00-03:00","priceCents":8000,"availableSeats":1}
+202
+{"id":"evt_s8xn1mxk","name":"C3 1902429788","startsAt":"2026-12-28T19:16:00-03:00","priceCents":8000,"availableSeats":0}
+ok 1
+ABSENT
+== C4
+HTTP/1.1 202 Accepted
+cache-control: no-store
+content-type: application/json
+Content-Length: 64
+Date: Sat, 28 Nov 2026 22:16:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ticketId":"tkt_l87flv5i","code":"TGCZDYBX","status":"pending"}
+202 0.000661
+<anonymous_script>:2
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at [eval]:1:14
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+<anonymous_script>:2
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at [eval]:1:14
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+<anonymous_script>:2
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at [eval]:1:14
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+{"ticketId":"tkt_is1pukfx","code":"7HM5DJE3","status":"pending"} 202 0.001012
+{"ticketId":"tkt_3rwev0vt","code":"WJ2A7SFR","status":"pending"} 202 0.000680
+[eval]:1
+const D=require('better-sqlite3');const d=new D(process.env.DB_PATH||'data/catraca.db');console.log(JSON.stringify(d.prepare(process.argv[1]).all(...process.argv.slice(2))))
+                                                                                                                                              ^
+
+RangeError: Too few parameter values were provided
+    at [eval]:1:143
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+[eval]:1
+const D=require('better-sqlite3');const d=new D(process.env.DB_PATH||'data/catraca.db');console.log(JSON.stringify(d.prepare(process.argv[1]).all(...process.argv.slice(2))))
+                                                                                                                                              ^
+
+RangeError: Too few parameter values were provided
+    at [eval]:1:143
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+[{"n":0}]
+[{"n":3,"d":3}]
+== C5
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=UTF-8
+404 Not Found<anonymous_script>:1
+404 Not Found
+    ^
+
+SyntaxError: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+    at JSON.parse (<anonymous>)
+    at [eval]:1:14
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+<anonymous_script>:1
+404 Not Found
+    ^
+
+SyntaxError: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+    at JSON.parse (<anonymous>)
+    at [eval]:1:14
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.2.1
+== C6
+ok 1
+ok 1
+ok 1
+ok 1
+ok 1
+ok 1
+ok 1
+200 {"ticketId":"tkt_zc2yzk4k","code":"6V41GLOL","eventId":"evt_osxu36fb","status":"confirmed","checkedIn":false}
+200 {"ticketId":"tkt_ujqlomvz","code":"D6WNHYQ9","eventId":"evt_osxu36fb","status":"declined","checkedIn":false}
+200 {"ticketId":"tkt_ds2os5uy","code":"N46408XK","eventId":"evt_osxu36fb","status":"cancelled","checkedIn":false}
+200 {"ticketId":"tkt_fj9eis9d","code":"IA3XIZ78","eventId":"evt_osxu36fb","status":"refunded","checkedIn":false}
+200 {"ticketId":"tkt_4sla4am4","code":"07JIJJ02","eventId":"evt_osxu36fb","status":"confirmed","checkedIn":true}
+ok 1
+200 {"ticketId":"tkt_zc2yzk4k","code":"6V41GLOL","eventId":"evt_osxu36fb","status":"confirmed","checkedIn":false}
+== C7
+[tkt_zzzzzzzz] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[abc] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[tkt_] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[0] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[%20] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[tkt_zzzzzzzz%27%20OR%201%3D1--] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
+[..%2F..%2Fhealth] HTTP/1.1 404 Not Found|content-type: application/json|{"error":"ticket_not_found"}
