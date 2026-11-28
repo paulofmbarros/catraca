@@ -4,6 +4,7 @@ import type { Hono } from 'hono';
 import type { Config } from '../config.js';
 import type { Db } from '../db/index.js';
 import type { AppEnv } from '../identity/guards.js';
+import { registrarCancelamento } from '../cancelamento/routes.js';
 import { registrarCheckin } from '../checkin/routes.js';
 import { registrarEdicao } from '../events/edit/routes.js';
 import { registrarEventos } from '../events/routes.js';
@@ -23,4 +24,5 @@ export function registrarRotas(app: Hono<AppEnv>, _deps: RouteDeps): void {
   registrarCheckin(app); // F09
   registrarEdicao(app); // F05
   registrarVitrine(app); // F07
+  registrarCancelamento(app); // F11
 }
