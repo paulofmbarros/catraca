@@ -1,0 +1,15 @@
+{
+  "features": {
+    "F01": { "status": "merged", "branch": "feat/F01-harness", "pr": null, "latest_report": null, "note": "integrada na main sem avaliação independente ainda" },
+    "F02": { "status": "ready_for_evaluation", "branch": "feat/F02-identidade-e-acesso", "pr": 1, "latest_report": null },
+    "F03": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F04": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F05": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F06": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F07": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F08": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F09": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F10": { "status": "pending", "branch": null, "pr": null, "latest_report": null },
+    "F11": { "status": "pending", "branch": null, "pr": null, "latest_report": null }
+  }
+}

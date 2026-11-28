@@ -31,6 +31,9 @@ Quem implementa uma feature nunca a avalia. Uma feature rejeitada volta ao imple
 ## Invariantes compartilhadas (dono único; os demais só chamam o dono)
 INV-1 vagas/reserva atômica, INV-2 transições de status, INV-3 preço pago: F04. INV-4 definições do painel: F10. INV-5 evento vendável: F03. INV-6 acesso/propriedade do evento: F02. INV-7 mensagens de check-in: F09. INV-8 resposta assíncrona do gateway: F06. Detalhes em `docs/PRD.md` (Shared Invariants).
 
+## Guardas de acesso (F02: chame, nunca reimplemente)
+`src/identity/guards.ts`: `usuarioAtual(c)`; `exigirParticipante` (F07); `exigirOrganizador` (já montado em `/organizer/*`, não reaplicar); `exigirDonoDoEvento(c, evento)` devolve `null` se o organizador logado é dono, senão a resposta `404 Evento não encontrado` (use: `const negado = exigirDonoDoEvento(c, evento); if (negado) return negado;`, depois de carregar o evento); `exigirChaveParceiro` (já montado em `/api/partner/*`). Layout comum e `errorPage` em `src/web/layout.tsx`. Rotas novas entram em `src/routes/index.ts` (`registrarRotas`); `AppEnv` tipa `c.get('db' | 'config' | 'user')`.
+
 ## Regras de trabalho
 - Commits por fase, staging de arquivos específicos, sem `git add -A`.
 - `evaluation/` pertence aos avaliadores; relatórios commitados nunca são alterados.
