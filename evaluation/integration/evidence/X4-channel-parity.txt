@@ -1,0 +1,13 @@
+(x4.sh output, 2026-11-28 ~23:11Z, verbatim from terminal; storefront ticket IDs obtained read-only through `npm run -s probe -- por-codigo`, because no public HTTP/UI surface exposes a storefront ticket id)
+S1(vitrine 0001)=tkt_47e5jsyx code P538P5UM; A1(api 0001)=tkt_zij5e0yp code 6RGSNGU2; S2(vitrine 0003)=tkt_ot13qxii code KSZZOIGM; A2(api 0003)=tkt_qkwsnwz2 code F477421K
+-- right after buys: API availableSeats: 0 ; vitrine (P1 logged): Ingressos esgotados
+Painel Confirmados: 1 Pendentes: 3 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 10,00 Estornados: 0
+-- +6s: S1 confirmed, A1 confirmed, S2 pending, A2 pending (lookup via partner API for all four); availableSeats 0; vitrine Ingressos esgotados
+Painel Confirmados: 2 Pendentes: 2 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 20,00 Estornados: 0
+-- check-in: S1 liberado/Entrada liberada; A1 liberado/Entrada liberada; S2 (pending) nao_confirmado; A2 (pending) nao_confirmado
+-- partner lookup: {"ticketId":"tkt_47e5jsyx",...,"status":"confirmed","checkedIn":true}  {"ticketId":"tkt_zij5e0yp",...,"status":"confirmed","checkedIn":true}
+Painel Confirmados: 2 Pendentes: 2 Check-ins: 2 Vagas disponíveis: 0 Receita: R$ 20,00 Estornados: 0
+-- cancel at 23:11:24.366 -> 303; +1s: S1 refunded (checkedIn true), A1 refunded (checkedIn true), S2 cancelled, A2 cancelled
+check-in S1 after cancel: cancelado :: Evento cancelado ; A1: cancelado :: Evento cancelado
+tickets page (P1): X4: cancelado KSZZOIGM; X4: estornado P538P5UM; E1 confirmado 0KBG7E0E
+Painel final X4 after cancel: Confirmados 0 Pendentes 0 Check-ins 0 Vagas disponíveis 0 Receita R$ 0,00 Estornados 2 (refunded tickets with checkedIn true do not count as check-ins)

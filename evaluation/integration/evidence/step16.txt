@@ -1,0 +1,16 @@
+-- GET /api/partner/events no key:
+{"error":"unauthorized"} HTTP 401
+-- GET wrong key:
+{"error":"unauthorized"} HTTP 401
+-- POST /api/partner/events/evt_5gsajek6/purchases no key:
+{"error":"unauthorized"} HTTP 401
+-- POST wrong key:
+{"error":"unauthorized"} HTTP 401
+-- GET /api/partner/tickets/tkt_icqazp6k no key:
+{"error":"unauthorized"} HTTP 401
+-- GET wrong key:
+{"error":"unauthorized"} HTTP 401
+-- card 123:
+{"error":"invalid_request"} HTTP 422
+-- ticket inexistente:
+{"error":"ticket_not_found"} HTTP 404

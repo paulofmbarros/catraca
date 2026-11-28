@@ -1,0 +1,10 @@
+== burst on evt_7t7kdd5h at 23:06:39.522
+   5 202
+  25 409
+burst end 23:06:39.571
+23:06:44.835 E4 Painel Confirmados: 5 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 50,00 Estornados: 0 Editar
+== burst on evt_hyvwwvn2 at 23:06:44.838
+   5 202
+  25 409
+burst end 23:06:44.879
+23:06:49.127 E5 Painel Confirmados: 5 Pendentes: 0 Check-ins: 0 Vagas disponíveis: 0 Receita: R$ 50,00 Estornados: 0 Editar

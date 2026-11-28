@@ -1,0 +1,33 @@
+== gates: ver step17-gates.txt (45 files, 338 tests passed, '[gates] todos os gates passaram.')
+== down 23:07:44
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] processo 9066 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+-- lsof 3001:
+(exit 1)
+curl health -> 000
+-- docker ps:
+CONTAINER ID   IMAGE                                                   COMMAND                   CREATED        STATUS                  PORTS                                                                                      NAMES
+165c509883e9   nestjs-project-video-worker                             "docker-entrypoint.s…"    5 weeks ago    Up 5 weeks                                                                                                         nestjs-project-video-worker-1
+d878f2eeb5ea   chrislusf/seaweedfs:latest                              "/entrypoint.sh mini…"    5 weeks ago    Up 5 weeks (healthy)    0.0.0.0:8333->8333/tcp, [::]:8333->8333/tcp                                                nestjs-project-storage-1
+83c5e79b4863   postgres:17                                             "docker-entrypoint.s…"    5 weeks ago    Up 5 weeks (healthy)    0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp                                                nestjs-project-db-1
+d3faee085969   axllent/mailpit                                         "/mailpit"                5 weeks ago    Up 5 weeks (healthy)    0.0.0.0:1025->1025/tcp, [::]:1025->1025/tcp, 0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp   nestjs-project-mailpit-1
+== up again
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+[up] pronto (pid 12444).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+{"status":"ok","gatewayMode":"simulated"}
+login organizador.a@catraca.test Organizador-A-1 -> 422 
+login organizador.b@catraca.test Organizador-B-1 -> 422 
+login participante@catraca.test Participante-1 -> 422 
+[{"id":"evt_5gsajek6","name":"E1 Jazz","startsAt":"2026-12-28T20:00:00-03:00","priceCents":15000,"availableSeats":0},{"id":"evt_un4gr8yc","name":"E2 B","startsAt":"2026-12-29T20:00:00-03:00","priceCents":2000,"availableSeats":0},{"id":"evt_7t7kdd5h","name":"E4","startsAt":"2026-12-31T20:00:00-03:00","priceCents":1000,"availableSeats":0},{"id":"evt_hyvwwvn2","name":"E5","startsAt":"2026-12-31T20:00-- re-run logins (previous loop word-split bug in zsh, my harness error not product):
+login A -> 303 http://localhost:3001/organizer
+login B -> 303 http://localhost:3001/organizer
+login participante -> 303 http://localhost:3001/
+login A (jar) 303

@@ -1,0 +1,6 @@
+browser 23:04:39Z check-in C1 (0KBG7E0E): data-resultado=liberado 'Entrada liberada' (step10-a-C1-liberada.jpg)
+23:04:51Z C1 again: data-resultado=ja_utilizado 'Ingresso já utilizado'
+23:04:55Z C2 (V3XQCX7N): nao_confirmado 'Ingresso não confirmado'
+23:04:59Z ZZZZZZZZ: invalido 'Ingresso inválido para este evento'
+Painel after: Confirmados: 3, Pendentes: 0, Check-ins: 1, Vagas disponíveis: 0, Receita: R$ 350,00, Estornados: 0
+Management URL copied: http://localhost:3001/organizer/events/evt_5gsajek6

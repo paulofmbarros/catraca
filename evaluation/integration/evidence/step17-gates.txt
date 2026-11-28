@@ -1,0 +1,25 @@
+   ✓ servidor com worker > servidor_resolve_compra_sozinho 1114ms
+   ✓ servidor com worker > servidor_reiniciado_retoma 4169ms
+   ✓ servidor com worker > sem_escala_em_producao 3006ms
+ ✓ tests/events/edit/concorrencia.test.ts (2 tests) 6343ms
+   ✓ edição concorrente > concorrencia_edicao_x_compras_nunca_excede 6255ms
+ ✓ tests/tickets/probe.test.ts (3 tests) 8566ms
+   ✓ sonda > probe_comprar_saida_e_sem_cartao 4215ms
+   ✓ sonda > probe_resultados_de_dominio 2469ms
+   ✓ sonda > probe_erro_de_uso_sai_com_1 1882ms
+ ✓ tests/tickets/concurrency.test.ts (7 tests) 27705ms
+   ✓ concorrência real (processos separados) > concorrencia_30_processos_lotacao_5 4121ms
+   ✓ concorrência real (processos separados) > concorrencia_ultima_vaga 1076ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_reducao_de_lotacao 10516ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_cancelamento_simulado 7602ms
+   ✓ concorrência real (processos separados) > concorrencia_checkin_unico 721ms
+   ✓ concorrência real (processos separados) > concorrencia_disputa_de_transicao 2456ms
+   ✓ concorrência real (processos separados) > concorrencia_com_escritor_externo 1212ms
+
+ Test Files  45 passed (45)
+      Tests  338 passed (338)
+   Start at  00:07:07
+   Duration  31.61s (transform 837ms, setup 0ms, collect 8.95s, tests 133.90s, environment 7ms, prepare 3.43s)
+
+
+[gates] todos os gates passaram.

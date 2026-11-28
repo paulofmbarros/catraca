@@ -1,0 +1,4 @@
+23:06:25.262212000
+{"ticketId":"tkt_dplg5fy0","code":"63XGYU60","eventId":"evt_hrgmgov0","status":"cancelled","checkedIn":false}
+{"ticketId":"tkt_brxib7m3","code":"LOFQF6NU","eventId":"evt_hrgmgov0","status":"refunded","checkedIn":false}
+browser 23:06:33Z check-in C6 (LOFQF6NU) in E3: data-resultado=cancelado 'Evento cancelado'; painel Confirmados 0, Pendentes 0, Check-ins 0, Vagas 0, Receita R$ 0,00, Estornados 1 (screenshot step14-a)

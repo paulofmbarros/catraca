@@ -1,0 +1,26 @@
+== B list
+ Área do organizador Olá, Organizador B. Meus eventos 
+== B direct E1 URL
+ Evento não encontrado 
+leak grep (E1 Jazz|evt_5gsajek6 content|0KBG7E0E|V3XQCX7N|350,00):
+0
+ Catraca Área do organizador Organizador B Sair Área do organizador Olá, Organizador B. Meus eventos 
+location: /organizer/events/evt_un4gr8yc
+E2=evt_un4gr8yc
+publish 303
+[{"id":"evt_5gsajek6","name":"E1 Jazz","startsAt":"2026-12-28T20:00:00-03:00","priceCents":15000,"availableSeats":0},{"id":"evt_un4gr8yc","name":"E2 B","startsAt":"2026-12-29T20:00:00-03:00","priceCents":2000,"availableSeats":1}]
+{"ticketId":"tkt_81j2x835","code":"9W6S3ZPU","status":"pending"}
+HTTP 202
+== B /organizer/events
+ Catraca Área do organizador Organizador B Sair Meus eventos Novo evento E2 B · 29/12/2026 20:00 · Publicado 
+== seed participant -> E1 mgmt URL
+ Catraca Meus ingressos Participante Seed Sair Acesso restrito a organizadores HTTP 403 
+== seed participant -> /organizer
+HTTP 403 
+== anonymous -> E1 mgmt URL
+HTTP 302 http://localhost:3001/login
+
+0
+== A: C3 in E1 check-in
+<p id="resultado-checkin" role="status" data-resultado="invalido" style="font-weight:bold;color:#991b1b">Ingresso inválido para este evento
+browser 23:05:2xZ organizer B: list shows only E2; direct E1 URL -> HTTP 404 'Evento não encontrado' (screenshots step11-a/b)

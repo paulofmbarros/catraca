@@ -1,0 +1,18 @@
+HTTP/1.1 422 Unprocessable Entity
+content-type: text/html; charset=UTF-8
+Content-Length: 1719
+Date: Sat, 28 Nov 2026 23:02:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Novo evento · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/organizer">Área do organizador</a><span>Organizador A</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Novo evento</h1><form method="post" action="/organizer/events"><div><label for="name">Nome</label><input id="name" name="name" type="text" value="Passado"/></div><div><label for="startsAt">Data e hora de início</label><input id="startsAt" name="startsAt" type="datetime-local" value="2026-11-27T20:00"/><p class="field-error">A data de início precisa estar no futuro</p></div><div><label for="location">Local</label><input id="location" name="location" type="text" value="X"/></div><div><label for="capacity">Lotação</label><input id="capacity" name="capacity" type="text" value="2"/></div><div><label for="price">Preço (R$)</label><input id="price" name="price" type="text" value="100,00"/></div><p><button type="submit">Criar evento</button></p></form></main></body></html> Catraca Área do organizador Organizador A Sair Meus eventos Novo evento E1 Jazz · 28/12/2026 20:00 · Rascunho 

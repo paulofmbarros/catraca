@@ -1,0 +1,10 @@
+23:05:57.261470000
+vitrine:
+ Eventos E1 Jazz 28/12/2026 20:00 Local: Porao Preço: R$ 150,00 Ingressos esgotados E2 B 29/12/2026 20:00 Local: Sala B Preço: R$ 20,00 Ingressos esgotados 
+API list:
+[{"id":"evt_5gsajek6","name":"E1 Jazz","startsAt":"2026-12-28T20:00:00-03:00","priceCents":15000,"availableSeats":0},{"id":"evt_un4gr8yc","name":"E2 B","startsAt":"2026-12-29T20:00:00-03:00","priceCents":2000,"availableSeats":0}]
+{"error":"event_not_available"}
+HTTP 404
+{"ticketId":"tkt_brxib7m3","code":"LOFQF6NU","eventId":"evt_hrgmgov0","status":"refunded","checkedIn":false}
+{"ticketId":"tkt_dplg5fy0","code":"63XGYU60","eventId":"evt_hrgmgov0","status":"cancelled","checkedIn":false}
+23:05:57.320700000

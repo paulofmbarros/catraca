@@ -1,0 +1,9 @@
+created/published E3 evt_hrgmgov0
+T5 buy (0003) 23:05:38.670
+{"ticketId":"tkt_dplg5fy0","code":"63XGYU60","status":"pending"}
+HTTP 202
+T6 buy (0001) 23:05:38.679
+{"ticketId":"tkt_brxib7m3","code":"LOFQF6NU","status":"pending"}
+HTTP 202
+23:05:43.096 {"ticketId":"tkt_brxib7m3","code":"LOFQF6NU","eventId":"evt_hrgmgov0","status":"confirmed","checkedIn":false}
+browser: cancel E3 first click 23:05:46Z (confirm page), confirm click 23:05:50.5Z (T5 purchase 23:05:38.67 => 11.9s, <30s)
