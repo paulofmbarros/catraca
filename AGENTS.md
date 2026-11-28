@@ -56,3 +56,12 @@ INV-1 vagas/reserva atômica, INV-2 transições de status, INV-3 preço pago: F
 
 ## API de parceiros (F08)
 `src/partner/` (`routes.ts`, `dto.ts`) é só tradução HTTP das três rotas de `/api/partner/*`; as regras ficam em F02 (chave), F03 (INV-5) e F04 (`comprar`, `vagasDisponiveis`, INV-1). Não replique regra de venda ou de vagas ali.
+
+## Módulo de check-in (F09: importe, nunca reimplemente)
+`src/checkin/` (F09 é dona de **INV-7**: ordem das cinco mensagens de R10 e uso único do ingresso). Ninguém mais escreve esses textos nem reordena as situações.
+- `mensagens.ts`: `MENSAGENS_CHECKIN` (`invalido`, `cancelado`, `nao_confirmado`, `ja_utilizado`, `liberado`, `erro`; **fonte única do texto**, F11 e testes importam daqui), tipo `ResultadoCheckin`, `normalizarCodigo(bruto)` (remove todo espaço, maiúsculas; não texto vira `''`).
+- `service.ts`: `validarCheckin(db, eventoId, codigoBruto)` devolve `{ resultado, mensagem, ingressoId? }`. Ordem: inválido (vazio, inexistente ou de outro evento) > evento cancelado > ingresso não `confirmed` > já utilizado > liberado. Só `marcarCheckIn` (F04) libera; falha de gravação vira `erro`, nunca `liberado`.
+- Rota: `POST /organizer/events/:eventId/check-in` (campo `code`) devolve a página de gestão completa (200; 500 só em `erro`). Gancho estável: `<p id="resultado-checkin" role="status" data-resultado="<chave>">`, que só existe após um envio. Seção `checkin` (ordem 30) em `checkin.secao.tsx`.
+
+## Painel (F10: chame, nunca reimplemente)
+`src/dashboard/painel.ts` é a dona de **INV-4** (definições dos seis números). `calcularPainel(db, eventoId)` devolve `Painel | null` (`confirmados`, `pendentes`, `checkins`, `vagasDisponiveis`, `receitaCentavos`, `estornados`) lido de um único instante (transação de leitura). Definições: Confirmados = `confirmed` (checados incluídos); Check-ins = `confirmed` com check-in (estornado nunca conta); Receita = soma do `pricePaidCents` dos `confirmed`; Estornados = `refunded`; Vagas = `vagasDisponiveis` de F04. F09 e F11 não mantêm contagem própria: chamam esta função. `PAINEL_ROTULOS` e `valoresDoPainel` dão os textos (`Rótulo: valor`, receita via `formatarReais`). A seção `src/dashboard/painel.secao.tsx` (`id` `painel`, `ordem` 10) não tem rota própria.
