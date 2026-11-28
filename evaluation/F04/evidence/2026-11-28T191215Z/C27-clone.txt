@@ -1,0 +1,16 @@
+clone HEAD: c6f37ded313b749f14d28ee87ca90017014d182a
+[{"name":"0001_users.sql"},{"name":"0002_sessions.sql"},{"name":"0003_events.sql"},{"name":"0004_tickets.sql"}]
+[{"name":"payments"},{"name":"tickets"}]
+[{"n":5}]
+[{"n":1}]
+{"resultado":"criado","ticketId":"tkt_nd4mdm1v","code":"16Y0KA66","status":"pending","ms":1}
+{"id":"tkt_nd4mdm1v","eventId":"evt_y26fy6ns","code":"16Y0KA66","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:16:53.543Z","cardLast4":"0003"}
+[down] processo 96175 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] WEB http://localhost:3104
+[up] API http://localhost:3104
+[up] seed carregada; credenciais no README.
+{"id":"tkt_nd4mdm1v","eventId":"evt_y26fy6ns","code":"16Y0KA66","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:16:53.543Z","cardLast4":"0003"}
+mesmo code e status (ingresso identico)
+[down] processo 96324 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.

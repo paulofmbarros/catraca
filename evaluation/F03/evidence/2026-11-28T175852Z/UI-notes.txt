@@ -1,0 +1,3 @@
+C4: created via real form in browser (Evento UI Browser) -> URL /organizer/events/evt_59rzuood, page text: Status: Rascunho / Data: 15/01/2099 21:00 / Local: Praça Central, 1 / Lotação: 2 / Preço: R$ 100,00 / Publicar
+C19 UI: from /organizer/events clicked link "Jazz no Porão 18311" -> location.href=http://localhost:3103/organizer/events/evt_5mrp2fae ; reload -> same page
+C13 UI: clicked Publicar on E1 -> same URL, "Status: Publicado", buttons=Sair only (no Publicar)

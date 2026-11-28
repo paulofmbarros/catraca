@@ -1,0 +1,14 @@
+## C30 clean clone at 7df9f72ba1fd9c62b8d8c48110e24e0d9cc5ebe5
+ls: data: No such file or directory
+[up] pronto (pid 66351).
+[up] WEB http://localhost:3104
+[up] API http://localhost:3104
+[up] seed carregada; credenciais no README.
+[{"name":"0001_users.sql"},{"name":"0002_sessions.sql"},{"name":"0003_events.sql"}]
+[{"name":"events"}]
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_gxqre0m9
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] seed carregada; credenciais no README.
+Clone Evento
+page after restart: 200

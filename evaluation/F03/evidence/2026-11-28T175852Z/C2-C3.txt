@@ -1,0 +1,24 @@
+## C2
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_5mrp2fae
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:58:59 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+E1=evt_5mrp2fae
+evt_5mrp2fae
+200
+<time datetime="2026-12-28T14:58:00-03:00"
+Jazz no Porão 18311
+Lotação: 2
+Preço: R$ 100,00
+Publicar
+Rascunho
+Jazz no Porão 18311
+Rascunho
+## C3
+[{"organizer_id":"usr_orgA","capacity":2,"price_cents":10000,"status":"draft"}]
+[{"starts_at":"2026-12-28T17:58:00.000Z"}]
+2026-12-28T17:58:00.000Z

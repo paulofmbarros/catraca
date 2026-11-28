@@ -1,0 +1,24 @@
+## C19 restart persistence + C28
+git status before:
+?? evaluation/
+(end)
+
+[down] processo 63646 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] WEB http://localhost:3103
+[up] API http://localhost:3103
+[up] seed carregada; credenciais no README.
+after restart same cookie: 200 Jazz no Porão 18311
+-- no section file:
+0
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] seed carregada; credenciais no README.
+section occurrences:        1
+status idx 999 section idx 1182 section below status: true
+?? evaluation/
+?? src/events/zz-contrato.secao.tsx
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/organizer">Área do organizador</a><span>Organizador A</span><form method="post" action="/logout"><button type="submit">Sair</button></form></header><main><h1>Jazz no Porão 18311</h1><p>Status: <span class="selo">Publicado</span></p><p>Data: <time datetime="2026-12-28T14:58:00-03:00">28/12/2026 14:58</time></p><p>Local: Rua das Flores, 10</p><p>Lotação: 2</p><p>Preço: R$ 100,00</p><section><p>Seção de exemplo do contrato</p></section></main></body></html>[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] seed carregada; credenciais no README.
+after rm: 200 0
+?? evaluation/
+(end status)

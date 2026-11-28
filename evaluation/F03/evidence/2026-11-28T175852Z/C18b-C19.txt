@@ -1,0 +1,17 @@
+## C13 UI confirm DB
+[{"status":"published"}]
+## C18 triggers
+ERRO: transicao_de_status_invalida
+ERRO: transicao_de_status_invalida
+[{"status":"draft"}]
+ERRO: dono_imutavel
+ERRO: CHECK constraint failed: ck_events_capacity
+ERRO: CHECK constraint failed: ck_events_price
+[{"organizer_id":"usr_orgA","capacity":2,"price_cents":10000,"status":"published"}]
+## C14 with E1 published: storefront / (isolated)
+0
+partner api key: 404
+## C19
+200 Jazz no Porão 18311
+200 Jazz no Porão 18311
+href="/organizer/events/evt_5mrp2fae"

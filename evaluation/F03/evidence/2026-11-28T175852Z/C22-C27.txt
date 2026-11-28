@@ -1,0 +1,34 @@
+## C22 visitor
+N0=[{"n":20}]
+visitor GET http://localhost:3103/organizer/events -> 302 http://localhost:3103/login leak=0 msg=
+visitor GET http://localhost:3103/organizer/events/new -> 302 http://localhost:3103/login leak=0 msg=
+visitor GET http://localhost:3103/organizer/events/evt_5mrp2fae -> 302 http://localhost:3103/login leak=0 msg=
+visitor POST http://localhost:3103/organizer/events -> 302 http://localhost:3103/login leak=0 msg=
+visitor POST http://localhost:3103/organizer/events/evt_5mrp2fae/publish -> 302 http://localhost:3103/login leak=0 msg=
+participante GET http://localhost:3103/organizer/events -> 302 http://localhost:3103/login leak=0 msg=
+participante GET http://localhost:3103/organizer/events/new -> 302 http://localhost:3103/login leak=0 msg=
+participante GET http://localhost:3103/organizer/events/evt_5mrp2fae -> 302 http://localhost:3103/login leak=0 msg=
+participante POST http://localhost:3103/organizer/events -> 302 http://localhost:3103/login leak=0 msg=
+participante POST http://localhost:3103/organizer/events/evt_5mrp2fae/publish -> 302 http://localhost:3103/login leak=0 msg=
+A back: 200 Jazz no Porão 18311;Jazz no Porão 18311;Lotação: 2;Preço: R$ 100,00;
+## C23
+[{"n":20}]
+## C24
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_wt4yyik1
+[{"id":"evt_wt4yyik1","organizer_id":"usr_orgA","status":"draft","price_cents":1000}]
+0
+Rascunho
+## C25
+evt_u7h8wm6f
+http://localhost:3103/organizer/events/evt_u7h8wm6f escaped=2 literal=0
+http://localhost:3103/organizer/events escaped=1 literal=0
+## C26
+HTTP/1.1 403 Forbidden
+[{"n":0}]
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_fm2elijr
+## C27
+      20
+20
+[{"n":20}]
