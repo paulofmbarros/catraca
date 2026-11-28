@@ -1,0 +1,1 @@
+tkt_91uii1ri {"id":"tkt_91uii1ri","eventId":"evt_a0433vmk","code":"LI65DTQZ","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:15:48.938Z","cardLast4":"0003"}

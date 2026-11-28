@@ -1,0 +1,1 @@
+{"id":"tkt_p3473sga","eventId":"evt_a8xurvsp","code":"OY676CNQ","status":"pending","checkedIn":false,"pricePaidCents":1000,"channel":"api","participantId":null,"buyerEmail":"t@example.com","createdAt":"2026-11-28T19:15:49.256Z","cardLast4":"0003"}

@@ -1,0 +1,92 @@
+
+> catraca@0.1.0 gates
+> node scripts/gates.mjs
+
+
+[gates] typecheck: npx tsc --noEmit
+
+[gates] testes: npx vitest run
+
+ RUN  v2.1.9 /Users/paulofmbarros/Documents/catraca-wt/eval-F04
+
+ ✓ tests/events/validation.test.ts (13 tests) 4ms
+ ✓ tests/identity/session.test.ts (9 tests) 3031ms
+   ✓ sessões > token desconhecido ou vazio é visitante 1028ms
+   ✓ contas > autentica com e-mail em qualquer caixa e rejeita igual para inexistente e senha errada 1079ms
+ ✓ tests/tickets/transitions.test.ts (8 tests) 2934ms
+   ✓ transições (INV-2) > transicao_status_divergente 1084ms
+   ✓ transições (INV-2) > transicao_terminais_nunca_mudam 753ms
+   ✓ transições (INV-2) > marcar_checkin_so_confirmado_uma_vez 329ms
+ ✓ tests/tickets/migration.test.ts (11 tests) 3230ms
+   ✓ migração 0004 (ingressos) > gatilho_checkin_so_de_0_para_1_em_confirmado 1127ms
+   ✓ migração 0004 (ingressos) > check_canal_e_participante 438ms
+   ✓ migração 0004 (ingressos) > codigo_unique_global 582ms
+ ✓ tests/events/repository.test.ts (12 tests) 3288ms
+   ✓ repositório de eventos > lista_do_organizador_so_do_dono 1052ms
+   ✓ gatilhos e checks do esquema > gatilho_recusa_published_para_draft_e_draft_para_cancelled 570ms
+   ✓ gatilhos e checks do esquema > gatilho_aceita_published_para_cancelled_e_trava_o_terminal 499ms
+ ✓ tests/identity/guards.test.ts (13 tests) 4069ms
+   ✓ guardas de papel > cookie_forjado_vira_visitante 1159ms
+   ✓ checagem de Origin > origin_diferente_em_post_403 901ms
+   ✓ exigirDonoDoEvento (INV-6) > participante_e_visitante_nao_passam_pela_guarda_de_area 677ms
+ ✓ tests/events/sections.test.ts (5 tests) 45ms
+ ✓ tests/tickets/purchase.test.ts (14 tests) 4132ms
+   ✓ compra > comprar_corpo_invalido_nao_toca_no_banco 491ms
+   ✓ compra > comprar_normaliza_email 849ms
+   ✓ compra > comprar_grava_preco_vigente 794ms
+   ✓ compra > comprar_falha_de_gravacao_desfaz_tudo 493ms
+   ✓ compra > comprar_dentro_de_transacao_externa_nao_quebra 331ms
+ ✓ tests/identity/validation.test.ts (7 tests) 5ms
+ ✓ tests/tickets/code.test.ts (2 tests) 240ms
+ ✓ tests/events/format.test.ts (2 tests) 1ms
+ ✓ tests/harness.test.ts (8 tests) 1101ms
+   ✓ migrações e seed > senhas da seed ficam em hash e conferem 792ms
+ ✓ tests/tickets/repository.test.ts (5 tests) 1388ms
+   ✓ consultas > consulta_por_codigo_so_dentro_do_evento 506ms
+   ✓ consultas > contagem_por_status_tem_5_chaves 458ms
+ ✓ tests/tickets/seats.test.ts (8 tests) 2342ms
+   ✓ vagas e lotação (INV-1) > vagas_lotacao_2_uma_e_duas_compras 584ms
+   ✓ vagas e lotação (INV-1) > vagas_nunca_negativas 475ms
+   ✓ vagas e lotação (INV-1) > alterar_lotacao_invalida_e_cancelada_e_inexistente 487ms
+ ✓ tests/identity/http.test.ts (19 tests) 6977ms
+   ✓ cadastro > formulário de cadastro não tem campo de papel 348ms
+   ✓ cadastro > cadastro_ignora_campo_role 1036ms
+   ✓ cadastro > validação: mensagens, 422, sem cookie e sem conta 612ms
+   ✓ cadastro > cadastro_concorrente_mesmo_email: um 303 e nove 409, uma conta 1353ms
+   ✓ login e logout > participante da seed entra (e-mail em outra caixa também) e vai para / 391ms
+   ✓ login e logout > login_organizador_vai_para_organizer e organizer_organizador_200 591ms
+   ✓ login e logout > login com campo vazio: 422 Campo obrigatório 393ms
+   ✓ área do organizador e chave de parceiro (app completo) > participante: 403 com texto em toda a área, inclusive POST 370ms
+   ✓ área do organizador e chave de parceiro (app completo) > origin cruzado em POST de login: 403 sem cookie; com o mesmo origin: 303 426ms
+ ✓ tests/events/http.test.ts (16 tests) 8099ms
+   ✓ eventos via HTTP > lista vazia e formulário 1284ms
+   ✓ eventos via HTTP > http_campos_extras_ignorados 337ms
+   ✓ eventos via HTTP > http_invalido_422_preserva_valores_e_nao_grava 1087ms
+   ✓ eventos via HTTP > http_lista_nao_mostra_evento_alheio_nem_com_parametro 829ms
+   ✓ eventos via HTTP > http_gestao_alheio_e_inexistente_respondem_igual 551ms
+   ✓ eventos via HTTP > http_gestao_ids_malformados_404 362ms
+   ✓ eventos via HTTP > http_publicar_303_depois_409_ao_repetir 623ms
+   ✓ eventos via HTTP > data passada na publicação 422 e cancelado 409 504ms
+   ✓ eventos via HTTP > http_publicar_via_get_nao_publica 485ms
+   ✓ eventos via HTTP > http_origin_cruzada_403_nao_cria 473ms
+   ✓ eventos via HTTP > ids unicos sob concorrencia 491ms
+ ✓ tests/tickets/probe.test.ts (3 tests) 5263ms
+   ✓ sonda > probe_comprar_saida_e_sem_cartao 2127ms
+   ✓ sonda > probe_resultados_de_dominio 1245ms
+   ✓ sonda > probe_erro_de_uso_sai_com_1 1889ms
+ ✓ tests/tickets/concurrency.test.ts (7 tests) 22125ms
+   ✓ concorrência real (processos separados) > concorrencia_30_processos_lotacao_5 3029ms
+   ✓ concorrência real (processos separados) > concorrencia_ultima_vaga 1058ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_reducao_de_lotacao 6439ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_cancelamento_simulado 7187ms
+   ✓ concorrência real (processos separados) > concorrencia_checkin_unico 723ms
+   ✓ concorrência real (processos separados) > concorrencia_disputa_de_transicao 2473ms
+   ✓ concorrência real (processos separados) > concorrencia_com_escritor_externo 1215ms
+
+ Test Files  18 passed (18)
+      Tests  162 passed (162)
+   Start at  20:15:58
+   Duration  22.54s (transform 538ms, setup 0ms, collect 2.34s, tests 68.27s, environment 2ms, prepare 1.17s)
+
+
+[gates] todos os gates passaram.
