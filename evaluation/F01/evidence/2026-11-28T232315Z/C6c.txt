@@ -1,0 +1,8 @@
+$ publicar
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_cc08w4m2
+[{"id":"evt_cc08w4m2","status":"published"}]
+$ compra
+{"ticketId":"tkt_vcrset7f","code":"UOLPTCAF","status":"pending"}
+202
+23:25:18

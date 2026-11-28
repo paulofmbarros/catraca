@@ -1,0 +1,22 @@
+[down] processo 19650 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+node    24974 paulofmbarros   12u  IPv6 0xdc1384795207da99      0t0  TCP *:3999 (LISTEN)
+$ APP_PORT=3999 npm run up; echo exit=$?
+exit=1
+
+> catraca@0.1.0 up
+> node scripts/up.mjs
+
+[up] Porta 3999 em uso; defina APP_PORT
+$ ls .run/server.pid
+ls: .run/server.pid: No such file or directory
+rc=1
+$ pgrep -f src/server.ts
+pgrep rc=1
+$ npm run up normal
+[up] pronto (pid 26266).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+exit=0
+200

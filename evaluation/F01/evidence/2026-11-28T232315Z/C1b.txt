@@ -1,0 +1,18 @@
+$ curl / ->
+200
+$ curl /health ->
+{"status":"ok","gatewayMode":"simulated"}
+$ db users by role ->
+[{"role":"organizer","n":2},{"role":"participant","n":1}]
+$ partner events ->
+200
+$ npm run up (second)
+exit=0
+
+> catraca@0.1.0 up
+> node scripts/up.mjs
+
+[up] já em execução (pid 18317).
+[up] WEB http://localhost:3001  API http://localhost:3001
+$ pgrep server.ts
+18317 /opt/homebrew/Cellar/node/25.2.1/bin/node --import tsx src/server.ts

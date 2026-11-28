@@ -1,0 +1,22 @@
+$ npm run down; echo exit=$?
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] processo 18317 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+exit=0
+$ curl --max-time 3 /health
+000
+$ lsof -i :3001 -sTCP:LISTEN
+lsof_rc=1
+$ docker ps --filter name=catraca
+docker_rc=0
+$ npm run down (second)
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] nada em execução.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+exit=0

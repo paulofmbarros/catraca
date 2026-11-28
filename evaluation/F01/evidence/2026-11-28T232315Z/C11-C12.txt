@@ -1,0 +1,55 @@
+C11
+.gitignore:3:data/	data/catraca.db
+rc=0
+ls-files data .run:
+db files:
+rc=1
+chaves:
+docs/F01-harness-e-fundacao/contract.md:30:| C11 | Higiene do repositório (PRD Capabilities). `git check-ignore -v data/catraca.db` → ignorado (`.gitignore`); `git ls-files data .run` → vazio; `git ls-files \| grep -E '\.(db\|sqlite)(-wal\|-shm)?$'` → vazio; nenhuma chave real no repositório: `git grep -n -i -E 'sk_live\|BEGIN (RSA\|PRIVATE) KEY\|AKIA[0-9A-Z]{16}'` → vazio. |
+rc=0
+C12
+pid=26266
+após kill -9:
+000
+$ npm run up
+exit=0
+
+> catraca@0.1.0 up
+> node scripts/up.mjs
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+[up] pronto (pid 26338).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+$ npm run down
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] processo 26338 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+exit=0
+$ npm run up
+
+> catraca@0.1.0 up
+> node scripts/up.mjs
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+[up] pronto (pid 26379).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+exit=0
+200
+303303303
+$ npm run down (x2 final)
+[down] processo 26379 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+exit=0
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] nada em execução.
+[down] ok: nenhuma porta responde e nenhum container do projeto.

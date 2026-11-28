@@ -1,0 +1,154 @@
+$ npm run gates; echo exit=$?
+
+> catraca@0.1.0 gates
+> node scripts/gates.mjs
+
+
+[gates] typecheck: npx tsc --noEmit
+
+[gates] testes: npx vitest run
+
+ RUN  v2.1.9 /private/tmp/f01eval/clone.qrdg/c
+
+ ✓ tests/events/repository.test.ts (12 tests) 1201ms
+ ✓ tests/tickets/migration.test.ts (11 tests) 1216ms
+ ✓ tests/partner/http.test.ts (13 tests) 1488ms
+ ✓ tests/tickets/purchase.test.ts (14 tests) 1597ms
+ ✓ tests/dashboard/secao.test.ts (9 tests) 2132ms
+ ✓ tests/identity/guards.test.ts (13 tests) 1388ms
+ ✓ tests/dashboard/painel.test.ts (13 tests) 1414ms
+ ✓ tests/events/edit/http.test.ts (12 tests) 2779ms
+ ✓ tests/identity/http.test.ts (19 tests) 2998ms
+   ✓ cadastro > cadastro_concorrente_mesmo_email: um 303 e nove 409, uma conta 460ms
+ ✓ tests/events/validation.test.ts (13 tests) 7ms
+ ✓ tests/payments/gateway/worker.test.ts (7 tests) 868ms
+ ✓ tests/events/http.test.ts (16 tests) 4713ms
+   ✓ eventos via HTTP > http_origin_cruzada_403_nao_cria 858ms
+   ✓ eventos via HTTP > ids unicos sob concorrencia 629ms
+stderr | tests/cancelamento/http.test.ts > POST /organizer/events/:id/cancel > falha_interna_500
+[cancelamento] falha: SqliteError: falha
+    at Module.transicionarIngresso (/private/tmp/f01eval/clone.qrdg/c/src/tickets/transitions.ts:21:85)
+    at sqliteTransaction.<anonymous> (/private/tmp/f01eval/clone.qrdg/c/src/cancelamento/cancelar.ts:37:17)
+    at sqliteTransaction (/private/tmp/f01eval/clone.qrdg/c/node_modules/better-sqlite3/lib/methods/transaction.js:65:24)
+    at Module.cancelarEvento (/private/tmp/f01eval/clone.qrdg/c/src/cancelamento/cancelar.ts:45:13)
+    at /private/tmp/f01eval/clone.qrdg/c/src/cancelamento/routes.tsx:47:17
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at dispatch (file:///private/tmp/f01eval/clone.qrdg/c/node_modules/hono/dist/compose.js:35:11)
+    at exigirOrganizador (/private/tmp/f01eval/clone.qrdg/c/src/identity/guards.ts:43:3)
+    at dispatch (file:///private/tmp/f01eval/clone.qrdg/c/node_modules/hono/dist/compose.js:35:11)
+    at checarOrigem (/private/tmp/f01eval/clone.qrdg/c/src/identity/guards.ts:89:3) {
+  code: 'SQLITE_CONSTRAINT_TRIGGER'
+}
+
+ ✓ tests/cancelamento/http.test.ts (10 tests) 4406ms
+   ✓ POST /organizer/events/:id/cancel > campos_forjados_ignorados 1269ms
+   ✓ POST /organizer/events/:id/cancel > falha_interna_500 606ms
+   ✓ POST /organizer/events/:id/cancel > painel_apos_cancelamento 914ms
+stderr | tests/checkin/service.test.ts > validarCheckin > falha_de_gravacao_nunca_libera
+[checkin] falha ao registrar check-in: falha
+
+ ✓ tests/checkin/service.test.ts (10 tests) 3257ms
+   ✓ validarCheckin > codigo_inexistente_vazio_e_de_outro_evento 1037ms
+   ✓ validarCheckin > normaliza_antes_de_buscar 1023ms
+stderr | tests/checkin/http.test.ts > check-in via HTTP > post_falha_de_gravacao_500
+[checkin] falha ao registrar check-in: falha
+
+ ✓ tests/checkin/http.test.ts (11 tests) 4615ms
+   ✓ check-in via HTTP > post_origem_cruzada_403 1248ms
+   ✓ check-in via HTTP > post_falha_de_gravacao_500 1283ms
+ ✓ tests/payments/gateway/apply.test.ts (10 tests) 3461ms
+   ✓ aplicarPagamento > nao_vencido_nao_aplica 645ms
+   ✓ aplicarPagamento > nao_agendado_e_nao_vencido 584ms
+   ✓ aplicarPagamento > tardia_para_aprovado_e_recusado 1200ms
+ ✓ tests/payments/gateway/concurrency.test.ts (3 tests) 1041ms
+   ✓ concorrência > duas_conexoes_mesmo_pagamento 303ms
+   ✓ concorrência > disputa_com_cancelamento 445ms
+ ✓ tests/cancelamento/cancelar.test.ts (9 tests) 3629ms
+   ✓ cancelarEvento > cancela_e_transiciona_todos 1049ms
+   ✓ cancelarEvento > falha_no_meio_desfaz_tudo 1050ms
+   ✓ cancelarEvento > evento_passado_pode_cancelar 605ms
+ ✓ tests/cancelamento/concorrencia.test.ts (4 tests) 2733ms
+   ✓ concorrência e gateway > dois_cancelamentos_simultaneos 338ms
+   ✓ concorrência e gateway > compras_durante_o_cancelamento 1291ms
+   ✓ concorrência e gateway > gateway_aprova_antes_do_cancelamento 857ms
+ ✓ tests/vitrine/http.test.ts (20 tests) 7438ms
+   ✓ compra > compras_simultaneas_ultima_vaga 2017ms
+   ✓ meus ingressos > tickets_visitante_302_organizador_403 1213ms
+   ✓ meus ingressos > tickets_lista_status_ordem_e_reflete_o_banco 569ms
+   ✓ meus ingressos > tickets_so_do_participante_e_so_vitrine 572ms
+ ✓ tests/payments/gateway/migration.test.ts (5 tests) 1275ms
+   ✓ migração 0005 > colunas_novas_existem 641ms
+   ✓ migração 0005 > dominio_fechado 318ms
+ ✓ tests/events/sections.test.ts (5 tests) 48ms
+ ✓ tests/harness.test.ts (8 tests) 1424ms
+   ✓ migrações e seed > seed cria 2 organizadores e 1 participante e é idempotente 608ms
+   ✓ migrações e seed > senhas da seed ficam em hash e conferem 765ms
+ ✓ tests/tickets/transitions.test.ts (8 tests) 2082ms
+   ✓ transições (INV-2) > transicoes_permitidas_ok 346ms
+   ✓ transições (INV-2) > transicao_nao_encontrado 554ms
+   ✓ transições (INV-2) > marcar_checkin_so_confirmado_uma_vez 445ms
+ ✓ tests/identity/session.test.ts (9 tests) 2307ms
+   ✓ sessões > token_da_sessao_nao_fica_em_claro 313ms
+   ✓ sessões > logout_apaga_sessao 459ms
+   ✓ sessões > token desconhecido ou vazio é visitante 322ms
+   ✓ contas > cria participante com papel participant e e-mail único sem diferenciar caixa 649ms
+ ✓ tests/events/edit/atualizar.test.ts (8 tests) 1876ms
+   ✓ atualizarEvento > atualizar_abaixo_das_ocupadas_devolve_n e desfaz o resto (savepoint) 422ms
+   ✓ atualizarEvento > atualizar_lotacao_aninhada_vira_savepoint: rejeição depois da lotação também desfaz a lotação 353ms
+   ✓ atualizarEvento > atualizar_cancelado_recusa_sem_gravar 368ms
+ ✓ tests/tickets/seats.test.ts (8 tests) 1882ms
+   ✓ vagas e lotação (INV-1) > vagas_contam_pendente_e_confirmado_nao_recusado 497ms
+   ✓ vagas e lotação (INV-1) > alterar_lotacao_recusa_abaixo_das_ocupadas 310ms
+   ✓ vagas e lotação (INV-1) > alterar_lotacao_aceita_igual_e_maior 355ms
+ ✓ tests/tickets/repository.test.ts (5 tests) 1261ms
+   ✓ consultas > busca_por_id_e_pagamento 349ms
+   ✓ consultas > consulta_por_codigo_so_dentro_do_evento 343ms
+   ✓ consultas > contagem_por_status_tem_5_chaves 356ms
+ ✓ tests/payments/gateway/schedule.test.ts (5 tests) 1409ms
+   ✓ agendamento > agenda_por_final_do_cartao 459ms
+   ✓ agendamento > pendente_herdado_sem_f06 528ms
+ ✓ tests/payments/gateway/outcomes.test.ts (4 tests) 13ms
+ ✓ tests/identity/validation.test.ts (7 tests) 6ms
+ ✓ tests/vitrine/views.test.ts (4 tests) 8ms
+ ✓ tests/dashboard/consistencia.test.ts (1 test) 1414ms
+   ✓ consistência do painel > leitura_em_um_instante_nao_conta_ingresso_duas_vezes 1413ms
+ ✓ tests/partner/dto.test.ts (4 tests) 1075ms
+   ✓ dto > evento_tem_so_cinco_chaves 840ms
+ ✓ tests/checkin/corrida.test.ts (1 test) 302ms
+   ✓ corrida > corrida_com_estorno_reavalia 301ms
+ ✓ tests/partner/concurrency.test.ts (1 test) 202ms
+ ✓ tests/events/format.test.ts (2 tests) 3ms
+ ✓ tests/checkin/mensagens.test.ts (3 tests) 21ms
+ ✓ tests/events/edit/estado.test.ts (2 tests) 2ms
+ ✓ tests/tickets/code.test.ts (2 tests) 695ms
+   ✓ identificadores de ingresso > codigo_8_caracteres_a_z_0_9 655ms
+ ✓ tests/checkin/concorrencia.test.ts (2 tests) 2037ms
+   ✓ concorrencia > vinte_posts_simultaneos_um_liberado 1195ms
+   ✓ concorrencia > codigos_distintos_nao_se_bloqueiam 842ms
+ ✓ tests/events/edit/concorrencia.test.ts (2 tests) 6394ms
+   ✓ edição concorrente > concorrencia_edicao_x_compras_nunca_excede 6173ms
+ ✓ tests/payments/gateway/server.test.ts (3 tests) 8873ms
+   ✓ servidor com worker > servidor_resolve_compra_sozinho 1032ms
+   ✓ servidor com worker > servidor_reiniciado_retoma 4812ms
+   ✓ servidor com worker > sem_escala_em_producao 3028ms
+ ✓ tests/tickets/probe.test.ts (3 tests) 8742ms
+   ✓ sonda > probe_comprar_saida_e_sem_cartao 4158ms
+   ✓ sonda > probe_resultados_de_dominio 2398ms
+   ✓ sonda > probe_erro_de_uso_sai_com_1 2186ms
+ ✓ tests/tickets/concurrency.test.ts (7 tests) 27740ms
+   ✓ concorrência real (processos separados) > concorrencia_30_processos_lotacao_5 3103ms
+   ✓ concorrência real (processos separados) > concorrencia_ultima_vaga 1145ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_reducao_de_lotacao 10694ms
+   ✓ concorrência real (processos separados) > concorrencia_compra_x_cancelamento_simulado 8154ms
+   ✓ concorrência real (processos separados) > concorrencia_checkin_unico 825ms
+   ✓ concorrência real (processos separados) > concorrencia_disputa_de_transicao 2629ms
+   ✓ concorrência real (processos separados) > concorrencia_com_escritor_externo 1190ms
+
+ Test Files  45 passed (45)
+      Tests  338 passed (338)
+   Start at  00:24:24
+   Duration  31.31s (transform 892ms, setup 0ms, collect 6.99s, tests 123.47s, environment 5ms, prepare 4.44s)
+
+
+[gates] todos os gates passaram.
+exit=0

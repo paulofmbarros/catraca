@@ -1,0 +1,25 @@
+$ npm run up; echo exit=$?
+
+> catraca@0.1.0 up
+> node scripts/up.mjs
+
+[seed] migrações aplicadas: 0; contas criadas: 0
+[up] pronto (pid 18447).
+[up] WEB http://localhost:3001
+[up] API http://localhost:3001
+[up] seed carregada; credenciais no README.
+exit=0
+login A:
+303
+login B:
+303
+login participante:
+303
+login senha errada:
+401
+partner com chave:
+200
+partner sem chave:
+{"error":"unauthorized"} 401
+partner chave errada:
+{"error":"unauthorized"} 401
