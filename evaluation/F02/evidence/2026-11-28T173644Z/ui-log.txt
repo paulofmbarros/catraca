@@ -1,0 +1,9 @@
+visitor home: "Catraca\nEntrar\nCadastrar\nCatraca\n\nIngressos para eventos pequenos."
+after register URL http://localhost:3001/ text: "Catraca\nMeus ingressos\nAna UI\nSair\nCatraca\n\nIngressos para eventos pequenos."
+after logout URL http://localhost:3001/ text: "Catraca\nEntrar\nCadastrar\nCatraca\n\nIngressos para eventos pequenos."
+dup register text: "Catraca\nEntrar\nCadastrar\nCriar conta\nNome\nE-mail\n\nEste e-mail já está cadastrado\n\nSenha\n\nCadastrar"
+wrong login text: "Catraca\nEntrar\nCadastrar\nEntrar\n\nE-mail ou senha incorretos\n\nE-mail\nSenha\n\nEntrar"
+participant URL http://localhost:3001/ text: "Catraca\nMeus ingressos\nParticipante Seed\nSair\nCatraca\n\nIngressos para eventos pequenos."
+participant /organizer/events text: "Catraca\nMeus ingressos\nParticipante Seed\nSair\nAcesso restrito a organizadores"
+organizer URL http://localhost:3001/organizer text: "Catraca\nÁrea do organizador\nOrganizador A\nSair\nÁrea do organizador\n\nOlá, Organizador A.\n\nMeus eventos"
+visitor /organizer/events landed URL http://localhost:3001/login

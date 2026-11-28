@@ -1,0 +1,7 @@
+
+> catraca@0.1.0 down
+> node scripts/down.mjs
+
+[down] processo 53920 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+ports free

@@ -1,0 +1,3 @@
+GET /api/partner/events -> 404
+GET /api/partner/tickets/tkt_x -> 404
+POST /api/partner/events/evt_x/purchases -> 404

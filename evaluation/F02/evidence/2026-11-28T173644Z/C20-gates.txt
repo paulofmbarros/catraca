@@ -1,0 +1,26 @@
+
+> catraca@0.1.0 gates
+> node scripts/gates.mjs
+
+
+[gates] typecheck: npx tsc --noEmit
+
+[gates] testes: npx vitest run
+
+ RUN  v2.1.9 /Users/paulofmbarros/Documents/catraca-wt/F02-eval
+
+ ✓ tests/identity/validation.test.ts (7 tests) 2ms
+ ✓ tests/harness.test.ts (8 tests) 364ms
+ ✓ tests/identity/session.test.ts (9 tests) 836ms
+ ✓ tests/identity/guards.test.ts (13 tests) 1133ms
+ ✓ tests/identity/http.test.ts (19 tests) 2153ms
+   ✓ cadastro > cadastro_concorrente_mesmo_email: um 303 e nove 409, uma conta 386ms
+
+ Test Files  5 passed (5)
+      Tests  56 passed (56)
+   Start at  18:39:38
+   Duration  2.54s (transform 149ms, setup 0ms, collect 441ms, tests 4.49s, environment 0ms, prepare 321ms)
+
+
+[gates] todos os gates passaram.
+exit 0

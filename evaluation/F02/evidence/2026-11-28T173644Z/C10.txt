@@ -1,0 +1,15 @@
+role/organizer in register form:
+0
+$ curl -c j_x -X POST http://localhost:3001/register -d name=Eve&email=eve@example.com&password=senha-12345&role=organizer
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=_RJigkNitQYhaxV5eI_a5dYvkY3CQbwLxZhdgAUTg5Q; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---
+eve /organizer: 403

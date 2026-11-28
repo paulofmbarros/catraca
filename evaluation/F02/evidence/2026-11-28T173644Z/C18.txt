@@ -1,0 +1,32 @@
+$ curl -X POST http://localhost:3001/login -H Origin: http://evil.example -d email=participante@catraca.test&password=Participante-1
+HTTP/1.1 403 Forbidden
+content-type: text/html; charset=UTF-8
+Content-Length: 906
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Origem não permitida · Catraca</title><style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a}
+  header{display:flex;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid #ddd}
+  header .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+  header form{margin:0}
+  main{max-width:56rem;margin:1.5rem auto;padding:0 1.25rem}
+  label{display:block;margin:.75rem 0 .25rem}
+  input{padding:.4rem;width:20rem;max-width:100%}
+  .field-error{color:#b00020;margin:.25rem 0 0}
+  button{padding:.4rem .9rem;cursor:pointer}
+</style></head><body><header><a class="brand" href="/">Catraca</a><a href="/login">Entrar</a><a href="/register">Cadastrar</a></header><main><h1>Origem não permitida</h1></main></body></html>
+---
+$ curl -X POST http://localhost:3001/login -H Origin: http://localhost:3001 -d email=participante@catraca.test&password=Participante-1
+HTTP/1.1 303 See Other
+location: /
+set-cookie: catraca_session=_gMARm1boiYMQOq59qRJUnTBvEqNd5boqhBwaqGTgk0; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800
+content-type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 17:37:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+
+---

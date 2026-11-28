@@ -1,0 +1,7 @@
+register: 200
+login: 200
+<input id="name" name="name" type="text" value=""/>
+<input id="email" name="email" type="email" value=""/>
+<input id="password" name="password" type="password" value=""/>
+<input id="email" name="email" type="email" value=""/>
+<input id="password" name="password" type="password" value=""/>
