@@ -1,0 +1,31 @@
+== C16 id check
+[{"id":"evt_qn1wouv2","name":"C16 tarde 752210054","starts_at":"2027-01-07T22:07:00.000Z"},{"id":"evt_5zwyty57","name":"Novo 16597","starts_at":"2026-12-18T22:07:00.000Z"}]
+== C17
+302 http://localhost:3207/login
+302 http://localhost:3207/login
+[{"n":0}]
+302 http://localhost:3207/login
+ok 8
+302 http://localhost:3207/login
+== C18
+303
+303 http://localhost:3207/tickets
+http://localhost:3207/ esc=1 raw_i=0 raw_b=0
+http://localhost:3207/events/evt_ym3p3ox3 esc=2 raw_i=0 raw_b=0
+http://localhost:3207/tickets esc=1 raw_i=0 raw_b=0
+== C19
+[{"n":0}]
+[{"n":0}]
+0
+0
+0
+== C20
+visitor Entrar: 1
+visitor Cadastrar: 1
+visitor Sair: 0
+part Meus ingressos: 1
+part Participante Seed: 1
+part Sair: 1
+0
+HTTP/1.1 303 See Other
+location: /

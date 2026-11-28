@@ -1,0 +1,32 @@
+== C2
+Vagas disponíveis: 3
+{"resultado":"criado","ticketId":"tkt_x94gjsu6","code":"AWLXJV2R","status":"pending","ms":1}
+Vagas disponíveis: 2
+303 http://localhost:3207/tickets
+Vagas disponíveis: 1
+{"eventId":"evt_s6e5iaxb","capacity":3,"status":"published","ocupadas":2,"disponiveis":1}
+cache-control: no-store
+cache-control: no-store
+cache-control: no-store
+== C3
+302 http://localhost:3207/login
+[{"n":0}]
+302 http://localhost:3207/login
+name="cardNumber"
+== C4
+303 http://localhost:3207/tickets
+[{"id":"tkt_fpxq0g30","code":"TEWACA3E","status":"pending","checked_in":0,"price_paid_cents":10000,"channel":"vitrine","participant_id":"usr_part","buyer_email":"participante@catraca.test"}]
+[{"card_last4":"0001"}]
+{"eventId":"evt_3by3q826","capacity":2,"status":"published","ocupadas":1,"disponiveis":1}
+has Evento: C4 281005758
+has Status: pendente
+has Código: TEWACA3E
+(simulado, isolada)
+{"ok":true}
+Status: confirmado Código: TEWACA3E
+== C5
+303 http://localhost:3207/tickets 0.000891
+Status: pendente Código: M06C7QSQ
+Status: pendente Código: M06C7QSQ
+after 50s
+Status: pendente Código: M06C7QSQ

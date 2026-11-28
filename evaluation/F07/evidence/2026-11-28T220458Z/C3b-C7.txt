@@ -1,0 +1,33 @@
+== C3 status
+200
+== C6
+/private/tmp/claude-501/c6.sh: line 5: declare: -A: invalid option
+declare: usage: declare [-afFirtx] [-p] [name[=value] ...]
+{"ok":true}
+{"ok":true}
+{"ok":true}
+{"ok":true}
+{"ok":true}
+/private/tmp/claude-501/c6.sh: line 10: declare: -A: invalid option
+declare: usage: declare [-afFirtx] [-p] [name[=value] ...]
+C1 pendente ok
+C2 confirmado ok
+C3 recusado ok
+C4 cancelado ok
+C5 estornado ok
+order:
+Código: Y4DCI8TR Código: 11LIZ9JF Código: DIYSF341 Código: ZJPLS6B8 Código: 4WG52JGI 
+expected: Y4DCI8TR 11LIZ9JF DIYSF341 ZJPLS6B8 4WG52JGI
+ok 1
+Evento: C6b 1890026627 28/12/2026 19:06 Status: pendente Código: 868UJNPS
+== C7
+0
+Você ainda não comprou ingressos
+303 http://localhost:3207/tickets
+303 http://localhost:3207/tickets
+1
+0
+1
+0
+0
+0

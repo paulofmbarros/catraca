@@ -1,0 +1,37 @@
+== C11
+ok 1
+GET evt_sqndzjq3 f07e_P: 404 ind=2
+GET evt_sqndzjq3 null: 404 ind=2
+POST evt_sqndzjq3: Evento indisponível Evento indisponível 404 
+GET evt_04txik4r f07e_P: 404 ind=2
+GET evt_04txik4r null: 404 ind=2
+POST evt_04txik4r: Evento indisponível Evento indisponível 404 
+GET evt_zzzzzzzz f07e_P: 404 ind=2
+GET evt_zzzzzzzz null: 404 ind=2
+POST evt_zzzzzzzz: Evento indisponível Evento indisponível 404 
+1c4e0ad3b180212639c207595f8df840
+1c4e0ad3b180212639c207595f8df840
+f34c6177bb94711a01955cec9f960afe
+f34c6177bb94711a01955cec9f960afe
+cancelled body md5:
+1c4e0ad3b180212639c207595f8df840
+[{"n":0}]
+cardNumber cardNumber cardNumber 200 
+ok 1
+Evento indisponível Evento indisponível 404 
+[{"n":0}]
+Número de cartão inválido 422 
+== C12
+   5 303
+   7 409
+{"eventId":"evt_amgun5id","capacity":5,"status":"published","ocupadas":5,"disponiveis":0}
+[{"n":5}]
+   5 303
+   7 409
+{"eventId":"evt_odwv0rsa","capacity":5,"status":"published","ocupadas":5,"disponiveis":0}
+[{"n":5}]
+total Codigo across 12 jars (all events so far): 10
+303 http://localhost:3207/tickets
+303 http://localhost:3207/tickets
+{"ok":true}
+303 http://localhost:3207/tickets
