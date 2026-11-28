@@ -1,0 +1,6 @@
+delay 0.05: 189 202;211 404; sum=400 late=[{"n":0}] next=404
+delay 0.1: 192 202;208 404; sum=400 late=[{"n":0}] next=404
+delay 0.2: 385 202;15 404; sum=400 late=[{"n":0}] next=404
+delay 0.3: 373 202;27 404; sum=400 late=[{"n":0}] next=404
+delay 0.05: 74 202;326 404; sum=400 late=[{"n":0}] next=404
+delay 0.1: 239 202;161 404; sum=400 late=[{"n":0}] next=404

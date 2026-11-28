@@ -1,0 +1,60 @@
+== C8
+[{"n":0}]
+[{"buyerEmail":"a@example.com","cardNumber":"123"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":"400000000000000"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":"40000000000000031"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":"4000 0000 0000 0003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":"4000-0000-0000-0003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":"400000000000000a"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":""}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":4000000000000003}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":null}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"","cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"abc","cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@b","cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a b@c.com","cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":123,"cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{"buyerEmail":["a@b.com"],"cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{"cardNumber":"4000000000000003"}] 422 {"error":"invalid_request"}
+[{}] 422 {"error":"invalid_request"}
+[] 422 {"error":"invalid_request"}
+[{] 422 {"error":"invalid_request"}
+[null] 422 {"error":"invalid_request"}
+[[]] 422 {"error":"invalid_request"}
+["texto"] 422 {"error":"invalid_request"}
+[42] 422 {"error":"invalid_request"}
+[{"buyerEmail":"a@example.com","cardNumber":"4000000000000003","x":"yyy] 422 {"error":"invalid_request"}
+[{"n":0}]
+{"id":"evt_8b7ir1vq","name":"C8 223884026","startsAt":"2026-12-28T19:17:00-03:00","priceCents":1000,"availableSeats":3}
+== C9
+202
+202
+ok 1
+a
+422 {"error":"invalid_request"}
+b
+422 {"error":"invalid_request"}
+422 {"error":"invalid_request"}
+422 {"error":"invalid_request"}
+c
+404 {"error":"event_not_available"}
+404 {"error":"event_not_available"}
+404 {"error":"event_not_available"}
+404 {"error":"event_not_available"}
+d
+404 {"error":"event_not_available"}
+e
+404 {"error":"event_not_available"}
+f
+409 {"error":"sold_out"}
+[{"n":1}]
+[{"n":0}]
+[{"n":1}]
+== C10
+202 {"ticketId":"tkt_8x8mwbs2","code":"I3AHYNP4","status":"pending"}
+409 {"error":"sold_out"}
+409 {"error":"sold_out"}
+409 {"error":"sold_out"}
+[{"n":1}]
+{"id":"evt_v61bm346","name":"C10 1610632443","startsAt":"2026-12-28T19:17:00-03:00","priceCents":5000,"availableSeats":0}

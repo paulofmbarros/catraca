@@ -1,0 +1,10 @@
+before: 200 {"ticketId":"tkt_eeo4p7p4","code":"EFDX7FES","eventId":"evt_hum3ileh","status":"pending","checkedIn":false}
+[down] processo 71326 encerrado.
+[down] ok: nenhuma porta responde e nenhum container do projeto.
+[up] API http://localhost:3208
+[up] seed carregada; credenciais no README.
+after: 200 {"ticketId":"tkt_eeo4p7p4","code":"EFDX7FES","eventId":"evt_hum3ileh","status":"pending","checkedIn":false}
+{"id":"evt_hum3ileh","name":"C4 116595961","startsAt":"2026-12-28T19:17:00-03:00","priceCents":10000,"availableSeats":0}
+compra no evento de C4 (cheio, 3 compras): 409 {"error":"sold_out"}
+compra em evento novo: 202 {"ticketId":"tkt_n9av5jvv","code":"M3155AP2","status":"pending"}
+{"status":"ok","gatewayMode":"simulated"} 200

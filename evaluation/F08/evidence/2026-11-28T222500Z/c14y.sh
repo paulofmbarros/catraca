@@ -1,0 +1,2 @@
+source /tmp/ev8/h.sh
+for d in 0.05 0.1 0.2 0.3 0.05 0.1; do E=$(evento "C14y" 1000 "10"); rajada $E 400 > /tmp/ev8/ry & sleep $d; dbx "UPDATE events SET status='cancelled', cancelled_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?" $E >/dev/null; wait; echo "delay $d: $(tr '\n' ';' < /tmp/ev8/ry) sum=$(awk '{s+=$1}END{print s}' /tmp/ev8/ry) late=$(db "SELECT count(*) n FROM tickets t JOIN events e ON e.id=t.event_id WHERE e.id=? AND t.created_at > e.cancelled_at" $E) next=$(st "$(POST $E "$OK")")"; done

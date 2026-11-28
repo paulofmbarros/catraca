@@ -1,0 +1,2 @@
+C11 events: occ(pending/confirmed), tickets n, distinct codes, capacity, occ<=cap
+[{"id":"evt_ju1fznuy","cap":5,"occ":5,"n":5,"d":5,"ok":1},{"id":"evt_3djvnkxl","cap":5,"occ":5,"n":5,"d":5,"ok":1},{"id":"evt_s4nt1f08","cap":1,"occ":1,"n":1,"d":1,"ok":1},{"id":"evt_rm95k7yh","cap":7,"occ":7,"n":7,"d":7,"ok":1},{"id":"evt_rlffvcxg","cap":10,"occ":6,"n":6,"d":6,"ok":1},{"id":"evt_hoctkluy","cap":5,"occ":5,"n":5,"d":5,"ok":1},{"id":"evt_7l4wpvlw","cap":5,"occ":5,"n":5,"d":5,"ok":1}]
