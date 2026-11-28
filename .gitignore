@@ -4,3 +4,6 @@ data/
 .run/
 *.log
 .DS_Store
+
+# Perfis de navegador gerados por avaliadores nunca entram no repositório
+evaluation/**/.profile/
