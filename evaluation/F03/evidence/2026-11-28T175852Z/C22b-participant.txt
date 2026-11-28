@@ -1,0 +1,15 @@
+## C22/C23 re-run (earlier C22-C27.txt participant lines INVALID: evaluator's zsh helper sent no cookie; visitor lines there were valid). Fixed helper; visitor + participant.
+N0=[{"n":43}]
+visitor GET http://localhost:3103/organizer/events -> 302 http://localhost:3103/login leak=0 msg=
+visitor GET http://localhost:3103/organizer/events/new -> 302 http://localhost:3103/login leak=0 msg=
+visitor GET http://localhost:3103/organizer/events/evt_5mrp2fae -> 302 http://localhost:3103/login leak=0 msg=
+visitor POST http://localhost:3103/organizer/events -> 302 http://localhost:3103/login leak=0 msg=
+visitor POST http://localhost:3103/organizer/events/evt_5mrp2fae/publish -> 302 http://localhost:3103/login leak=0 msg=
+participante GET http://localhost:3103/organizer/events -> 403  leak=0 msg=Acesso restrito a organizadores
+participante GET http://localhost:3103/organizer/events/new -> 403  leak=0 msg=Acesso restrito a organizadores
+participante GET http://localhost:3103/organizer/events/evt_5mrp2fae -> 403  leak=0 msg=Acesso restrito a organizadores
+participante POST http://localhost:3103/organizer/events -> 403  leak=0 msg=Acesso restrito a organizadores
+participante POST http://localhost:3103/organizer/events/evt_5mrp2fae/publish -> 403  leak=0 msg=Acesso restrito a organizadores
+[{"n":43}]
+[{"status":"published"}]
+A back: 200 Jazz no Porão 18311;Lotação: 2;Preço: R$ 100,00;

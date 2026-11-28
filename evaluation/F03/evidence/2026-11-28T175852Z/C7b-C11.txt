@@ -1,0 +1,24 @@
+## C7 re-run of the DB assertion with a name used only by rejected requests (contract text reuses 'Lot Teste' for the accepted capacity=1 request too, so a literal count would be 1)
+HTTP/1.1 422 Unprocessable Entity
+HTTP/1.1 422 Unprocessable Entity
+HTTP/1.1 422 Unprocessable Entity
+HTTP/1.1 422 Unprocessable Entity
+HTTP/1.1 422 Unprocessable Entity
+[{"n":0}]
+## C10
+HTTP/1.1 303 See Other
+HTTP/1.1 422 Unprocessable Entity
+O nome deve ter no máximo 120 caracteres
+0
+HTTP/1.1 303 See Other
+HTTP/1.1 422 Unprocessable Entity
+O local deve ter no máximo 200 caracteres
+[{"name":"Com Espaços"}]
+## C11
+datetime="2099-01-15T21:00:00-03:00"
+15/01/2099 21:00
+[{"starts_at":"2099-01-16T00:00:00.000Z"}]
+Fuso2 id=evt_ahrt2fx7
+14/01/2099 21:30
+2099-02-30T10:00: HTTP/1.1 422 Unprocessable Entity 1
+texto: HTTP/1.1 422 Unprocessable Entity 1

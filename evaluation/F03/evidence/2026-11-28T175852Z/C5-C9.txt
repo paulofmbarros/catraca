@@ -1,0 +1,41 @@
+## C5
+N0=[{"n":1}]
+HTTP/1.1 422 Unprocessable Entity
+0
+A data de início precisa estar no futuro
+Evento Passado
+Local X
+[{"n":1}]
+0
+## C6
+HTTP/1.1 422 Unprocessable Entity
+A data de início precisa estar no futuro
+HTTP/1.1 303 See Other
+## C7
+cap=0: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+cap=-3: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+cap=1,5: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+cap=1.5: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+cap=abc: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+cap=1: HTTP/1.1 303 See Other
+Lotação: 1
+[{"n":0}]
+(contract C7 asks count of name='Lot Teste' to be 0 -- but the accepted capacity=1 create uses same name; count of rejected ones:)
+[{"capacity":1,"n":1}]
+## C8
+price=0: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+price=0,00: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+price=-10: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+price=abc: HTTP/1.1 422 Unprocessable Entity loc=0 msg=1
+price=100,999: HTTP/1.1 422 Unprocessable Entity msg=1 loc=0
+price=100: HTTP/1.1 303 See Other -> Preço: R$ 100,00; id=evt_8s9vtkwy
+price=100.50: HTTP/1.1 303 See Other -> Preço: R$ 100,50; id=evt_gmgr605m
+price=19,99: HTTP/1.1 303 See Other -> Preço: R$ 19,99; id=evt_77qbeg09
+[{"price_cents":1999}]
+price=0,01: HTTP/1.1 303 See Other -> Preço: R$ 0,01; id=evt_9ovicp4m
+## C9
+HTTP/1.1 422 Unprocessable Entity
+       5
+spaces: HTTP/1.1 422 Unprocessable Entity 1
+[{"n":7}]
+[{"n":7}]

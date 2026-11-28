@@ -1,0 +1,36 @@
+## C12 (E1=evt_5mrp2fae draft: Jazz no Porão 18311)
+0
+404 Not Found
+404
+## prep E2,E3,E4
+E2=evt_3p7ntoo9 E3=evt_enw3a9r4 E4=evt_9gsjf7ti
+## C13 HTTP
+HTTP/1.1 303 See Other
+location: /organizer/events/evt_3p7ntoo9
+Publicado
+Publicar count: 0
+[{"status":"published","p":1}]
+## C14 (branch isolada)
+partner api with key: 404
+partner api no key: 401
+## C15
+[{"status":"published","published_at":"2026-11-28T17:59:26.939Z"}]
+409
+Evento já publicado
+Publicado
+[{"status":"published","published_at":"2026-11-28T17:59:26.939Z"}]
+IDENTICAL
+## C16
+E5=evt_g4512fzz
+   1 303
+   9 409
+[{"status":"published","p":1}]
+Publicado
+round2 evt_gsp96wsl
+   1 303
+   9 409
+[{"status":"published"}]
+round3 evt_99l3icqu
+   1 303
+   9 409
+[{"status":"published"}]
