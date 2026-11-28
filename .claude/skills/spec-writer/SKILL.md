@@ -10,11 +10,12 @@ Generate implementation-ready technical specifications based on the project's PR
 - **Single-feature mode (default):** operates on one feature at a time, identified by its PRD feature ID (F01, F02...), with an interactive interview (Steps 1–6 below).
 - **Batch mode:** operates on multiple features from the same wave in parallel, auto-accepting all interview recommendations. Activated automatically when the input contains multiple IDs, a wave reference, or a mix. See the **Batch Mode** section near the end of this file.
 
-**Output:** TWO files are required:
-1. `spec.md` - Technical specification (7 sections)
+**Output:** THREE files are required (project override):
+1. `spec.md` - Technical specification (7 sections + Section 8)
 2. `plan.md` - Implementation plan (phases and steps)
+3. `contract.md` - the agreement between implementer and evaluator (see **Contract** below)
 
-**Output location:** `docs/<feature-id>-<kebab-name>/spec.md` and `docs/<feature-id>-<kebab-name>/plan.md`
+**Output location:** `docs/<feature-id>-<kebab-name>/spec.md`, `plan.md` and `contract.md`
 - The `<kebab-name>` is derived from the feature's name in the PRD Section 6 (lowercase, spaces → hyphens, special characters removed). Example: `F03. Video Upload` → `docs/F03-video-upload/`.
 
 ---
@@ -195,6 +196,26 @@ Add an 8th section to spec.md, `## 8. Traceability and Invariants`, with:
 
 The Testing Strategy section must include, for every `[Rnn]` and `[INV-x]` above, a **black-box acceptance test** specified only in terms of HTTP requests/responses or UI actions and visible text. These are the tests the independent evaluator (`evaluate-feature`) will run; the implementer's own unit tests are additional, never a substitute.
 
+**4.1c: Generate CONTRACT (project override)** — `contract.md`, written BEFORE implementation:
+
+```
+# Contract: F<ID> <name>
+## Prerequisites
+- environment: how to bring the app up from clean (the project's up command), base URLs, ports, seed accounts/keys (from README), tools needed (curl, node, browser)
+## Items
+| Item | How to verify (command or observable effect, with exact expected result) |
+| C1 | `curl -s -H "X-Api-Key: $KEY" $API/api/partner/events` -> 200, array excludes drafts |
+| C2 | UI: as organizer open /... , fill ..., see text `...` |
+## Criteria mapping
+| PRD criterion (verbatim id/text, incl. [Rnn] and [Fa->Fb]) | Item(s) |
+```
+Rules:
+- Every acceptance criterion of this feature in the PRD maps to >=1 item. Unmapped criterion = invalid contract.
+- Every cross-feature criterion (`[Fa->Fb]`) where this feature is provider or consumer is either mapped here or explicitly marked `covered by F<other>`; across all contracts each cross-feature criterion must be covered by at least one (the orchestrator checks the union).
+- Items are black-box: commands, HTTP calls, UI actions, timing windows, concurrency bursts. Exact expected status codes, bodies, messages (verbatim from the brief). No item may require reading source.
+- Include adversarial items for rule interactions (ordering, boundaries, late events), not only the happy path.
+- Items that need waiting (gateway 30-40s, cancel 10s) state the exact waits.
+
 **4.2: Generate PLAN**:
 - Prerequisites section
 - Phases with numbered steps (1-3 sentences each, high-level)
@@ -217,6 +238,7 @@ SPEC document:
 - [ ] PRD blocks mapped correctly per the PRD → SPEC table
 - [ ] Consumes/Provides from PRD are reflected in Scope or API Contracts
 - [ ] Cross-Feature Integration criteria from PRD Section 9 that reference this feature appear as integration tests
+- [ ] contract.md present; every PRD criterion of this feature mapped to >=1 item; items are black-box with exact expected results
 - [ ] Section 8 present; every touched `[Rnn]`/`[INV-x]` has a black-box test (HTTP/UI only)
 - [ ] No consumed invariant is re-implemented; owner contract is cited by name
 
@@ -225,7 +247,7 @@ PLAN document:
 - [ ] Format: **N. Component** - High-level paragraph (1-3 sentences)
 - [ ] Steps describe WHAT, not HOW (spec has details)
 
-**Save both files to `docs/<feature-id>-<kebab-name>/spec.md` and `docs/<feature-id>-<kebab-name>/plan.md`.** Create the folder if it doesn't exist. Verify both files with the Read tool.
+**Save the three files to `docs/<feature-id>-<kebab-name>/spec.md`, `plan.md` and `contract.md`.** Create the folder if it doesn't exist. Verify both files with the Read tool.
 
 ### Step 6: Output Result
 

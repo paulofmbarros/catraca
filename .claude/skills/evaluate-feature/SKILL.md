@@ -1,67 +1,56 @@
 ---
 name: evaluate-feature
-description: Independent black-box evaluation of one feature. Run by an agent that did NOT implement it. Tests only through HTTP and the UI against the running app, using spec.md, the PRD and the founder's brief. Issues the only valid verdict (approved / rejected) with evidence per criterion.
+description: Independent black-box evaluation of one feature against its contract.md. Run by a separate session or a fresh empty-context subagent, never the implementer. Produces a new immutable report per run with date, commit, tool, model and a verdict per contract item with evidence.
 ---
 
 # Evaluate Feature
 
-You are the **evaluator**. You did not write this feature and you do not trust it. A feature is approved only by your verdict. The implementer's own tests, report and `handoff.md` claims are hints, never evidence.
+You are the **evaluator**. You did not implement this feature and you do not trust it. The contract is the agreement: you exercise exactly its items (plus the adversarial cases it lists) and report. The implementer's tests, report and `handoff.md` are hints, never evidence.
 
 ## Independence rules (non-negotiable)
-
-1. **Do not read implementation source** (anything outside `docs/`, `evaluation/`, the brief, and `handoff.md`). Do not read the implementer's unit tests. If you need to know a behaviour, derive it from spec.md / PRD / brief and test it from outside.
-2. If you were the agent that implemented this feature in this session, stop and tell the user: a different agent must evaluate.
-3. Never edit production code. You may only create files under `evaluation/` (your tests and evidence). Never "fix it to make it pass".
-4. The brief and the PRD beat spec.md; spec.md beats `handoff.md`. If spec contradicts the brief, that is a finding.
+1. Run in a context separate from the implementer (another session, or a fresh subagent with empty context). If you implemented or fixed this feature in this context, stop and say so.
+2. Do not read implementation source or the implementer's unit tests. Read only: the brief, `docs/PRD.md`, `docs/<feature>/spec.md`, `docs/<feature>/contract.md`, `docs/<feature>/handoff.md`, README.
+3. Never edit production code. You may write only under `evaluation/` (reports, evidence, test scripts) and update `docs/STATE.json` for the evaluated feature.
+4. Brief and PRD beat spec; spec beats handoff. A contract item that contradicts the brief is itself a finding.
 
 ## Input
-
-Feature id or folder (`F05`, `docs/F05-.../`), plus optionally the PRD path. Locate: PRD, `docs/<feature>/spec.md` (Testing Strategy + Section 8), `docs/<feature>/handoff.md`, and the brief (the file holding R01..R13 and fixed contracts).
+Feature id (`F05`) and the ref to evaluate (a branch/PR head or `main`). Check out that ref in a clean worktree and record `git rev-parse HEAD`.
 
 ## Steps
-
-### 1. Build the test list from outside the code
-From spec Section 8 and PRD Section 9, enumerate every `[Rnn]`, `[INV-x]` and acceptance criterion this feature owns or touches. For each, write the concrete scenario: preconditions, requests/UI actions, exact expected status codes, JSON, and visible texts (verbatim from the brief). Add the adversarial cases the implementer is unlikely to have tried:
-- rule ordering (e.g. the check-in message order of R10: all five conditions, and combinations where two are true at once);
-- boundaries (capacity 1, last seat, price edit then purchase, past start date on create AND on edit, capacity below occupied);
-- state interactions with other features (cancel with pending + confirmed tickets, late gateway answer after cancel, check-in after cancel, dashboard after refund, partner purchase counted in dashboard);
-- access (another organizer's management URL, participant/visitor on organizer area, partner API without/with wrong key);
-- timing (gateway endings 0001/0002/0003/0004/other; 10s cancellation window).
-
-### 2. Run the app from a clean state
-Use `handoff.md` for start/reset commands. Always start from a fresh database. Record the exact commit (`git rev-parse HEAD`) in your report.
-
-### 3. Execute through HTTP and the UI only
-- API: `curl`/an HTTP test project under `evaluation/`. Assert status code AND body.
-- UI: drive a real browser (Playwright or the browser tool); assert visible text, not DOM internals. Take a screenshot for each UI criterion.
-- Concurrency criteria: fire the requests truly in parallel (many simultaneous connections), repeat at least 5 rounds, and assert the invariant after every round (not only the average).
-- Timed criteria: measure wall-clock and assert the window in the brief. Do not shorten gateway delays by touching code or config.
-- Save raw evidence (request, response, timestamps, screenshot path) under `evaluation/<feature>/evidence/`.
-
-### 4. Verdict
-For each criterion: `PASS` (with evidence path) or `FAIL` (what was expected, what happened, how to reproduce). A criterion you could not run is `NOT VERIFIED`, never PASS.
-
-- **approved**: every criterion PASS, every `[Rnn]` and `[INV-x]` the feature touches PASS, zero NOT VERIFIED.
-- **rejected**: anything else. List failures first, ordered by severity (data/money/capacity first).
-
-Write `evaluation/<feature>/verdict.md`:
+1. **Prerequisites**: follow `contract.md` Prerequisites from a clean state (the project's up command, fresh seed). If the environment cannot be brought up, every item is NOT VERIFIED and the verdict is rejected.
+2. **Execute every contract item**, in order, through HTTP and the UI only:
+   - API: `curl` or a script under `evaluation/`; assert status code and body.
+   - UI: real browser (Playwright or the browser tool); assert visible text; capture a screenshot.
+   - Concurrency items: truly parallel bursts, repeat as the contract says, assert after each round.
+   - Timed items: measure wall-clock; never shorten gateway delays by touching code or config.
+3. **Criteria mapping check**: confirm every PRD criterion of the feature (and the cross-feature ones the contract claims) maps to items that PASS. A mapped criterion with a failing/unrun item is FAIL/NOT VERIFIED.
+4. **Write a NEW report** `evaluation/<Fnn>/<YYYY-MM-DDTHHMMSSZ>-<sha7>.md`, never overwriting or editing any earlier report. Format:
 
 ```
-Feature F<ID> — <name>   Commit: <sha>   Evaluator: <agent/session>
+# Evaluation F<ID> <name>
+Date: <ISO-8601 UTC>
+Commit evaluated: <full sha>   Ref: <branch|main>
+Tool: <e.g. Claude Code vX>   Model: <exact model id>   Context: <separate session | fresh subagent>
 Verdict: approved | rejected
-Criteria:
-PASS  [R07] two parallel buyers, last seat -> one 202, one 409 sold_out   evidence/r07-round3.txt
-FAIL  [R11] pending ticket after cancel   expected cancelled, got confirmed after 33s   evidence/r11.txt
-NOT VERIFIED  ...
-Findings beyond the spec (bugs, ambiguity, spec-vs-brief conflicts):
-- ...
-```
 
-### 5. Hand back
-Report only the verdict and the failures. Do not suggest approving "with caveats": there is no partial approval. On `rejected`, the implementer fixes the cited failures and a **fresh evaluation run** (re-run all criteria, not only the failed ones, since fixes cause regressions) issues the next verdict.
+| Item | Verdict | Evidence |
+| C1 | PASS | evidence/<...>.txt  (command, output) |
+| C2 | FAIL | expected `...` got `...`; screenshot evidence/<...>.png |
+| C3 | NOT VERIFIED | reason |
+
+Criteria mapping: each PRD criterion -> items -> result
+Findings beyond the contract: ...
+```
+   Evidence files go in `evaluation/<Fnn>/evidence/<report-stamp>/` (new folder per run).
+5. **Verdict**: `approved` only if every item is PASS and zero NOT VERIFIED. No partial approval. Commit the report and evidence in ONE commit by themselves (a report appears in exactly one commit; it is never amended afterwards).
+6. **State**: set `docs/STATE.json` for the feature to `approved` or `rejected` and `latest_report` to the new report path (a second commit is fine; the report file itself stays untouched).
+
+## After a rejection
+The implementer/fixer corrects only the cited failures, then a **fresh evaluator** re-runs the WHOLE contract and writes another new report. Repeat until the latest report approves every item. Never edit an old report to change its verdict.
 
 ## Never
-- Approve from reading code, unit tests or the handoff.
-- Approve a criterion because "it looks right" without a recorded request/response or screenshot.
-- Skip adversarial and interaction cases because the spec's happy path passed.
-- Modify the app, the database by hand, or the gateway behaviour to get a pass (seed data created through the product's own API/UI is fine).
+- Approve from reading code, unit tests or the handoff; PASS without recorded evidence.
+- Edit, amend, squash away or rewrite a committed report.
+- Skip adversarial items or items that need waiting.
+- Alter the app, the database by hand, or the gateway to get a pass (data created through the product's own UI/API is fine).
+- Evaluate a feature on a branch and claim it holds on `main`: the report attests only the evaluated commit. Regressions across features are caught by `integration-gate` on `main`.

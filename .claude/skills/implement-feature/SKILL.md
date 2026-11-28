@@ -26,7 +26,9 @@ The skill only needs to locate two files and one reference source:
 
 ## OUTPUT
 
-- **Commits**: one per phase of `plan.md`, on the current branch (no branch creation, no branch switching).
+- **Commits**: one per phase of `plan.md`, on the feature branch `feat/<Fnn>-<name>` (project override: create/use this branch, preferably inside a git worktree `../catraca-wt/<Fnn>`; never commit to `main` directly). Commit after EACH phase as soon as validation passes (never batch) — commit timestamps are evidence for the parallel-wave proof.
+- **Pull request**: after the last phase, push the branch and open a PR to `main` (`gh pr create`), body listing the feature id, the contract path, and `ready for evaluation`. Never merge your own PR before the evaluator approved it at the PR head commit.
+- **State file**: update `docs/STATE.json` for this feature to `status: "ready_for_evaluation"` (see run-wave skill for the format).
 - **Handoff file** `docs/<feature-folder>/handoff.md`: what was built, how to start the app and reset state, base URL/port, seed accounts and keys, which invariant owners it implemented or reused (by name), and known gaps. No claims of correctness. The evaluator reads this plus spec.md and the PRD, not the source.
 - **Chat report** at the end: the feature's acceptance-criteria checklist marked as `self-check: pass / fail / no test` (never an approval), plus sections for Deviations, Soft-fails, Pre-existing failures, Overrides applied, Overrides ignored, and Phase status.
 
@@ -46,7 +48,7 @@ Parse the entire input as free-form. Extract:
 
 If resolution fails:
 
-- No `spec.md` or `plan.md` in the resolved folder → abort: "spec.md/plan.md missing in `<folder>`."
+- No `spec.md`, `plan.md` or `contract.md` in the resolved folder → abort: "spec.md/plan.md/contract.md missing in `<folder>`."
 - No PRD found → abort: "No PRD found. Pass the path explicitly."
 - Multiple plausible PRDs → abort and list candidates.
 - Ambiguous feature reference (multiple folders match) → abort and list candidates.
@@ -247,6 +249,7 @@ If aborted, the report still lists whatever committed phases achieved and clearl
 **Always:**
 - Require `spec.md` + `plan.md` in the target folder; abort without them.
 - Locate AC and dependency content in the PRD semantically, never by fixed section number.
+- Read `contract.md` before coding and make every item pass locally yourself before handoff (your own check, not approval).
 - Commit 1 per phase (default), staging only the files that phase touched.
 - Match the project's recent commit-message style.
 - Adapt to minor spec/code divergences; log every adaptation under `Deviations`.
@@ -264,7 +267,7 @@ If aborted, the report still lists whatever committed phases achieved and clearl
 - Claim the run is `success` when Step 6 found regressions, missing-from-spec items, or unresolved failures — even if every phase individually committed clean.
 - Skip the AC report or its traceability (immutable core).
 - Skip Step 6 (Final Verification).
-- Create or switch branches.
+- Commit to `main` or touch another feature's branch (project override).
 - Abort on name/path/type cosmetic divergences.
 - Abort on external dependency missing for a test — soft-fail the test, keep implementing.
 - Use `git add -A` or `git add .`.

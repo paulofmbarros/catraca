@@ -31,6 +31,15 @@ When `BRIEF_PATH` is given, or the description already contains numbered rules (
 - The PRD may be written in the brief's language (Portuguese) when the brief is in Portuguese; keep UI strings exactly as given.
 - Add the **Shared Invariants** block described below.
 
+### Hard requirements for this project's PRD (validation FAILS if any is unmet)
+- At least **5 features**, each with an ID (F01...).
+- Every feature declares **Provides** and **Consumes** (when it has functional dependencies).
+- Section 8 has the dependency table, **Execution Waves** with at least one wave of **2+ features**, Mermaid graph.
+- **For every dependency edge** of the graph there is at least one Cross-Feature Integration criterion proving that what the provider provides arrives and works in the consumer (tag it `[F02->F05]`). Derive criteria from the Dependencies column, not only from Consumes.
+- Every rule R01..R13 is cited (as `[Rnn]`) in at least one acceptance criterion.
+- Section 7 (Out of Scope) present.
+- Foundation features (harness/environment, database, auth/session) sit in Wave 1 and run sequentially; plan the parallel wave among independent domain features (e.g. event management vs. partner API vs. check-in) so they can be built on separate branches at once. State in the PRD which wave is intended to run in parallel and why those features touch disjoint files.
+
 ---
 
 ## WORK PROCESS (5 PHASES)
@@ -335,6 +344,8 @@ Integration contracts:
 Brief traceability (Brief Mode only):
 - [ ] Every rule ID of the brief appears in a feature's Capabilities and in at least one `[Rnn]`-tagged criterion (print the coverage table)
 - [ ] Every fixed contract (paths, codes, messages, status values) is copied verbatim
+- [ ] >=5 features; >=1 wave with 2+ features; Out of Scope present
+- [ ] Every dependency edge has a `[Fa->Fb]` cross-feature criterion; every R01..R13 appears in a criterion (print both coverage tables)
 - [ ] Every Shared Invariant has exactly one owner and at least one `[INV-x]` integration criterion
 - [ ] No feature re-defines a rule owned by another feature
 
