@@ -39,3 +39,8 @@ INV-1 vagas/reserva atômica, INV-2 transições de status, INV-3 preço pago: F
 - `evaluation/` pertence aos avaliadores; relatórios commitados nunca são alterados.
 - Uma branch e um worktree por feature; PR para `main`; nunca commitar direto na `main` em feature.
 - Nenhuma chave real, segredo ou banco versionado.
+
+## Módulo de eventos (F03: importe, nunca reimplemente)
+`src/events/`: `model.ts` (tipo `Evento`, `STATUS_EVENTO`, `rotuloStatus`); `vendavel.ts` (**INV-5**: `eventoVendavel(evento)` e `listarEventosVendaveis(db)`, única definição de "à venda"; F04 carrega o evento na própria transação e aplica o predicado); `repository.ts` (`buscarEventoPorId(db, id)` qualquer status e nunca decide acesso, `listarEventosDoOrganizador(db, organizerId)`, `criarEvento`, `publicarEvento`); `validation.ts` (`validarCamposEvento`, R01, para F05 reutilizar; F05 não reescreve R01); `format.ts` (`formatarReais`, `formatarDataHora`, `formatarInicioIso` para a API de F08, `paraCampoDataHora`). Identificadores em ASCII sem acento (`eventoVendavel`, não `eventoVendável`). Status no banco: `draft`, `published`, `cancelled`; F11 grava `cancelled` + `cancelled_at` com `UPDATE ... WHERE status = 'published'` (o gatilho recusa o resto).
+
+**Seções da página de gestão (F05, F09, F10, F11):** crie `src/<sua-pasta>/<nome>.secao.tsx` exportando `secao = { id, ordem, renderizar({ c, db, user, evento }) }` (JSX ou `null`). Ordem sugerida: Painel 10, Edição 20, Check-in 30, Cancelamento 90. O registro descobre o arquivo sozinho (carga única por processo; reinicie o servidor). Não edite `src/events/*`. As rotas POST da sua feature entram em `src/routes/index.ts`. Veja `tests/events/fixtures/*.secao.tsx`.
