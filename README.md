@@ -60,7 +60,22 @@ Gateway simulado (modo padrão), pelo final do cartão de 16 dígitos (ex.: `400
 | Estado do projeto | `docs/STATE.json` |
 | Entrada dos agentes | [`AGENTS.md`](AGENTS.md) (o `CLAUDE.md` aponta para ele) |
 | Skills do fluxo | `.claude/skills/` |
-| PRs da wave paralela (Wave 5: F05 a F10) | _a preencher pelo `run-wave`_ |
+| PRs da wave paralela (Wave 5: F05 a F10) | [tabela de PRs da Wave 5](#prs-da-wave-5) |
+
+## PRs da Wave 5
+
+Seis implementadores rodaram em paralelo, cada um em seu worktree e sua branch (`../catraca-wt/<Fnn>`), com PR para a `main`. Horários dos commits de implementação de cada PR (fuso +01:00, em 2026-11-28; sem contar os commits de merge posteriores):
+
+| Feature | PR | Branch | Primeiro commit | Último commit | PR de avaliação aprovada |
+|---|---|---|---|---|---|
+| F05 | #13 | `feat/F05-edicao-de-evento` | 22:48:09 (`8539bf8`) | 22:51:42 (`e3c86da`) | #19 |
+| F06 | #14 | `feat/F06-gateway-simulado-e-worker` | 22:48:49 (`c67ff80`) | 22:53:27 (`1c12b85`) | #20 |
+| F07 | #10 | `feat/F07-vitrine-e-meus-ingressos` | 22:48:05 (`3790a83`) | 22:49:15 (`029b896`) | #16 |
+| F08 | #9 | `feat/F08-api-de-parceiros` | 22:50:12 (`762ad64`) | 22:50:52 (`310f5e7`) | #21 (o #15 rejeitou `310f5e7`) |
+| F09 | #12 | `feat/F09-check-in` | 22:48:07 (`fd42ce0`) | 22:51:15 (`064d6f3`) | #17 |
+| F10 | #11 | `feat/F10-painel-do-evento` | 22:48:22 (`680032f`) | 22:49:27 (`8ad9898`) | #18 |
+
+**Limite da prova de paralelismo:** os seis foram disparados na mesma mensagem e F05, F06 e F09 se sobrepõem a todos os outros. Mas o primeiro commit do F08 (22:50:12) veio depois do último commit do F07 (22:49:15) e do F10 (22:49:27), então pelos commits o F08 não se sobrepõe a esses dois. A sobreposição estrita de todos contra todos não está provada.
 
 ## API de parceiros (F08)
 
@@ -88,5 +103,4 @@ _Esta seção é preenchida conforme as features entram. Estado atual:_
 - **Como a resposta assíncrona do gateway foi implementada (F06, INV-8):** a compra (F04) responde sem esperar e deixa o ingresso `pending` com uma linha em `payments`. Um worker em processo (`src/payments/gateway/`, ciclo a cada 250 ms, ciclo imediato ao subir) agenda por varredura cada pagamento sem vencimento gravando `due_at = created_at + atraso` e `outcome` no SQLite (atraso sorteado na banda do final do cartão: curta 2,0 a 4,5 s, longa 30,5 a 39,5 s, dentro das janelas de 2 a 5 s e 30 a 40 s do brief; o atraso conta desde a compra, nunca desde a varredura, e é imutável por gatilho, então reinício não re-sorteia). Ao vencer, `aplicarPagamento` roda numa transação `BEGIN IMMEDIATE` que chama `transicionarIngresso` (F04) e marca `applied_at` juntos: aprovado vira `confirmed`, recusado vira `declined` (a vaga volta porque `declined` não conta em `vagasOcupadas`). Se o ingresso já não está `pending` (cancelado ou estornado por F11), a transição condicional de F04 não tem efeito e a resposta é **descartada** (`applied_result = 'discarded'`), sem regra de status duplicada em F06. Uma resposta só é aplicada uma vez (gatilho de escrita única, também entre dois processos). O que venceu durante uma queda é aplicado no primeiro ciclo depois da subida. Falha ao aplicar desfaz tudo e é tentada no ciclo seguinte, sem bloquear os demais. `GATEWAY_DELAY_SCALE` só vale com `NODE_ENV=test`; o `up` nunca encurta os atrasos.
 
 - **Painel do evento (F10):** os seis números (INV-4) são calculados a cada carregamento da página de gestão por `calcularPainel` (`src/dashboard/painel.ts`), numa única transação de leitura; nenhum contador é armazenado e a Receita soma o preço gravado em cada ingresso confirmado. Falha no cálculo mostra `Seção indisponível`, nunca zeros.
-- **Como a resposta assíncrona do gateway foi implementada:** _a preencher pela F06 (respostas persistidas com horário de vencimento, worker que sobrevive a reinício)._
-- **Como a avaliação foi isolada do implementador:** _a preencher pelo `run-wave` / `evaluate-feature` (relatório imutável por avaliador de contexto separado)._
+- **Como a avaliação foi isolada do implementador:** quem implementa nunca avalia. Cada feature foi avaliada por um agente de contexto novo, só pela caixa-preta contra o `contract.md` (HTTP e interface), que escreveu um relatório novo e imutável em `evaluation/<Fnn>/<data>-<sha>.md`. O F08 foi rejeitado uma vez (relatório `evaluation/F08/2026-11-28T220809Z-310f5e7.md`, mantido) e reavaliado inteiro por outro avaliador depois da correção do contrato.
